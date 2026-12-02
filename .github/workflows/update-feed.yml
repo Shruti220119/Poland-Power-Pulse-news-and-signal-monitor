@@ -71,13 +71,25 @@ jobs:
           echo "pushed=false" >> "$GITHUB_OUTPUT"
           git config user.name  "ppp-bot"
           git config user.email "ppp-bot@users.noreply.github.com"
-          git add data/signals.json data/feed_status.json data/site_watch.json 2>/dev/null || true
-          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          # Stage each file on its own. One missing file in a combined "git add a b c" makes git stage
+          # NOTHING, and the old "2>/dev/null || true" hid that - the run went green with no commit.
+          for f in data/signals.json data/feed_status.json data/site_watch.json; do
+            if [ -f "$f" ]; then git add -f "$f" || echo "::warning::could not stage $f"; else echo "::warning::$f was not written this run"; fi
+          done
+          python -c "import json;print('signals.json updated =', json.load(open('data/signals.json')).get('updated'))" || true
+          git status --short data/
+          if git diff --cached --quiet; then
+            echo "::error::Nothing to commit - data/signals.json was not changed by the fetcher. See the 'Fetch sources' log."
+            exit 1
+          fi
           git commit -m "Live feed update $(date -u +'%Y-%m-%d %H:%M UTC')"
           for i in 1 2 3; do
+            git stash --include-untracked -q || true          # other files changed by the scripts must not block the pull
             if git pull --rebase -X theirs origin main && git push origin HEAD:main; then
-              echo "pushed=true" >> "$GITHUB_OUTPUT"; exit 0
+              echo "pushed=true" >> "$GITHUB_OUTPUT"
+              echo "Pushed $(git rev-parse --short HEAD) to main ✓"; exit 0
             fi
+            git rebase --abort 2>/dev/null || true
             echo "Push failed (attempt $i) - retrying"; sleep 10
           done
           echo "::error::Could not push the feed update. Check Settings → Actions → General → Workflow permissions = Read and write."
