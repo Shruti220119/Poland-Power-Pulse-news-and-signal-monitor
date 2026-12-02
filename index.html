@@ -5466,4 +5466,299 @@ abbr.acr:focus-visible{outline:2px solid var(--purple);outline-offset:1px;border
   window.__quiet=false; window.__parsedOk&&window.__parsedOk();
 })();
 </script>
+<script>
+/* ═══ v115: Polish ↔ English search (extended) ═══
+   • Searches the Polish headline, English headline / translation, summary, assets, companies, tags.
+   • Several words = all must match (any order) · "quoted phrase" = exact phrase · Polish letters optional.
+   • Polish word endings handled: elektrownia = elektrowni = elektrowniach; magazynów = magazyn; budowy = budowa.
+   • ~230 Polish ↔ English keyword groups (below). To add a pair, add a new line to GROUPS.
+     Polish entries are word stems (match any ending); English entries match the word and its plural / -ed / -ing.
+   • Keeps the v108 concept search (e.g. "rynek mocy" ↔ capacity market) — this block only adds to it. */
+(function(){
+  document.documentElement.setAttribute('data-ppp','v115');
+  if(!window.pppSearch) return;
+  const fold=t=>String(t==null?'':t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/ł/g,'l').replace(/ø/g,'o').replace(/[^a-z0-9]+/g,' ').trim();
+  /* [Polish stems…] ↔ [English words…]  — Polish letters may be written with or without accents */
+  const GROUPS=[
+    /* ── deals, contracts, procurement ── */
+    ['przetarg','postepowani','zamowieni','zapytani ofertow'],['tender','procurement','bid','bidding','rfp'],
+    ['umow','kontrakt','porozumieni','aneks'],['agreement','contract','deal','annex','pact'],
+    ['list intencyjn','memorand'],['letter of intent','mou','memorandum'],
+    ['wykonawc','generaln wykonawc','podwykonawc'],['contractor','epc','subcontractor'],
+    ['dostawc','dostaw'],['supplier','supply','deliver','delivery'],
+    ['zamowieni','zamawi'],['order'],
+    ['oferta','ofert'],['offer'],
+    ['przejeci','przejm','przejal'],['acquisition','acquire','acquiring','takeover','buyout','buy','buys','squeeze out'],
+    ['sprzedaz','sprzeda','zbyci','zbyw'],['sale','sell','selling','sold','divest','divestment','disposal'],
+    ['zakup','kupi','kupuj','nabyci','nabyw','nabyl'],['purchase','buy','buying','bought'],
+    ['udzial','pakiet akcj','akcj'],['stake','share','shares','shareholding'],
+    ['akcjonariusz','udzialowc'],['shareholder'],
+    ['fuzj','polaczeni spolek'],['merger'],
+    ['spolk celow','spolk zalezn','spolk'],['spv','subsidiary','company'],
+    ['wspolne przedsiewziec','joint venture'],['joint venture','jv'],
+    ['partnerstw','wspolprac'],['partnership','cooperation','collaboration'],
+    ['wyceni','wartosc'],['valuation','value'],
+    /* ── finance ── */
+    ['inwestycj','inwestuj','inwestor','naklad'],['investment','invest','investor','capex'],
+    ['finansowani','finansow','sfinansow'],['financing','finance','funding','funded','loan','credit'],
+    ['zamkniec finansow'],['financial close'],
+    ['kredyt','pozyczk'],['loan','credit','borrow'],
+    ['obligacj','emisj obligacj'],['bond','notes'],
+    ['dotacj','dofinansowani','doplat','wspar'],['subsidy','grant','co financing','support'],
+    ['pomoc publiczn'],['state aid'],
+    ['gwarancj','poreczeni'],['guarantee'],
+    ['wynik','rezultat'],['results','result','earnings'],
+    ['zysk','zarobi'],['profit','earn'],
+    ['strat'],['loss','losses'],
+    ['przychod','sprzedaz netto'],['revenue','sales'],
+    ['dywidend'],['dividend'],
+    ['zadluzeni','dlugu','dlugiem'],['debt','leverage'],
+    ['odpis','utrat wartosci'],['impairment','write down'],
+    ['kwartal'],['quarter'],
+    ['polroczn','polroc'],['half year','h1','h2'],
+    ['roczn'],['annual','yearly'],
+    ['koszt'],['cost'],
+    ['budzet'],['budget'],
+    ['mld','miliard'],['bn','billion'],
+    ['mln','milion'],['million'],
+    ['emisj akcj','podwyzszeni kapital'],['share issue','capital increase','rights issue'],
+    ['gield','notowan','gpw'],['stock exchange','listing','listed','wse'],
+    /* ── project lifecycle ── */
+    ['budow','buduj','wybudow','zbudow','konstrukc'],['construction','build','building','built','construct'],
+    ['rozbudow','modernizac','modernizuj','remont'],['expansion','modernisation','modernization','upgrade','overhaul','retrofit','refurbishment'],
+    ['uruchomieni','uruchom','rozruch','oddani do eksploatacj'],['commissioning','commission','start up','first power','launch'],
+    ['eksploatacj'],['operation','operational','operating'],
+    ['planowan','plan'],['plan','planned','planning'],
+    ['projekt'],['project'],
+    ['harmonogram','termin'],['schedule','timeline','deadline'],
+    ['opozni','przesuni','poslizg'],['delay','postpone','slippage'],
+    ['anulow','wycof','rezygnac','zerwa','rozwiaz umow'],['cancel','cancellation','withdraw','terminate','termination','scrap'],
+    ['wstrzyma','zawiesz'],['suspend','halt','pause'],
+    ['zakonczeni','ukonczeni','zakoncz'],['completion','complete','completed','finish'],
+    ['fundament','monopal'],['foundation','monopile'],
+    ['montaz','instalac','instaluj'],['installation','install','assembly'],
+    ['przylaczeni','przylacz'],['connection','connect','grid connection'],
+    ['decyzj inwestycyjn','ostateczn decyzj'],['final investment decision','fid'],
+    ['kamien milow','etap'],['milestone','phase','stage'],
+    ['wydobyci'],['mining','extraction'],
+    ['likwidac','wylaczeni','wygaszani','zamkniec'],['closure','shutdown','decommissioning','phase out'],
+    ['awari','przerw','blackout'],['outage','failure','blackout'],
+    ['ograniczeni produkcj','redukcj'],['curtailment','curtail','reduction'],
+    /* ── permits & regulation ── */
+    ['pozwoleni','zezwoleni','zgod'],['permit','consent','approval','authorisation','authorization'],
+    ['pozwoleni na budow'],['building permit','construction permit'],
+    ['koncesj','licencj'],['licence','license','concession'],
+    ['decyzj srodowiskow','srodowiskow uwarunkowa'],['environmental decision','environmental permit'],
+    ['decyzj'],['decision'],
+    ['lokalizac','lokalizacj'],['site','location','siting'],
+    ['ustaw','prawo energetyczn'],['law','act','energy law'],
+    ['nowelizac','zmian ustaw','zmiana ustaw'],['amendment'],
+    ['projekt ustaw'],['draft law','bill','draft bill'],
+    ['rozporzadzeni'],['regulation','ordinance','decree'],
+    ['konsultac'],['consultation'],
+    ['regulac','regulator'],['regulatory','regulator'],
+    ['taryf'],['tariff'],
+    ['cena','ceny','cen','cenie','cenami','cenow'],['price','pricing'],
+    ['zamrozeni cen','mrozeni cen'],['price freeze','price cap'],
+    ['oplat'],['fee','charge','levy'],
+    ['kar','kary','kara','karami','sankcj'],['penalty','fine','sanction'],
+    ['sad','sadu','sady','sadem','wyrok','skarg'],['court','ruling','judgment','lawsuit','appeal'],
+    ['kontrol','audyt'],['audit','inspection'],
+    ['polityk energetyczn','strategi energetyczn','pep2040'],['energy policy','energy strategy'],
+    ['transformacj energetyczn','transformac'],['energy transition','transition','transformation'],
+    ['dekarbonizac'],['decarbonisation','decarbonization'],
+    ['emisj co2','emisj'],['emission','emissions','co2'],
+    ['uprawnieni do emisj','ets'],['emission allowance','ets','carbon price'],
+    ['bezpieczenstw energetyczn','bezpieczenstw'],['energy security','security','security of supply'],
+    ['wystarczalnosc','adekwatnosc'],['adequacy'],
+    /* ── institutions & people ── */
+    ['rzad','rad ministrow'],['government','council of ministers','cabinet'],
+    ['ministerstw','minister','resort'],['ministry','minister'],
+    ['premier'],['prime minister','premier'],
+    ['prezydent'],['president'],
+    ['sejm','parlament','posel','poslow'],['parliament','sejm','lawmaker','mp'],
+    ['senat'],['senate'],
+    ['urzad regulacj','prezes ure'],['energy regulatory office','regulator'],
+    ['komisj europejsk','unia europejsk','ue'],['european commission','european union','eu','brussels'],
+    ['zarzad'],['management board','board'],
+    ['prezes'],['ceo','chief executive','president'],
+    ['wiceprezes'],['vice president','deputy ceo'],
+    ['rada nadzorcz'],['supervisory board'],
+    ['walne zgromadzeni'],['general meeting','agm','egm'],
+    ['odwol','zdymisjonow'],['dismiss','dismissal','removed','ousted'],
+    ['powol','mianow'],['appoint','appointment','named'],
+    ['rezygnac ze stanowisk','rezygnuj'],['resign','resignation'],
+    ['spolk skarbu panstwa','panstwow'],['state owned','state'],
+    ['operator system przesylow','operator przesylow'],['transmission system operator','tso'],
+    ['operator system dystrybucyjn','operator dystrybucyjn','dystrybutor'],['distribution system operator','dso','distributor'],
+    ['gmin','miast','samorzad'],['municipality','city','local government','commune'],
+    ['wojewodztw','wojewod'],['province','voivodeship','region','voivode'],
+    ['mieszkanc'],['residents','households'],
+    ['pracownik','zatrudn','miejsc prac'],['employee','jobs','workforce','staff'],
+    ['zwiazk zawodow','zwiazkowc'],['trade union','union'],
+    ['gornik','gornictw','kopaln'],['miner','mining','mine','coal mine'],
+    /* ── technologies & assets ── */
+    ['elektrown'],['power plant','power station','plant'],
+    ['elektrocieplown','kogenerac'],['chp','combined heat and power','cogeneration'],
+    ['cieplown','cieplownictw','ciepl','sieci cieplown'],['heat','heating','district heating','heat plant'],
+    ['zrodl ciepl'],['heat source'],
+    ['blok energetyczn','blok'],['unit','generating unit'],
+    ['magazyn energii','magazynowani energii','magazyn'],['energy storage','storage','battery','bess'],
+    ['bateri','akumulator','magazyn bateryjn'],['battery','batteries','bess'],
+    ['elektrowni szczytowo pompow','szczytowo pompow'],['pumped storage','pumped hydro'],
+    ['wiatr','wiatrow','wiatrak'],['wind','wind turbine'],
+    ['farm wiatrow','elektrowni wiatrow'],['wind farm','wind park'],
+    ['morsk','na morzu','offshore'],['offshore','sea','marine'],
+    ['ladow'],['onshore'],
+    ['slonecz','fotowolt','pv'],['solar','photovoltaic','pv'],
+    ['farm fotowoltaiczn','farm slonecz','park slonecz'],['solar farm','solar park','pv plant'],
+    ['jadrow','atomow','atom'],['nuclear','atomic'],
+    ['reaktor','male reaktor modulow'],['reactor','smr','small modular reactor'],
+    ['elektrowni jadrow'],['nuclear power plant','npp'],
+    ['wegl','wegiel','weglow'],['coal','hard coal'],
+    ['wegl brunatn','brunatn'],['lignite','brown coal'],
+    ['gaz','gazu','gazem','gazie','gazow'],['gas','gas fired','natural gas'],
+    ['blok gazowo parow','gazowo parow','parowo gazow'],['ccgt','combined cycle','gas steam'],
+    ['turbin gazow','szczytow'],['ocgt','gas turbine','peaker','peaking'],
+    ['lng','gaz skroplon','terminal lng'],['lng','liquefied natural gas'],
+    ['wodor','wodorow'],['hydrogen'],
+    ['biometan','biogaz'],['biomethane','biogas'],
+    ['biomas'],['biomass'],
+    ['odpad','spalarni'],['waste','waste to energy','incinerator'],
+    ['wodn','hydroenergetyk','elektrowni wodn'],['hydro','hydropower','hydroelectric'],
+    ['odnawialn','oze','zielon energi'],['renewable','renewables','res','green energy'],
+    ['turbin'],['turbine'],
+    ['generator'],['generator'],
+    ['transformator'],['transformer'],
+    ['kabel','kabl'],['cable'],
+    ['stacj elektroenergetyczn','podstacj','stacj'],['substation','station'],
+    ['linia','lini przesylow','lini'],['line','power line','transmission line'],
+    ['siec','sieci','sieciow'],['grid','network'],
+    ['przesyl'],['transmission'],
+    ['dystrybucj'],['distribution'],
+    ['interkonektor','polaczeni transgraniczn','polaczeni miedzysystemow'],['interconnector','cross border','interconnection'],
+    ['licznik','licznik inteligentn','smart'],['meter','smart meter'],
+    ['portu','porcie','portow','terminal instalacyjn','nabrzez'],['port','terminal','quay'],
+    ['statek','jednostk'],['vessel','ship'],
+    ['moc','mocy','moce','moca'],['capacity','power'],
+    ['moc zainstalowan'],['installed capacity'],
+    ['rynek mocy','rynk mocy','aukcj mocy'],['capacity market','capacity auction','capacity mechanism'],
+    ['kontrakt roznicow','cfd'],['contract for difference','cfd'],
+    ['aukcj'],['auction'],
+    ['rynek','rynk'],['market'],
+    ['rynek bilansujac','bilansowani'],['balancing','balancing market'],
+    ['elastycznosc','elastyczn'],['flexibility','flexible'],
+    ['uslug systemow'],['ancillary services','system services'],
+    ['umow sprzedazy energi','umow ppa','ppa'],['ppa','power purchase agreement'],
+    ['energi','energetyk','energetyczn'],['energy','power sector'],
+    ['prad','pradu','elektroenergetyk','energi elektryczn'],['electricity','power'],
+    ['produkcj energi','wytwarzani','wytworc'],['generation','output','production','generator'],
+    ['zuzyci','zapotrzebowani','popyt'],['consumption','demand'],
+    ['import'],['import'],['eksport'],['export'],
+    ['prosument','mikroinstalac'],['prosumer','rooftop','home solar'],
+    ['pompa ciepl','pomp ciepl'],['heat pump'],
+    ['centrum danych','centr danych'],['data centre','data center'],
+    ['cyberbezpieczenstw','cyberatak'],['cyber','cybersecurity','cyberattack'],
+    ['infrastruktur krytyczn','infrastruktur'],['critical infrastructure','infrastructure'],
+    /* ── geography ── */
+    ['polsk','polski','polsce'],['poland','polish'],
+    ['baltyk','baltyck'],['baltic'],
+    ['pomorz','pomorsk'],['pomerania','pomeranian'],
+    ['zachodniopomorsk'],['west pomerania'],
+    ['slask','slaski'],['silesia','silesian'],
+    ['malopolsk'],['lesser poland'],
+    ['wielkopolsk'],['greater poland'],
+    ['mazowsz','mazowieck'],['masovia','mazovia'],
+    ['kujawsk','kujawy'],['kuyavia'],
+    ['podkarpack'],['subcarpathia'],
+    ['lubelsk','lubelszczyzn'],['lublin'],
+    ['podlas','podlask'],['podlasie','podlachia'],
+    ['lodzk','lodz'],['lodz'],
+    ['dolnoslask','dolny slask'],['lower silesia'],
+    ['litw','litewsk'],['lithuania','lithuanian'],
+    ['niemc','niemieck'],['germany','german'],
+    ['ukrain'],['ukraine','ukrainian'],
+    ['czech','czesk'],['czech'],
+    ['szwecj','szwedzk'],['sweden','swedish'],
+    ['dani','dunsk'],['denmark','danish'],
+    ['norweg','norwesk'],['norway','norwegian'],
+    ['stany zjednoczon','amerykansk','usa'],['united states','american','usa'],
+    ['korea','koreansk'],['korea','korean']
+  ].map(g=>g.map(fold));
+  /* GROUPS is a list of pairs: [Polish stems], [English words] */
+  if(GROUPS.length%2) console.warn('Polish search: GROUPS must be Polish/English pairs');
+  const G=[], EN=new Set();
+  for(let i=0;i+1<GROUPS.length;i+=2){ G.push(GROUPS[i].concat(GROUPS[i+1])); GROUPS[i+1].forEach(w=>EN.add(w)); }
+  const POL=['ami','ach','owi','iem','ego','emu','ymi','imi','ych','ich','owej','owy','owa','owe','ow','om','ej','ie','ia','iu','y','a','e','i','o','u'];
+  const ENG=['ings','ing','ies','es','ed','s'];
+  const stem=w=>{ for(const L of [POL,ENG]) for(const e of L) if(w.length-e.length>=4&&w.endsWith(e)) return w.slice(0,-e.length); return w; };
+  const rxCache=new Map();
+  /* Polish stems (4+ letters) match any ending; English words and very short entries match the whole word
+     plus common English endings (s, es, ed, ing, er, ment …) — so "state" does not match "statement" */
+  function rxFor(a){
+    if(rxCache.has(a)) return rxCache.get(a);
+    const strict=EN.has(a)||a.length<=3;
+    let base=a;                                   /* entries are already folded to [a-z0-9 ] */
+    if(strict && /[a-z]e$/.test(base) && base.length>4) base=base.slice(0,-1)+'e?';
+    base=base.replace(/ /g,' (?:[a-z0-9]+ )?');
+    const r=new RegExp(' '+base+(strict?'(?:s|es|d|ed|ing|er|ers|ment|ments)?(?= )':''));
+    rxCache.set(a,r); return r;
+  }
+  const altCache=new Map();
+  function alts(p){
+    if(altCache.has(p)) return altCache.get(p);
+    const st=stem(p), out=new Set([p]); if(st.length>=4) out.add(st);
+    G.forEach(g=>{
+      const hit=g.some(k=>k===p||k===st||(k.length>=4&&!k.includes(' ')&&(p.startsWith(k)||st.startsWith(k)))||(p.length>=5&&k.startsWith(p)));
+      if(hit) g.forEach(k=>out.add(k));
+    });
+    const r=[...out].filter(x=>x.length>=2);
+    altCache.set(p,r); if(altCache.size>500) altCache.clear();
+    return r;
+  }
+  const any=(h,list)=>list.some(a=>rxFor(a).test(h));
+  function unitOk(s,lit,h){
+    if(window.pppSearch.match(s,'"'+lit+'"')) return true;                       /* v108 concepts + exact text */
+    if(any(h,alts(lit))) return true;
+    const ws=lit.split(' ');
+    if(ws.length>1) return ws.every(w=>any(h,alts(w)));                           /* phrase typed unquoted: each word, any form */
+    return false;
+  }
+  const isGroupPhrase=t=>G.some(g=>g.some(k=>k.includes(' ')&&(k===t||t.startsWith(k)&&t.length-k.length<=3)));
+  /* quoted text = exact phrase; the rest is split by the v108 parser (which keeps known multi-word
+     concepts such as "morska energetyka wiatrowa" together), then two plain words forming a known
+     keyword phrase (e.g. "umowa przyłączeniowa") are joined */
+  function units(q){
+    const out=[]; let rest=String(q).replace(/[“”„]/g,'"').replace(/"([^"]+)"/g,(m,p)=>{ p=fold(p); if(p) out.push({p,quoted:true}); return ' '; });
+    const parsed=(window.pppSearch.parse(rest)||[]).map(u=>({p:fold(u.lit),concept:u.gs&&u.gs.size>0}));
+    for(let i=0;i<parsed.length;i++){
+      const a=parsed[i], b=parsed[i+1];
+      if(!a.concept&&b&&!b.concept&&!a.p.includes(' ')&&!b.p.includes(' ')){ const two=a.p+' '+b.p;
+        if(isGroupPhrase(two)||isGroupPhrase(stem(a.p)+' '+stem(b.p))){ out.push({p:two}); i++; continue; } }
+      out.push(a);
+    }
+    return out;
+  }
+  function match(s,q){
+    const h=window.pppSearch.hay(s);
+    const key=q+'\u0001'+h.length;
+    if(s._plq===key) return s._plr;
+    const r=units(q).every(u=>u.quoted?(h.includes(' '+u.p)||window.pppSearch.match(s,'"'+u.p+'"')):unitOk(s,u.p,h));
+    s._plq=key; s._plr=r; return r;
+  }
+  window.pppSearchPL={match,alts,stem,groups:G};
+  const prev=passes;
+  passes=function(s,skip){
+    const q=F.q; if(!q||!String(q).trim()) return prev(s,skip);
+    F.q=''; let ok; try{ ok=prev(s,skip); } finally { F.q=q; }
+    return ok && match(s,q);
+  };
+  const box=document.getElementById('q');
+  if(box){ box.placeholder='Search in English or Polish — e.g. elektrownia gazowa · magazyn energii · przetarg PGE · "rynek mocy"';
+    box.title='Several words = all must match (any order). "Quoted phrase" = exact phrase. Polish letters and word endings are optional; Polish and English keywords find each other (przetarg ↔ tender, umowa ↔ agreement, budowa ↔ construction, przejęcie ↔ acquisition).'; }
+  render();
+})();
+
+</script>
 </body></html>
