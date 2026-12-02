@@ -1,23 +1,22 @@
 name: Update live news feed
-
 on:
   schedule:
-    - cron: "*/30 * * * *"          # every 30 minutes (GitHub may start scheduled runs a few minutes late)
-  workflow_dispatch:                # "Run workflow" button for a manual check
+    # Every 30 minutes, at :07 and :37. Off-peak minutes are delayed or dropped less often
+    # than :00/:30, when most scheduled workflows on GitHub start.
+    - cron: "7,37 * * * *"
+  workflow_dispatch:                # "Run workflow" button + external 30-minute trigger (see notes)
   push:                             # run straight away when the scripts or source list change
     branches: [main]
     paths:
       - "scripts/**"
       - "config/additional_feed_sources.json"
       - ".github/workflows/update-feed.yml"
-
 permissions:
   contents: write
-
+  pages: write                      # needed to request a GitHub Pages rebuild
 concurrency:
   group: update-feed
   cancel-in-progress: false
-
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -27,11 +26,9 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
-
       - uses: actions/setup-python@v6      # Node 24
         with:
           python-version: "3.11"
-
       - name: Check repository layout
         run: |
           missing=0
@@ -40,17 +37,14 @@ jobs:
           done
           mkdir -p data
           exit $missing
-
       - name: Fetch sources (existing + additional)
         env:
           AZURE_TRANSLATOR_KEY: ${{ secrets.AZURE_TRANSLATOR_KEY }}
           AZURE_TRANSLATOR_REGION: ${{ secrets.AZURE_TRANSLATOR_REGION }}
         run: python scripts/feed_fetcher.py
-
       - name: Enrich new items from the original articles
         continue-on-error: true              # a failed article read must not block publishing the feed
         run: python scripts/enrich_signals.py
-
       - name: Show run summary
         if: always()
         continue-on-error: true
@@ -70,18 +64,34 @@ jobs:
           print("New items this run:", s.get("new_items_this_run"), "· items in feed:", len(sig.get("signals", [])))
           print("Polish items waiting for translation (hidden on the dashboard):", s.get("polish_items_waiting_for_translation"))
           PY
-
       - name: Commit updated data
+        id: commit
         if: always()
         run: |
+          echo "pushed=false" >> "$GITHUB_OUTPUT"
           git config user.name  "ppp-bot"
           git config user.email "ppp-bot@users.noreply.github.com"
           git add data/signals.json data/feed_status.json data/site_watch.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Live feed update $(date -u +'%Y-%m-%d %H:%M UTC')"
           for i in 1 2 3; do
-            git pull --rebase -X theirs origin main && git push origin HEAD:main && exit 0
+            if git pull --rebase -X theirs origin main && git push origin HEAD:main; then
+              echo "pushed=true" >> "$GITHUB_OUTPUT"; exit 0
+            fi
             echo "Push failed (attempt $i) - retrying"; sleep 10
           done
           echo "::error::Could not push the feed update. Check Settings → Actions → General → Workflow permissions = Read and write."
           exit 1
+      # Commits pushed with GITHUB_TOKEN do not start "pages build and deployment" on their own,
+      # so the site stayed on the 27 Nov build. This asks GitHub Pages to rebuild from main.
+      - name: Trigger GitHub Pages rebuild
+        if: always() && (steps.commit.outputs.pushed == 'true' || github.event_name == 'workflow_dispatch')
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent; then
+            echo "Pages rebuild requested ✓"
+          else
+            echo "::warning::Pages rebuild request failed. Check Settings → Pages → Source = Deploy from a branch (main / root)."
+          fi
