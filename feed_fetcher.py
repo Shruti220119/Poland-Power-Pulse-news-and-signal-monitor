@@ -1,4 +1,5 @@
-"""Poland Power Pulse - live feed fetcher v10 (stdlib only, no pip installs).
+"""Poland Power Pulse - live feed fetcher v10.2 (stdlib only, no pip installs).
+v10.2: signals.json records "fetcher": "v10.2" so you can see in the repo which script last wrote it.
 Built on v9; changes are marked  # v10.
 v10: the additional sources in config/additional_feed_sources.json (from "Additional Sources - Chatgpt.xlsx"
      and "additional_sources_claude.xlsx") are checked on every run together with the existing sources:
@@ -1077,7 +1078,7 @@ def main():
         tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
         tmp.replace(path)
 
-    write(OUT, {"updated": stamp, "sources_monitored": len(names), "signals": sigs})
+    write(OUT, {"updated": stamp, "fetcher": "v10.2", "sources_monitored": len(names), "signals": sigs})   # v10.2: shows which script wrote the file
     write(WATCH, state)
     web = status["websites"]
     new_ids = [s["id"] for s in sigs if s["id"] not in old]
