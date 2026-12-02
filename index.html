@@ -2868,7 +2868,7 @@ window.POL_EXCLUDE=new Set(['e3','w4','w5','n14','h27','u11','h24','n15','o3','x
 })();
 </script>
 <script>
-/* ═══ v63: News Feed and Signal Monitor keep independent filters ═══
+/* ═══ v63 (+v113): per-view filters, except Company / Asset / Geography which are shared ═══
    Each view remembers its own Company, Signal Type, Asset, Geography, Technology,
    date range and search text. Switching tabs restores that view's filters.
    "Reset all filters" clears only the view you are on.
@@ -2877,7 +2877,12 @@ window.POL_EXCLUDE=new Set(['e3','w4','w5','n14','h27','u11','h24','n15','o3','x
   const DEF = {co:'',asset:'',tech:'',region:'',type:'',from:'2024-01-01',to:'',q:''};
   const FS  = {news:{...DEF}, signals:{...DEF}};
   const snap = () => ({...F});
-  const load = o => { const q0 = F.q; Object.assign(F, DEF, o); F.q = q0; const q = document.getElementById('q'); if(q) q.value = F.q || ''; };
+  /* v113: Company, Asset and Geography are SHARED between News Feed and Signal Monitor —
+     whatever is selected in one view carries over to the other (and to the tab badge counts).
+     Signal Type, Technology and the date range stay per view. */
+  const SHARED = ['co','asset','region'];
+  const load = o => { const q0 = F.q, keep = {}; SHARED.forEach(k => keep[k] = F[k]);
+    Object.assign(F, DEF, o, keep); F.q = q0; const q = document.getElementById('q'); if(q) q.value = F.q || ''; };
   FS[view] = snap();
 
   /* count items for a view using that view's own filters */
