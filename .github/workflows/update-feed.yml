@@ -15,21 +15,14 @@ permissions:
   contents: write
   pages: write                      # request a GitHub Pages rebuild
   actions: write                    # start the next run of this workflow (30-minute loop)
+concurrency:
+  group: update-feed
+  cancel-in-progress: false         # one run at a time; extra triggers wait (GitHub keeps only one waiting)
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 20               # fetcher v10.3 finishes in ~12 min; a stuck run is stopped
-    # Only the UPDATE job is single-file. Before, the whole run (incl. the 25-min wait below) held
-    # the lock, so each run lasted 40-50 min and the next update sat "Pending" behind it.
-    concurrency:
-      group: update-feed
-      cancel-in-progress: false
-    outputs:
-      started: ${{ steps.t0.outputs.started }}
+    timeout-minutes: 40
     steps:
-      - name: Record start time
-        id: t0
-        run: echo "started=$(date +%s)" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v5          # Node 24
         with:
           ref: main
@@ -103,12 +96,11 @@ jobs:
           exit 1
       # Pushes made with GITHUB_TOKEN may not start "pages build and deployment", so request it explicitly.
       - name: Trigger GitHub Pages rebuild
-        if: always() && steps.commit.outputs.pushed == 'true'
+        if: always() && (steps.commit.outputs.pushed == 'true' || github.event_name == 'workflow_dispatch')
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          sleep 20   # let the automatic build start first; one request then queues a single fresh build
           if gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent; then
             echo "Pages rebuild requested ✓"
           else
@@ -127,20 +119,12 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 35
-    # Only ONE waiting loop may exist: a newer run replaces an older waiting one (it shows as
-    # "cancelled" - that is expected), so cron, pushes and manual runs never multiply the loop.
-    concurrency:
-      group: feed-loop
-      cancel-in-progress: true
     steps:
-      - name: Wait until 30 min after this run started, then start the next update
+      - name: Wait, then start the next feed update
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          STARTED: ${{ needs.update.outputs.started }}
         run: |
-          now=$(date +%s); start=${STARTED:-$now}
-          wait=$(( 1800 - (now - start) )); [ $wait -lt 60 ] && wait=60
-          echo "Update took $(( now - start )) s · next update at $(date -u -d "+$wait seconds" +'%H:%M UTC')"
-          sleep $wait
+          echo "Next feed update at $(date -u -d '+25 minutes' +'%H:%M UTC')"
+          sleep 1500
           gh workflow run update-feed.yml --repo "${{ github.repository }}" --ref main
           echo "Next run started ✓"
