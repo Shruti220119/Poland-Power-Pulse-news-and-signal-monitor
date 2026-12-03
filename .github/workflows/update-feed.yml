@@ -1,8 +1,7 @@
 name: Update live news feed
 on:
   schedule:
-    # Backup trigger only. GitHub delays or drops scheduled runs on shared runners,
-    # so the 30-minute cycle is driven by the "Schedule next run" job below.
+    # Backup trigger only. The 30-minute cycle is driven by the "schedule-next" job below.
     - cron: "7,37 * * * *"
   workflow_dispatch:                # "Run workflow" button + self-chaining 30-minute loop
   push:                             # run straight away when the scripts or source list change
@@ -15,36 +14,50 @@ permissions:
   contents: write
   pages: write                      # request a GitHub Pages rebuild
   actions: write                    # start the next run of this workflow (30-minute loop)
-concurrency:
-  group: update-feed
-  cancel-in-progress: false         # one run at a time; extra triggers wait (GitHub keeps only one waiting)
+# v10.5: NO workflow-level concurrency. Only the update job is locked (below), under a
+# new name, so it can never queue behind runs started by older versions of this file.
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 30             # v10.5: was 20 - too short when the fetcher + enrich ran long,
+                                    # so the job was killed before "Commit updated data"
+    concurrency:
+      group: feed-update-v105
+      cancel-in-progress: false
+    outputs:
+      started: ${{ steps.t0.outputs.started }}
     steps:
-      - uses: actions/checkout@v5          # Node 24
+      - name: Record start time
+        id: t0
+        run: echo "started=$(date +%s)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v5
         with:
           ref: main
           fetch-depth: 0
-      - uses: actions/setup-python@v6      # Node 24
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
-      - name: Check repository layout
+      - name: Check repository layout and fetcher version
         run: |
           missing=0
           for f in scripts/feed_fetcher.py scripts/enrich_signals.py config/additional_feed_sources.json index.html; do
             if [ ! -f "$f" ]; then echo "::error::Missing $f — upload it to this exact folder"; missing=1; fi
           done
           mkdir -p data
+          head -1 scripts/feed_fetcher.py
+          if ! grep -q "RUN_BUDGET" scripts/feed_fetcher.py; then
+            echo "::warning::scripts/feed_fetcher.py is an OLD version (no 12-minute time limit). Upload fetcher v10.3 - runs will be slow."
+          fi
           exit $missing
       - name: Fetch sources (existing + additional)
+        timeout-minutes: 22         # v10.5: hard stop for the fetcher only
         env:
           AZURE_TRANSLATOR_KEY: ${{ secrets.AZURE_TRANSLATOR_KEY }}
           AZURE_TRANSLATOR_REGION: ${{ secrets.AZURE_TRANSLATOR_REGION }}
         run: python scripts/feed_fetcher.py
       - name: Enrich new items from the original articles
-        continue-on-error: true              # a failed article read must not block publishing the feed
+        timeout-minutes: 4          # v10.5: was unlimited - could hold the job until it was killed
+        continue-on-error: true     # a slow or failed article read must not block publishing
         run: python scripts/enrich_signals.py
       - name: Show run summary
         if: always()
@@ -57,13 +70,13 @@ jobs:
           s = json.load(open("data/feed_status.json"))
           a = s.get("additional_sources", {})
           sig = json.load(open("data/signals.json"))
+          print("Fetcher:", sig.get("fetcher"), "· signals.json updated =", sig.get("updated"))
           print("Run finished:", s.get("run_finished_utc"))
           print("Translation:", s.get("translation"))
           print("Websites OK:", s.get("websites_ok"), "/", s.get("websites_read_directly"))
           print("Additional sources checked:", a.get("checked_this_run"), "/", a.get("live_sources"),
                 "· read OK:", a.get("with_at_least_one_ok_read"))
           print("New items this run:", s.get("new_items_this_run"), "· items in feed:", len(sig.get("signals", [])))
-          print("Polish items waiting for translation (hidden on the dashboard):", s.get("polish_items_waiting_for_translation"))
           PY
       - name: Commit updated data
         id: commit
@@ -72,11 +85,9 @@ jobs:
           echo "pushed=false" >> "$GITHUB_OUTPUT"
           git config user.name  "ppp-bot"
           git config user.email "ppp-bot@users.noreply.github.com"
-          # Stage each file on its own: one missing file in a combined "git add a b c" stages NOTHING.
           for f in data/signals.json data/feed_status.json data/site_watch.json; do
             if [ -f "$f" ]; then git add -f "$f" || echo "::warning::could not stage $f"; else echo "::warning::$f was not written this run"; fi
           done
-          python -c "import json;print('signals.json updated =', json.load(open('data/signals.json')).get('updated'))" || true
           git status --short data/
           if git diff --cached --quiet; then
             echo "::error::Nothing to commit - data/signals.json was not changed by the fetcher. See the 'Fetch sources' log."
@@ -94,13 +105,13 @@ jobs:
           done
           echo "::error::Could not push the feed update. Check Settings → Actions → General → Workflow permissions = Read and write."
           exit 1
-      # Pushes made with GITHUB_TOKEN may not start "pages build and deployment", so request it explicitly.
       - name: Trigger GitHub Pages rebuild
-        if: always() && (steps.commit.outputs.pushed == 'true' || github.event_name == 'workflow_dispatch')
+        if: always() && steps.commit.outputs.pushed == 'true'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          sleep 20
           if gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent; then
             echo "Pages rebuild requested ✓"
           else
@@ -108,23 +119,25 @@ jobs:
           fi
 
   # ── 30-minute loop ──────────────────────────────────────────────────────────
-  # GitHub's cron is unreliable (your runs were 3–9 h apart, and none ran after 2 Dec).
-  # A workflow_dispatch event always creates a run, even when sent with GITHUB_TOKEN,
-  # so each run waits ~25 min after publishing and then starts the next one.
-  # Runs even if the update failed, so one bad run does not stop the loop.
-  # The concurrency group keeps at most one running + one waiting, so loops never multiply;
-  # the cron above restarts the loop automatically if it ever stops.
+  # Starts the next run 30 min after THIS run started. Only one waiting loop can exist:
+  # a newer one replaces an older one (the old run then shows "cancelled" - expected).
   schedule-next:
     needs: update
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 35
+    concurrency:
+      group: feed-loop-v105
+      cancel-in-progress: true
     steps:
-      - name: Wait, then start the next feed update
+      - name: Wait until 30 min after this run started, then start the next update
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STARTED: ${{ needs.update.outputs.started }}
         run: |
-          echo "Next feed update at $(date -u -d '+25 minutes' +'%H:%M UTC')"
-          sleep 1500
+          now=$(date +%s); start=${STARTED:-$now}
+          wait=$(( 1800 - (now - start) )); [ $wait -lt 60 ] && wait=60
+          echo "Update took $(( now - start )) s · next update at $(date -u -d "+$wait seconds" +'%H:%M UTC')"
+          sleep $wait
           gh workflow run update-feed.yml --repo "${{ github.repository }}" --ref main
           echo "Next run started ✓"
