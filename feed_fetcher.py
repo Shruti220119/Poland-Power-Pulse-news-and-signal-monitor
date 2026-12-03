@@ -1,4 +1,5 @@
-"""Poland Power Pulse - live feed fetcher v10.2 (stdlib only, no pip installs).
+"""Poland Power Pulse - live feed fetcher v10.3 (stdlib only, no pip installs).
+v10.3: whole run capped at ~12 minutes so it always finishes inside the 30-minute cycle.
 v10.2: signals.json records "fetcher": "v10.2" so you can see in the repo which script last wrote it.
 Built on v9; changes are marked  # v10.
 v10: the additional sources in config/additional_feed_sources.json (from "Additional Sources - Chatgpt.xlsx"
@@ -45,9 +46,11 @@ UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) PolandPowerPulse/
 STATUS = OUT.parent / "feed_status.json"        # v9: per-run proof of what was checked
 WATCH = OUT.parent / "site_watch.json"          # v9: discovered feeds/news pages + links already seen
 USE_GOOGLE_NEWS = True                          # v9: safety net only - every site is read directly first
-WORKERS = 12                                    # v9: websites read in parallel
-TIMEOUT = 15                                    # v9: seconds per request
-DIRECT_BUDGET = 15 * 60                         # v9: stop starting new sites after 15 minutes
+WORKERS = 16                                    # v10.3: websites read in parallel (was 12)
+TIMEOUT = 12                                    # v10.3: seconds per request (was 15)
+DIRECT_BUDGET = 6 * 60                          # v10.3: stop starting new sites after 6 minutes (was 15)
+RUN_BUDGET = 11 * 60                            # v10.3: after this, remaining searches are skipped so the run ends on time
+RUN_T0 = time.time()
 MAX_AGE_DAYS = 30                               # v9: ignore older items from newly discovered feeds
 REDISCOVER_HOURS = 24                           # v9: how often a site's feed / news page is looked up again
 
@@ -275,7 +278,7 @@ PAID = {"Renewables Now", "PAP Biznes", "inspiratia", "Reuters", "MarketScreener
 # ── v10: ADDITIONAL SOURCES (config/additional_feed_sources.json) ───────────
 EXTRA_CFG = Path(__file__).resolve().parent.parent / "config" / "additional_feed_sources.json"
 EXTRA_GN_DAYS = 14                                # v10: Google News searches look back this many days
-EXTRA_GN_WORKERS = 4                              # v10: Google News searches run 4 at a time
+EXTRA_GN_WORKERS = 8                              # v10.3: Google News searches run 8 at a time (was 4)
 EXTRA = []                                        # v10: live sources from the config file
 EXTRA_REF = []                                    # v10: reference-only sources (listed, not fetched)
 EXTRA_GN = []                                     # v10: (source name, url, lang, accept_any)
@@ -1022,8 +1025,11 @@ def main():
     gn_min = (now - timedelta(days=EXTRA_GN_DAYS + 1)).strftime("%Y-%m-%d")
     def run_gn(job):
         name, url, lang, any_pub, tier = job
-        time.sleep(1)
         rec = {"source": name, "checked": True, "method": "Google News search (additional source)", "read": [url]}
+        if time.time() - RUN_T0 > RUN_BUDGET:                   # v10.3: never overrun the 30-minute cycle
+            rec.update(status="skipped", error="time budget reached", items=0)
+            return [], rec
+        time.sleep(0.5)
         try:
             items, dropped = fetch(f"Google News · {name}", gn_window(url, EXTRA_GN_DAYS), True, False, gn_min,
                                    (lang, tier) if any_pub else None)
@@ -1045,6 +1051,9 @@ def main():
     if USE_GOOGLE_NEWS:
         for g, url in build_groups().items():
             rec = {"source": g, "checked": True, "method": "Google News safety net"}
+            if time.time() - RUN_T0 > RUN_BUDGET + 90:              # v10.3: skip the rest if the run is late
+                rec.update(status="skipped", error="time budget reached", items=0)
+                status["google_news"].append(rec); continue
             try:
                 items, dropped = fetch(f"Google News · {g}", url, True, False)
                 new = [x for x in items if x["id"] not in store]
@@ -1055,7 +1064,7 @@ def main():
                 rec.update(status="error", error=str(e)[:200], items=0)
                 print(f"SKIP Google News · {g}: {e}")
             status["google_news"].append(rec)
-            time.sleep(2)                                      # be polite to Google News
+            time.sleep(1)                                      # be polite to Google News
 
     kept = [s for s in store.values() if in_scope(s.get("title_pl") or s.get("title", ""))]
     for s in kept:
@@ -1078,7 +1087,7 @@ def main():
         tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
         tmp.replace(path)
 
-    write(OUT, {"updated": stamp, "fetcher": "v10.2", "sources_monitored": len(names), "signals": sigs})   # v10.2: shows which script wrote the file
+    write(OUT, {"updated": stamp, "fetcher": "v10.3", "sources_monitored": len(names), "signals": sigs})   # v10.2: shows which script wrote the file
     write(WATCH, state)
     web = status["websites"]
     new_ids = [s["id"] for s in sigs if s["id"] not in old]
@@ -1103,6 +1112,7 @@ def main():
     print(f"Websites read directly: {ok}/{len(web) + len(status['rss'])} OK · {len(new_ids)} new items · {len(sigs)} in feed")
     ex = extra_report(status, sigs)
     print(f"Additional sources: {ex['checked_this_run']}/{ex['live_sources']} checked · {ex['with_at_least_one_ok_read']} read OK")   # v10
+    print(f"Run time: {int(time.time() - RUN_T0)} s")                         # v10.3
     print(f"Wrote {OUT}, {STATUS}")
 
 
