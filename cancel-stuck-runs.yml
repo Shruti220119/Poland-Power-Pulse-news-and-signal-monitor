@@ -1,0 +1,32 @@
+name: Cancel stuck feed runs
+
+# Run manually from Actions -> "Cancel stuck feed runs" -> Run workflow.
+# Force-cancels every "Update live news feed" run that is in progress, queued or pending.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  cancel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Force-cancel stuck runs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          for st in in_progress queued pending waiting requested; do
+            gh run list --repo "$REPO" --workflow update-feed.yml --status "$st" \
+              --limit 50 --json databaseId,number -q '.[] | "\(.databaseId) \(.number)"'
+          done | sort -u | while read id num; do
+            echo "Run #$num (id $id): cancel"
+            gh api -X POST "repos/$REPO/actions/runs/$id/cancel" --silent || true
+            sleep 5
+            echo "Run #$num (id $id): force-cancel"
+            gh api -X POST "repos/$REPO/actions/runs/$id/force-cancel" --silent || true
+          done
+          echo "Done. Refresh the Actions page."
