@@ -1,5 +1,5 @@
 {
-  "version": "v10",
+  "version": "v12",
   "created": "2026-11-27",
   "scope": [
     "policy & market design",
@@ -2680,7 +2680,9 @@
       "tier": "specialist",
       "lang": "en",
       "domains": [
-        "energydrink.today"
+        "energydrink.today",
+        "en.energydrink.today/2026",
+        "en.energydrink.today/2027"
       ],
       "google_news": [
         "https://news.google.com/rss/search?q=site:energydrink.today+(Poland+OR+Polish)+(energy+OR+power+OR+nuclear+OR+offshore+OR+gas+OR+coal+OR+storage)&hl=en-GB&gl=PL&ceid=PL:en"
@@ -2692,7 +2694,7 @@
       "all_links_from_workbooks": [
         "https://en.energydrink.today/category/information/polska/"
       ],
-      "adds": "English edition of BiznesAlert: Polish energy policy, capacity market, nuclear, offshore wind, gas and coal transition, company and transaction news."
+      "adds": "English edition of BiznesAlert: Polish energy policy, capacity market, nuclear, offshore wind, gas and coal transition, company and transaction news. Article links on en.energydrink.today are tagged English; the Polish edition is G46."
     },
     {
       "rss": [],
@@ -2743,6 +2745,57 @@
         "https://poland-24.com/poland-home-energy-storage-grants-19000/"
       ],
       "adds": "English-language Polish news: energy grants, prices, policy and project announcements. Items still pass the monitoring-scope filter."
+    },
+    {
+      "id": "G46",
+      "name": "Energy Drink (BiznesAlert) — Polish edition",
+      "group": "Polish specialist media",
+      "tier": "specialist",
+      "lang": "pl",
+      "live": true,
+      "paid": false,
+      "domains": [
+        "energydrink.today/2026",
+        "energydrink.today/2027"
+      ],
+      "rss": [],
+      "google_news": [
+        "https://news.google.com/rss/search?q=site:energydrink.today+(PSE+OR+Tauron+OR+PGE+OR+Enea+OR+Orlen+OR+energetyka+OR+atom+OR+OZE+OR+%22rynek+mocy%22)&hl=pl&gl=PL&ceid=PL:pl"
+      ],
+      "pages": [
+        "https://energydrink.today/"
+      ],
+      "all_links_from_workbooks": [
+        "https://energydrink.today/2026/12/02/atom-w-kedzierzynie-kozlu-tauron-zlozyl-wniosek/"
+      ],
+      "api_key": "No",
+      "adds": "Polish edition of Energy Drink (BiznesAlert); most original stories appear here first (e.g. Tauron strategy, Tauron SMR, PSE capacity-market recall). Tagged Polish so items are translated and use Polish scope rules.",
+      "origin": "Analyst request 2026-12-03"
+    },
+    {
+      "id": "G47",
+      "name": "Traders Union — Companies (EN)",
+      "group": "International media",
+      "tier": "general",
+      "lang": "en",
+      "live": true,
+      "paid": false,
+      "domains": [
+        "tradersunion.com/news"
+      ],
+      "rss": [],
+      "google_news": [
+        "https://news.google.com/rss/search?q=site:tradersunion.com+(ENEA+OR+PGE+OR+Tauron+OR+Orlen+OR+Energa+OR+Polenergia)&hl=en-GB&gl=PL&ceid=PL:en"
+      ],
+      "pages": [
+        "https://tradersunion.com/news/companies/"
+      ],
+      "all_links_from_workbooks": [
+        "https://tradersunion.com/news/companies/show/4486883-enea-hybrid-notes-bb-rating/"
+      ],
+      "api_key": "No",
+      "adds": "English company news on Polish utilities (e.g. ENEA hybrid-note rating). Items still pass the Poland and scope checks.",
+      "origin": "Analyst request 2026-12-03"
     }
   ]
 }
