@@ -1,10 +1,10 @@
 name: Update live news feed
 on:
   schedule:
-    # Every 30 minutes, at :07 and :37. Off-peak minutes are delayed or dropped less often
-    # than :00/:30, when most scheduled workflows on GitHub start.
+    # Backup trigger only. GitHub delays or drops scheduled runs on shared runners,
+    # so the 30-minute cycle is driven by the "Schedule next run" job below.
     - cron: "7,37 * * * *"
-  workflow_dispatch:                # "Run workflow" button + external 30-minute trigger (see notes)
+  workflow_dispatch:                # "Run workflow" button + self-chaining 30-minute loop
   push:                             # run straight away when the scripts or source list change
     branches: [main]
     paths:
@@ -13,10 +13,11 @@ on:
       - ".github/workflows/update-feed.yml"
 permissions:
   contents: write
-  pages: write                      # needed to request a GitHub Pages rebuild
+  pages: write                      # request a GitHub Pages rebuild
+  actions: write                    # start the next run of this workflow (30-minute loop)
 concurrency:
   group: update-feed
-  cancel-in-progress: false
+  cancel-in-progress: false         # one run at a time; extra triggers wait (GitHub keeps only one waiting)
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -71,8 +72,7 @@ jobs:
           echo "pushed=false" >> "$GITHUB_OUTPUT"
           git config user.name  "ppp-bot"
           git config user.email "ppp-bot@users.noreply.github.com"
-          # Stage each file on its own. One missing file in a combined "git add a b c" makes git stage
-          # NOTHING, and the old "2>/dev/null || true" hid that - the run went green with no commit.
+          # Stage each file on its own: one missing file in a combined "git add a b c" stages NOTHING.
           for f in data/signals.json data/feed_status.json data/site_watch.json; do
             if [ -f "$f" ]; then git add -f "$f" || echo "::warning::could not stage $f"; else echo "::warning::$f was not written this run"; fi
           done
@@ -84,7 +84,7 @@ jobs:
           fi
           git commit -m "Live feed update $(date -u +'%Y-%m-%d %H:%M UTC')"
           for i in 1 2 3; do
-            git stash --include-untracked -q || true          # other files changed by the scripts must not block the pull
+            git stash --include-untracked -q || true
             if git pull --rebase -X theirs origin main && git push origin HEAD:main; then
               echo "pushed=true" >> "$GITHUB_OUTPUT"
               echo "Pushed $(git rev-parse --short HEAD) to main ✓"; exit 0
@@ -94,8 +94,7 @@ jobs:
           done
           echo "::error::Could not push the feed update. Check Settings → Actions → General → Workflow permissions = Read and write."
           exit 1
-      # Commits pushed with GITHUB_TOKEN do not start "pages build and deployment" on their own,
-      # so the site stayed on the 27 Nov build. This asks GitHub Pages to rebuild from main.
+      # Pushes made with GITHUB_TOKEN may not start "pages build and deployment", so request it explicitly.
       - name: Trigger GitHub Pages rebuild
         if: always() && (steps.commit.outputs.pushed == 'true' || github.event_name == 'workflow_dispatch')
         continue-on-error: true
@@ -107,3 +106,25 @@ jobs:
           else
             echo "::warning::Pages rebuild request failed. Check Settings → Pages → Source = Deploy from a branch (main / root)."
           fi
+
+  # ── 30-minute loop ──────────────────────────────────────────────────────────
+  # GitHub's cron is unreliable (your runs were 3–9 h apart, and none ran after 2 Dec).
+  # A workflow_dispatch event always creates a run, even when sent with GITHUB_TOKEN,
+  # so each run waits ~25 min after publishing and then starts the next one.
+  # Runs even if the update failed, so one bad run does not stop the loop.
+  # The concurrency group keeps at most one running + one waiting, so loops never multiply;
+  # the cron above restarts the loop automatically if it ever stops.
+  schedule-next:
+    needs: update
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Wait, then start the next feed update
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "Next feed update at $(date -u -d '+25 minutes' +'%H:%M UTC')"
+          sleep 1500
+          gh workflow run update-feed.yml --repo "${{ github.repository }}" --ref main
+          echo "Next run started ✓"
