@@ -2414,7 +2414,7 @@ window.POL_EXCLUDE=new Set(['e3','w4','w5','n14','h27','u11','h24','n15','o3','x
   const PRIMARY_SIGNALS=[{id:'GSB',label:BUILD_PRIMARY},{id:'PMD',label:POLICY_PRIMARY}];
   let curPrimary='GSB';
   const BUILD_SUBS=[
-    ['PLAN','Plans & Announcements','#5f5866'],['PERM','Permitting & Licensing','#3b5bdb'],
+    ['PLAN','Plans & Announcements','#5f5866'],['PART','Partnerships & Agreements','#2f7d6d'],['PERM','Permitting & Licensing','#3b5bdb'],
     ['AUC','Auctions & Support Awards','#0b7285'],['FIN','Investment Decisions & Financing','#7a3fa0'],
     ['PROC','Procurement & Contracts','#c2410c'],['MA','Acquisitions & Ownership Changes','#862e9c'],
     ['CON','Construction Progress','#e0044e'],['COM','Commissioning & Operation','#137a43'],
@@ -2434,8 +2434,16 @@ window.POL_EXCLUDE=new Set(['e3','w4','w5','n14','h27','u11','h24','n15','o3','x
     const NOT_YET=/letter of intent|\bloi\b|list intencyjny|commercial terms|\btargeted\b|\bappl(y|ies|ied|ication)\b|framework|shareholders|cooperation|memorandum|\bmou\b|\bconsider(s|ing)?\b|tenders? (launched|announced)|\blaunch(es|ed)? (a |the )?tender|\btenders\b/i;
     return AWARD.test(h) && !NOT_YET.test(h);
   };
+  /* v120: "Partnerships & Agreements" = two or more parties sign a non-award agreement
+     (LoI, MoU, cooperation, framework, teaming, shareholders', JV, design agreement, agreed commercial terms). */
+  window.isPartnership=function(s){
+    const h=(s.hl_fix||s.sig_title||s.title||'')+' '+(s.title_pl||'')+' '+(s.change||'');
+    return /letter of intent|\bloi\b|list intencyjn|memorand|\bmou\b|cooperation|co-operation|wsp[oó][lł]prac|framework|teaming|shareholders|joint venture|\bjv\b|porozumieni|commercial terms|design agreement|sign(s|ed)?\b[^;]{0,60}\bagreement|agreement (signed|on|with|for|to)\b|\bstrategic letter\b/i.test(h);
+  };
   window.procCheck=function(s,k){
-    return (k==='PROC' && !window.procAward(s,'PROC')) ? 'PLAN' : k;
+    if(k==='PROC' && !window.procAward(s,'PROC')) return window.isPartnership(s) ? 'PART' : 'PLAN';
+    if(k==='PLAN' && window.isPartnership(s)) return 'PART';
+    return k;
   };
   function buildSub(s){ return window.procCheck(s,buildSub0(s)); }
   function buildSub0(s){
@@ -2563,11 +2571,12 @@ window.POL_EXCLUDE=new Set(['e3','w4','w5','n14','h27','u11','h24','n15','o3','x
   }
   /* v47: signal card = Event · What changed · Affected entities · Source · Confidence · Status */
   const EV_TECH={offshore:'Offshore wind',onshore:'Onshore wind',solar:'Solar PV',gas:'Gas-fired',nuclear:'Nuclear',bess:'Battery storage',hydro:'Pumped hydro',chp:'CHP / heat',biomass:'Biomass',h2:'Hydrogen'};
-  const EV_STAGE={PLAN:'project announced',PERM:'permit or licence',AUC:'support award',FIN:'investment decision / financing',PROC:'contract award',MA:'acquisition / divestment',CON:'construction milestone',COM:'commissioning',SET:'project delay or disruption'};
+  const EV_STAGE={PLAN:'project announced',PART:'partnership / agreement',PERM:'permit or licence',AUC:'support award',FIN:'investment decision / financing',PROC:'contract award',MA:'acquisition / divestment',CON:'construction milestone',COM:'commissioning',SET:'project delay or disruption'};
   const PORTFOLIO_EXIT=/\b(exit|exits|exiting)\b|\b(weighs?|weighing|explores?|exploring|considers?|considering|mulls?|mulling|eyes)\s+(a\s+|the\s+)?(full\s+|complete\s+)?(sale|disposal|divestment)\s+of\s+(all\s+|its\s+|the\s+|entire\s+)*(polish|poland)|\bsell(s|ing)?\s+(all|its entire|its whole)\b|\bpull(s|ing)?\s+out\s+of\s+poland|\bwithdraw(s|ing)?\s+from\s+(the\s+)?polish\s+market/i;
   function evLabel(s,k){
     if(k==='MA' && PORTFOLIO_EXIT.test((s.title||'')+' '+(s.change||''))) return 'Portfolio exit';
     /* v119: Event label follows the award test shared with the sub-category (see procAward). */
+    if(k==='PART'){ const tp=(s.tech||[]).find(x=>EV_TECH[x]); return (tp?EV_TECH[tp]:'Generation')+' partnership / agreement'; }
     if((k==='PLAN' && buildSub0(s)==='PROC') || (k==='AUC' && (s.tech||[]).includes('nuclear') && !window.procAward(s,'AUC'))){
       if((s.tech||[]).includes('nuclear')) return 'Nuclear Project Development';
       const tk0=(s.tech||[]).find(x=>EV_TECH[x]);
@@ -2606,7 +2615,7 @@ window.POL_EXCLUDE=new Set(['e3','w4','w5','n14','h27','u11','h24','n15','o3','x
   }
   function status(s){return s.auto?{t:'Pending analyst review',c:'pend'}:{t:'Reviewed and published',c:'pub'};}
   /* v48: asset history — other build-out signals on the same asset, newest first */
-  const HIST_STAGE={PLAN:'Announced',PERM:'Permitted',AUC:'Support awarded',FIN:'FID / financed',PROC:'Contracted',MA:'Ownership change',CON:'Under construction',COM:'Commissioned',SET:'Delayed / disrupted'};
+  const HIST_STAGE={PLAN:'Announced',PART:'Partnership agreed',PERM:'Permitted',AUC:'Support awarded',FIN:'FID / financed',PROC:'Contracted',MA:'Ownership change',CON:'Under construction',COM:'Commissioned',SET:'Delayed / disrupted'};
   let _histPool=null;
   function histPool(){ if(!_histPool) _histPool=dedupe(SIGNALS.filter(isBuildSignal)); return _histPool; }
   function assetHistory(s){
@@ -4231,7 +4240,7 @@ details.rv[open]>summary{border-bottom:1px solid var(--line)}
     if(s.sub==='CON'||/construction|install|foundation|earthwork|turbines installed|cornerstone/.test(h)) return 'CON';
     return 'PLAN';
   }
-  const BSTEP={PLAN:[0,''],PERM:[0,'PERMIT'],AUC:[0,'SUPPORT'],FIN:[0,'FINANCING'],PROC:[1,''],MA:[null,'DEAL'],CON:[2,''],COM:[3,''],SET:[null,'DELAY']};
+  const BSTEP={PLAN:[0,''],PART:[0,'PARTNERSHIP'],PERM:[0,'PERMIT'],AUC:[0,'SUPPORT'],FIN:[0,'FINANCING'],PROC:[1,''],MA:[null,'DEAL'],CON:[2,''],COM:[3,''],SET:[null,'DELAY']};
   const PSTEP={PROP:0,LAW:1,RULE:1,SUPP:2};
   const POLSUB=new Set(['LEG','SUP','TAR','CAP','LIC']);
   function catOf(s){
@@ -5561,7 +5570,7 @@ abbr.acr:focus-visible{outline:2px solid var(--purple);outline-offset:1px;border
      Polish entries are word stems (match any ending); English entries match the word and its plural / -ed / -ing.
    • Keeps the v108 concept search (e.g. "rynek mocy" ↔ capacity market) — this block only adds to it. */
 (function(){
-  document.documentElement.setAttribute('data-ppp','v119');
+  document.documentElement.setAttribute('data-ppp','v120');
   if(!window.pppSearch) return;
   const fold=t=>String(t==null?'':t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
     .replace(/ł/g,'l').replace(/ø/g,'o').replace(/[^a-z0-9]+/g,' ').trim();
