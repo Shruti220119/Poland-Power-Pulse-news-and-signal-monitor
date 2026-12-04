@@ -2421,7 +2421,24 @@ window.POL_EXCLUDE=new Set(['e3','w4','w5','n14','h27','u11','h24','n15','o3','x
     ['SET','Delays, Cancellations & Disruptions','#b0003a']
   ];
   const BMAP=Object.fromEntries(BUILD_SUBS.map(x=>[x[0],{label:x[1],col:x[2]}]));
-  function buildSub(s){
+  /* v119: "Procurement & Contracts" only when a procurement or other contract is actually AWARDED
+     (contract / EPC / order signed or awarded, contractor or supplier selected or contracted, purchase
+     orders placed). Letters of intent, MoUs, cooperation / framework / shareholders' / design agreements,
+     commercial terms, tenders launched, material choices and applications move to "Plans & Announcements"
+     and their Event reads "<Technology> Project Development". */
+  window.procAward=function(s,k){
+    const h=(s.hl_fix||s.sig_title||s.title||'')+' '+(s.change||'');
+    const AWARD=k==='AUC'
+      ? /\b(cfd|support|state aid|subsidy|grant) (is |was |has been )?(granted|approved|awarded)|wins? (the )?(cfd|auction|support)/i
+      : /\b(awards?|awarded|wins?|won)\b|\bselect(s|ed)?\b[^;]{0,80}\b(contractor|consortium|integrator|supplier|to build|to supply|for)\b|\bcontracted\b|\bwith contracts?\b|purchase orders?|\border(s)? (placed|signed)|\bplaces?\b[^;]{0,40}\borders?\b|\bto supply\b|\b(contract|epc|agreement for (the )?(supply|construction|delivery))\b[^;]{0,60}\b(signed|concluded|awarded)\b|\bsign(s|ed)?\b[^;]{0,60}\b(contract|epc|order)s?\b/i;
+    const NOT_YET=/letter of intent|\bloi\b|list intencyjny|commercial terms|\btargeted\b|\bappl(y|ies|ied|ication)\b|framework|shareholders|cooperation|memorandum|\bmou\b|\bconsider(s|ing)?\b|tenders? (launched|announced)|\blaunch(es|ed)? (a |the )?tender|\btenders\b/i;
+    return AWARD.test(h) && !NOT_YET.test(h);
+  };
+  window.procCheck=function(s,k){
+    return (k==='PROC' && !window.procAward(s,'PROC')) ? 'PLAN' : k;
+  };
+  function buildSub(s){ return window.procCheck(s,buildSub0(s)); }
+  function buildSub0(s){
     if(window.STAGE_FIX&&STAGE_FIX[s.id]) return STAGE_FIX[s.id];
     const h=((s.change||'')+' '+(s.title||'')).toLowerCase();
     if(s.sub==='SET'||/delay|missed|postpone|cancel|withdr|terminat|suspend|curtail|not been met|opóźni/.test(h)) return 'SET';
@@ -2467,7 +2484,7 @@ window.POL_EXCLUDE=new Set(['e3','w4','w5','n14','h27','u11','h24','n15','o3','x
       /* v60: Plans & Announcements = project-related only. Policy/regulation items and
          corporate-admin items (office moves, group strategy adoption) are not project plans,
          so they are excluded from the Signal Monitor (they stay in the News Feed). */
-      if(buildSub(s)==='PLAN' && !isProjectPlan(s)) return false;
+      if(buildSub(s)==='PLAN' && buildSub0(s)!=='PROC' && !isProjectPlan(s)) return false;  /* v119: keep items moved out of Procurement */
       /* v61: every sub-category must be project build-out — drop law / regulation / deregulation / policy items */
       if(isPolicyItem(s)) return false;
       /* v58: periodic round-ups / digests are not signals (kept in News Feed) */
@@ -2537,7 +2554,7 @@ window.POL_EXCLUDE=new Set(['e3','w4','w5','n14','h27','u11','h24','n15','o3','x
   const anyCard=s=>isBuildSignal(s)?bCard(s):pCard(s);
   const TYPEDEF={GSB:{label:BUILD_PRIMARY,subs:BUILD_SUBS,test:isBuildSignal,sub:buildSub,map:BMAP},
                  PMD:{label:POLICY_PRIMARY,subs:POL_SUBS,test:isPolicySignal,sub:polSub,map:PMAP}};
-  window.__pol={isPolicySignal,polSub,isBuildSignal};
+  window.__pol={isPolicySignal,polSub,isBuildSignal,buildSub,bCard:(typeof bCard==='function'?bCard:null)};
   function affected(s,key){
     if(key==='tech'){const a=(s.tech||[]).filter(x=>x!=='cross').map(x=>TECH_LABEL[x]||x);return a.join(', ')||'Not specified';}
     if(key==='co'){const a=(s.cos||[]).filter(x=>x!=='ALL'&&x!=='OTHER').map(coLabel);return a.join(', ')||'Market-wide / other investor';}
@@ -2550,22 +2567,11 @@ window.POL_EXCLUDE=new Set(['e3','w4','w5','n14','h27','u11','h24','n15','o3','x
   const PORTFOLIO_EXIT=/\b(exit|exits|exiting)\b|\b(weighs?|weighing|explores?|exploring|considers?|considering|mulls?|mulling|eyes)\s+(a\s+|the\s+)?(full\s+|complete\s+)?(sale|disposal|divestment)\s+of\s+(all\s+|its\s+|the\s+|entire\s+)*(polish|poland)|\bsell(s|ing)?\s+(all|its entire|its whole)\b|\bpull(s|ing)?\s+out\s+of\s+poland|\bwithdraw(s|ing)?\s+from\s+(the\s+)?polish\s+market/i;
   function evLabel(s,k){
     if(k==='MA' && PORTFOLIO_EXIT.test((s.title||'')+' '+(s.change||''))) return 'Portfolio exit';
-    /* v118: "contract award" is shown ONLY when a procurement or other contract is actually awarded
-       (contract/EPC/order signed or awarded, contractor selected or contracted, purchase orders placed).
-       Tenders launched, letters of intent, commercial terms, framework / shareholders' / design /
-       cooperation agreements, material choices and applications are NOT awards.
-       Nuclear: non-awards -> "Nuclear Project Development"; other technologies -> "<tech> project development". */
-    if(k==='PROC' || (k==='AUC' && (s.tech||[]).includes('nuclear'))){
-      const h=(s.hl_fix||s.sig_title||s.title||'')+' '+(s.change||'');
-      const AWARD=k==='AUC'
-        ? /\b(cfd|support|state aid|subsidy|grant) (is |was |has been )?(granted|approved|awarded)|wins? (the )?(cfd|auction|support)/i
-        : /\b(awards?|awarded|wins?|won)\b|\bselect(s|ed)?\b[^;]{0,80}\b(contractor|consortium|integrator|supplier|to build|to supply|for)\b|\bcontracted\b|\bwith contracts?\b|purchase orders?|\border(s)? (placed|signed)|\bplaces?\b[^;]{0,40}\borders?\b|\bto supply\b|\b(contract|epc|agreement for (the )?(supply|construction|delivery))\b[^;]{0,60}\b(signed|concluded|awarded)\b|\bsign(s|ed)?\b[^;]{0,60}\b(contract|epc|order)s?\b/i;
-      const NOT_YET=/letter of intent|\bloi\b|list intencyjny|commercial terms|\btargeted\b|\bappl(y|ies|ied|ication)\b|framework|shareholders|cooperation|memorandum|\bmou\b|tenders? (launched|announced)|\blaunch(es|ed)? (a |the )?tender|\btenders\b (the )?/i;
-      if(!AWARD.test(h) || NOT_YET.test(h)){
-        if((s.tech||[]).includes('nuclear')) return 'Nuclear Project Development';
-        const tk0=(s.tech||[]).find(x=>EV_TECH[x]);
-        return (tk0?EV_TECH[tk0]:'Generation')+' project development';
-      }
+    /* v119: Event label follows the award test shared with the sub-category (see procAward). */
+    if((k==='PLAN' && buildSub0(s)==='PROC') || (k==='AUC' && (s.tech||[]).includes('nuclear') && !window.procAward(s,'AUC'))){
+      if((s.tech||[]).includes('nuclear')) return 'Nuclear Project Development';
+      const tk0=(s.tech||[]).find(x=>EV_TECH[x]);
+      return (tk0?EV_TECH[tk0]:'Generation')+' project development';
     }
     const tk=(s.tech||[]).find(x=>EV_TECH[x]);
     let tech=tk?EV_TECH[tk]:'Generation';
@@ -4211,7 +4217,8 @@ details.rv[open]>summary{border-bottom:1px solid var(--line)}
   const P=()=>window.__pol||{};
   const isPol=s=>{try{return !!(P().isPolicySignal&&P().isPolicySignal(s));}catch(e){return false;}};
   const isBld=s=>{try{return !!(P().isBuildSignal&&P().isBuildSignal(s));}catch(e){return false;}};
-  function bStage(s){
+  function bStage(s){ return window.procCheck?window.procCheck(s,bStage0(s)):bStage0(s); }
+  function bStage0(s){
     if(window.STAGE_FIX&&STAGE_FIX[s.id]) return STAGE_FIX[s.id];
     const h=((s.change||'')+' '+(s.title||'')).toLowerCase();
     if(s.sub==='SET'||/delay|missed|postpone|cancel|withdr|terminat|suspend|curtail|not been met/.test(h)) return 'SET';
@@ -5554,7 +5561,7 @@ abbr.acr:focus-visible{outline:2px solid var(--purple);outline-offset:1px;border
      Polish entries are word stems (match any ending); English entries match the word and its plural / -ed / -ing.
    • Keeps the v108 concept search (e.g. "rynek mocy" ↔ capacity market) — this block only adds to it. */
 (function(){
-  document.documentElement.setAttribute('data-ppp','v118');
+  document.documentElement.setAttribute('data-ppp','v119');
   if(!window.pppSearch) return;
   const fold=t=>String(t==null?'':t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
     .replace(/ł/g,'l').replace(/ø/g,'o').replace(/[^a-z0-9]+/g,' ').trim();
