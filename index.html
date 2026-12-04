@@ -2550,6 +2550,23 @@ window.POL_EXCLUDE=new Set(['e3','w4','w5','n14','h27','u11','h24','n15','o3','x
   const PORTFOLIO_EXIT=/\b(exit|exits|exiting)\b|\b(weighs?|weighing|explores?|exploring|considers?|considering|mulls?|mulling|eyes)\s+(a\s+|the\s+)?(full\s+|complete\s+)?(sale|disposal|divestment)\s+of\s+(all\s+|its\s+|the\s+|entire\s+)*(polish|poland)|\bsell(s|ing)?\s+(all|its entire|its whole)\b|\bpull(s|ing)?\s+out\s+of\s+poland|\bwithdraw(s|ing)?\s+from\s+(the\s+)?polish\s+market/i;
   function evLabel(s,k){
     if(k==='MA' && PORTFOLIO_EXIT.test((s.title||'')+' '+(s.change||''))) return 'Portfolio exit';
+    /* v118: "contract award" is shown ONLY when a procurement or other contract is actually awarded
+       (contract/EPC/order signed or awarded, contractor selected or contracted, purchase orders placed).
+       Tenders launched, letters of intent, commercial terms, framework / shareholders' / design /
+       cooperation agreements, material choices and applications are NOT awards.
+       Nuclear: non-awards -> "Nuclear Project Development"; other technologies -> "<tech> project development". */
+    if(k==='PROC' || (k==='AUC' && (s.tech||[]).includes('nuclear'))){
+      const h=(s.hl_fix||s.sig_title||s.title||'')+' '+(s.change||'');
+      const AWARD=k==='AUC'
+        ? /\b(cfd|support|state aid|subsidy|grant) (is |was |has been )?(granted|approved|awarded)|wins? (the )?(cfd|auction|support)/i
+        : /\b(awards?|awarded|wins?|won)\b|\bselect(s|ed)?\b[^;]{0,80}\b(contractor|consortium|integrator|supplier|to build|to supply|for)\b|\bcontracted\b|\bwith contracts?\b|purchase orders?|\border(s)? (placed|signed)|\bplaces?\b[^;]{0,40}\borders?\b|\bto supply\b|\b(contract|epc|agreement for (the )?(supply|construction|delivery))\b[^;]{0,60}\b(signed|concluded|awarded)\b|\bsign(s|ed)?\b[^;]{0,60}\b(contract|epc|order)s?\b/i;
+      const NOT_YET=/letter of intent|\bloi\b|list intencyjny|commercial terms|\btargeted\b|\bappl(y|ies|ied|ication)\b|framework|shareholders|cooperation|memorandum|\bmou\b|tenders? (launched|announced)|\blaunch(es|ed)? (a |the )?tender|\btenders\b (the )?/i;
+      if(!AWARD.test(h) || NOT_YET.test(h)){
+        if((s.tech||[]).includes('nuclear')) return 'Nuclear Project Development';
+        const tk0=(s.tech||[]).find(x=>EV_TECH[x]);
+        return (tk0?EV_TECH[tk0]:'Generation')+' project development';
+      }
+    }
     const tk=(s.tech||[]).find(x=>EV_TECH[x]);
     let tech=tk?EV_TECH[tk]:'Generation';
     if(tk==='gas'){const h=(s.title+' '+s.change).toLowerCase();tech=/ccgt|combined[- ]cycle|gas-steam/.test(h)?'CCGT':/ocgt|peaker|open[- ]cycle/.test(h)?'OCGT':/gas engine/.test(h)?'Gas-engine':'Gas-fired';}
@@ -5537,7 +5554,7 @@ abbr.acr:focus-visible{outline:2px solid var(--purple);outline-offset:1px;border
      Polish entries are word stems (match any ending); English entries match the word and its plural / -ed / -ing.
    • Keeps the v108 concept search (e.g. "rynek mocy" ↔ capacity market) — this block only adds to it. */
 (function(){
-  document.documentElement.setAttribute('data-ppp','v115');
+  document.documentElement.setAttribute('data-ppp','v118');
   if(!window.pppSearch) return;
   const fold=t=>String(t==null?'':t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
     .replace(/ł/g,'l').replace(/ø/g,'o').replace(/[^a-z0-9]+/g,' ').trim();
