@@ -1,4 +1,19 @@
-"""Poland Power Pulse - live feed fetcher v10.3 (stdlib only, no pip installs).
+"""Poland Power Pulse - live feed fetcher v11.2 (stdlib only, no pip installs).
+v11.2 (17 Dec 2026): items PARTLY about Poland are kept - a headline naming another country is accepted
+  when the summary names Poland or a Polish entity (e.g. a multi-country deal that includes Polish assets).
+v11.1 (17 Dec 2026): POLAND-ONLY GUARD
+  - Every item must be about Poland. Polish-language items are no longer accepted automatically:
+    a headline that names another country/region (Germany, Lithuania, Spain, USA ...) is dropped unless
+    it also names Poland, a Polish place, asset or Polish energy company (is_poland()).
+v11.0 (17 Dec 2026): EXPANDED MONITORING SCOPE + NEWS FROM 1 JAN 2020
+  - Coverage starts 1 January 2020 (COVERAGE_START). The 30-day limit for newly found site feeds is removed.
+  - BACKFILL: every run also searches Google News month by month from Jan 2020 for the scope topics
+    (BACKFILL_QUERIES). Progress is saved in data/site_watch.json ("backfill"). Speed: env
+    PPP_BACKFILL_WINDOWS (months per run, default 3).
+  - Scope = sections A-K of MONITORING_SCOPE_expanded.docx. Data centres, gas/LNG, politics with a power
+    link, court rulings, sabotage/cyber, market data, demand & flexibility and just transition are now IN.
+  - "When in doubt, capture": each item gets "priority" (High/Medium/Low) and "scope_sections" (A-I).
+  - Up to MAX_ITEMS (6,000) items are kept in signals.json instead of 600.
 v10.3: whole run capped at ~12 minutes so it always finishes inside the 30-minute cycle.
 v10.2: signals.json records "fetcher": "v10.2" so you can see in the repo which script last wrote it.
 Built on v9; changes are marked  # v10.
@@ -51,7 +66,9 @@ TIMEOUT = 12                                    # v10.3: seconds per request (wa
 DIRECT_BUDGET = 6 * 60                          # v10.3: stop starting new sites after 6 minutes (was 15)
 RUN_BUDGET = 11 * 60                            # v10.3: after this, remaining searches are skipped so the run ends on time
 RUN_T0 = time.time()
-MAX_AGE_DAYS = 30                               # v9: ignore older items from newly discovered feeds
+COVERAGE_START = "2020-01-01"                   # v11: news is captured from this date
+MAX_ITEMS = 6000                                # v11: items kept in signals.json (was 600)
+MAX_AGE_DAYS = None                             # v11: no age limit for newly discovered feeds (was 30 days)
 REDISCOVER_HOURS = 24                           # v9: how often a site's feed / news page is looked up again
 
 # v7: fields owned by enrich_signals.py. The fetcher rebuilds every item from the RSS each run,
@@ -230,6 +247,17 @@ SOURCES = [
     ("Enerdata", "enerdata.net", "specialist", "en", "int-press3"),
     ("Utility Dive", "utilitydive.com", "specialist", "en", "int-press3"),
     ("SeeNews", "seenews.com", "specialist", "en", "int-press3"),
+    # v11: sources named in the expanded monitoring scope (section K)
+    ("Puls Biznesu", "pb.pl", "general", "pl", "pl-press4"),
+    ("Business Insider Polska", "businessinsider.com.pl", "general", "pl", "pl-press4"),
+    ("Dziennik Ustaw", "dziennikustaw.gov.pl", "official", "pl", "pl-press4"),
+    ("Recharge", "rechargenews.com", "specialist", "en", "int-press4"),
+    ("Windpower Monthly", "windpowermonthly.com", "specialist", "en", "int-press4"),
+    ("Montel", "montelnews.com", "specialist", "en", "int-press4"),
+    ("ICIS", "icis.com", "specialist", "en", "int-press4"),
+    ("Bloomberg", "bloomberg.com", "general", "en", "int-press4"),
+    ("ENTSO-E", "entsoe.eu", "official", "en", "int-press4"),
+    ("ACER", "acer.europa.eu", "official", "en", "int-press4"),
 ]
 
 # v9: listed in the Sources panel but not readable as a news website. Reported in feed_status.json.
@@ -273,7 +301,8 @@ NEWS_PAGES = {
 }
 NAV = re.compile(r"cookie|privacy|prywatno|polityka|regulamin|kontakt|contact|login|zaloguj|newsletter|kariera|career|"
                  r"sitemap|mapa strony|\brss\b|facebook|linkedin|twitter|youtube|instagram|deklaracja dost|accessibility", re.I)
-PAID = {"Renewables Now", "PAP Biznes", "inspiratia", "Reuters", "MarketScreener", "Riviera", "NucNet"}
+PAID = {"Renewables Now", "PAP Biznes", "inspiratia", "Reuters", "MarketScreener", "Riviera", "NucNet",
+        "Puls Biznesu", "Recharge", "Windpower Monthly", "Montel", "ICIS", "Bloomberg"}   # v11
 
 # ── v10: ADDITIONAL SOURCES (config/additional_feed_sources.json) ───────────
 EXTRA_CFG = Path(__file__).resolve().parent.parent / "config" / "additional_feed_sources.json"
@@ -343,14 +372,14 @@ def gn_window(url, days):
     return urlunsplit((p.scheme, p.netloc, p.path, urlencode(q), ""))
 
 # ── B. GOOGLE NEWS GROUPS (one batched query per group, last 7 days) ────────
-KW_PL = '(energia OR energetyka OR elektrownia OR "magazyn energii" OR wiatrowa OR fotowoltaika OR jądrowa OR ciepłownia OR "rynek mocy" OR OZE)'
+KW_PL = '(energia OR energetyka OR elektrownia OR "magazyn energii" OR wiatrowa OR fotowoltaika OR jądrowa OR ciepłownia OR "rynek mocy" OR OZE OR gaz OR węgiel OR "ceny energii" OR "centra danych" OR sieć)'
 KW_POLAND = "(Poland OR Polish OR Polska)"
-KW_EN = "(Poland OR Polish) (energy OR power OR wind OR solar OR battery OR storage OR nuclear OR gas OR coal OR grid OR heat)"
+KW_EN = "(Poland OR Polish) (energy OR power OR electricity OR wind OR solar OR battery OR storage OR nuclear OR gas OR LNG OR coal OR grid OR heat OR \"data centre\" OR \"data center\")"
 GROUP_KW = {"pl-official": "", "pl-official2": "", "pl-gov": KW_PL, "int-official": KW_POLAND,
             "int-official2": KW_POLAND, "int-official3": KW_POLAND, "pl-press": KW_PL, "pl-press2": KW_PL,
             "int-press": KW_EN, "int-press2": KW_EN, "int-law": KW_EN,
             "pl-official3": KW_PL, "pl-gov2": KW_PL, "pl-gov3": KW_PL, "pl-assoc": "", "pl-press3": KW_PL,
-            "int-official4": KW_POLAND, "int-press3": KW_EN}
+            "int-official4": KW_POLAND, "int-press3": KW_EN, "pl-press4": KW_PL, "int-press4": KW_EN}
 
 def gnews_url(sites, kw, lang):
     q = "(" + " OR ".join("site:" + s for s in sites) + ")" + (" " + kw if kw else "") + " when:7d"
@@ -403,38 +432,119 @@ INVESTORS = (r"pge|enea|energa|orlen|tauron|pej|pse|ure|ze pak|polenergia|syntho
              r"ørsted|orsted|rwe|engie|axpo|fortum|edpr?|westinghouse|bechtel|ge vernova|"
              r"iberdrola|greenvolt|r\.power|dri|dtek|actis|northland|ocean winds|statkraft|qair|"
              r"enefit|cez|čez|eon|e\.on|vattenfall|totalenergies|baltic power|bałtyk|electrum|photon energy")
+# v11: SCOPE = sections A-K of MONITORING_SCOPE_expanded.docx ("when in doubt, capture and tag Low")
 IN_SCOPE = re.compile(
-    r"energ|electric|power (plant|station|market|grid|sector|price|generation|purchase)|\bgrid\b|"
-    r"\bwind\b|offshore|onshore|solar|\bpv\b|photovolt|batter|storage|\bbess\b|"
-    r"nuclear|\bsmr\b|reactor|\bgas\b|ccgt|ocgt|peaker|gas engine|\bcoal\b|lignite|"
-    r"\bheat|\bchp\b|cogenerat|district heating|hydrogen|biomethane|"
-    r"capacity market|capacity auction|\bcfd\b|contract for difference|renewabl|\bppa\b|tariff|"
-    r"interconnect|transmission|substation|turbine|repower|"
-    r"prąd|elektrown|elektrociepł|wiatr|fotowolt|magazyn|jądrow|atomow|reaktor|węgl|"
-    r"ciepł|ciepl|kogenera|gazow|wodór|wodor|biometan|sieci|przesył|dystrybuc|"
-    r"rynek mocy|rynku mocy|aukcj|kontrakt(y|ów)? różnicow|taryf|\boze\b|odnawialn|"
-    r"\b(" + INVESTORS + r")\b", re.I)
-OFF_SCOPE = re.compile(
-    r"\bwwii\b|world war|second world war|nazi|holocaust|reparation|\bvictims\b|"
-    r"\bhistory of\b|warsaw uprising|powstani[ae] warszawsk|\b19(39|44|45)\b|"                                  # v7: history
-    r"\[opinion\]|\bopinion\b|\bop-ed\b|\bcomment(ary)?:|"
+    r"energ|electric|power (plant|station|market|grid|sector|price|generation|purchase|demand|supply|system)|\bgrid\b|"
+    r"\bwind\b|offshore|onshore|solar|\bpv\b|agri-?pv|photovolt|batter|storage|\bbess\b|pumped|hydro|geotherm|"
+    r"nuclear|\bsmr\b|reactor|\bgas\b|\blng\b|\bfsru\b|baltic pipe|gaz-system|ccgt|ocgt|peaker|gas engine|\bcoal\b|lignite|"
+    r"\bheat|\bchp\b|cogenerat|district heating|heat pump|hydrogen|electroly|biomethane|biogas|biomass|waste-to-energy|"
+    r"capacity market|capacity auction|\bcfd\b|contract for difference|renewabl|\bppa\b|tariff|price cap|price freeze|"
+    r"interconnect|transmission|substation|turbine|repower|transformer|curtail|blackout|redispatch|balancing|"
+    r"\bets\b|\bco2\b|carbon price|\bcbam\b|emission allowance|necp|kpeik|pep ?2040|modernisation fund|just transition|"
+    r"data cent(er|re)|smart meter|\bev\b|electric vehicle|charging|vehicle-to-grid|demand response|\bdsr\b|flexibilit|"
+    r"prosumer|net-billing|energy communit|energy cluster|vulnerable consumer|energy poverty|mining region|\bmine\b|"
+    r"cyber|sabotage|critical infrastructure|\bnabe\b|\bkse\b|\bure\b|\bpse\b|\btge\b|entso|\bacer\b|"
+    r"prąd|elektrown|elektrociepł|wiatr|fotowolt|magazyn|jądrow|atomow|reaktor|węgl|wegl|kopalni|górnictw|gornictw|"
+    r"ciepł|ciepl|kogenera|gazow|\bgaz(u|em|ie)?\b|wodór|wodor|biometan|biogaz|biomas|sieci|przesył|dystrybuc|"
+    r"rynek mocy|rynku mocy|aukcj|kontrakt(y|ów)? różnicow|taryf|\boze\b|odnawialn|ceny energii|cen energii|"
+    r"centr(um|a|ów|ach) danych|licznik|elektromobil|ładowar|ladowar|pompy? ciepła|prosument|klaster energi|"
+    r"elastyczn|bilansow|blackout|cyberatak|ustaw\w* (o oze|offshore|wiatrakow)|prawo energetyczne|"
+    r"\b(" + INVESTORS + r"|pgg|węglokoks|weglokoks|bogdanka|kghm|gaz-system|budimex|polimex|siemens energy|"
+    r"vestas|nordex|siemens gamesa|sungrow|tesla|respect energy|columbus|ignitis|eneco|lightsource|ebrd|eib|bgk|pfr|nfośigw|nfosigw)\b", re.I)
+
+HARD_OFF = re.compile(
+    r"\bwwii\b|world war|second world war|nazi|holocaust|reparation|"
+    r"\bhistory of\b|warsaw uprising|powstani[ae] warszawsk|\b19(39|44|45)\b|"
+    r"football|\bsport|olympic|museum|exhibition|\bfilm\b|church|abortion|migra|refugee|"
+    r"\bcrime\b|murder|police|"
+    r"sponsor|konkurs|wolontariat|kariera|rekrutacj|stypendi|piknik|festiwal|maraton|"
+    r"fuel price|petrol|diesel|ceny paliw|stacj[ae] paliw|benzyn|olej napędow|"
+    r"gore street turns to spain and romania|to bring baltic offshore leaders to warsaw|cycle path", re.I)
+SOFT_OFF = re.compile(
     r"\bnato\b|military|\barmy\b|apache|missile|fighter jet|\btanks?\b|security forum|ready to fight|"
-    r"\bdefen[cs]e\b|defen[cs]e (minister|spending|industry)|"                                                     # v7: defence
-    r"coalition partner|quits .*government|\belection\b|presidential (race|campaign)|"
-    r"political party|\bpis\b|konfederacj|\blewica\b|\bpsl\b|polska 2050|"                                       # v7: party politics
-    r"migra|refugee|football|\bsport|olympic|museum|exhibition|\bfilm\b|church|abortion|"
-    r"\bcrime\b|police|murder|court rul|"
-    r"data cent(er|re)s?|centr(um|a|ów|ach) danych|"                                                              # v7: data centres
-    r"\blng terminal|\bfsru\b|terminal lng|lng terminal project brings|cycle path|"                              # v7: LNG terminal
-    r"sabotage|swedish cable|"
-    r"fuel price|petrol|diesel|oil price|crude|"
-    r"wojsk|armi[ai]\b|zbrojeni|rakiet|wybor(y|ach|ów)\b|koalicj|felieton|komentarz:|opinia:|"
-    r"ceny paliw|stacj[ae] paliw|benzyn|olej napędow|ropa naftowa|ropy naftowej|"
-    r"sponsor|konkurs|wolontariat|kariera|rekrutacj|stypendi|piknik|festiwal|maraton", re.I)
+    r"\bdefen[cs]e\b|wojsk|armi[ai]\b|zbrojeni|rakiet|"
+    r"coalition partner|quits .*government|\belection\b|presidential (race|campaign)|political party|"
+    r"\bpis\b|konfederacj|\blewica\b|\bpsl\b|polska 2050|wybor(y|ach|ów)\b|koalicj|"
+    r"court rul|oil price|crude|ropa naftowa|ropy naftowej", re.I)
+ENERGY_LINK = re.compile(
+    r"energ|electric|power|prąd|grid|sieci|wind|wiatr|solar|fotowolt|batter|storage|magazyn|nuclear|jądrow|atom|"
+    r"\bgas\b|gaz|\blng\b|coal|węgl|heat|ciepł|tariff|taryf|ure\b|pse\b|capacity|\bets\b|co2|data cent|centr\w* danych|"
+    r"\b(" + INVESTORS + r")\b", re.I)
+
+# v11.1: POLAND-ONLY GUARD
+PL_MARK = re.compile(
+    r"\bpoland|\bpolish\b|\bpolsk|\bpolsc|\bpolak|\bpl\b|"
+    r"warsaw|warszaw|gdańsk|gdansk|gdyni|szczecin|świnouj|swinouj|krak|wrocław|wroclaw|łódź|lodz|łodz|poznań|poznan|"
+    r"katowic|lublin|rzesz|białyst|bialyst|olsztyn|bydgosz|toruń|torun|kielc|opol|zielon\w* gór|gorzów|"
+    r"śląsk|slask|silesi|pomorz|pomeran|mazow|masovi|wielkopol|małopol|malopol|podkarpac|lubus|kujaw|warmi|podlas|"
+    r"bełchat|belchat|kozienic|połaniec|polaniec|ostrołęk|ostrolek|rybnik|jaworzn|dolna odra|dolnej odry|turów|turow|"
+    r"pątnów|patnow|choczew|lubiatow|kopalin|żarnowiec|zarnowiec|łagisz|lagisz|siersza|stalowa wola|płock|plock|"
+    r"bałtyk|baltyk|baltica|baltic power|baltyk|bc-wind|baltic east|"
+    r"\b(pge|tauron|enea|energa|orlen|pgnig|ze pak|zepak|polenergia|\bpej\b|pse|ure|tge|gaz-system|psg|pgg|"
+    r"bogdanka|węglokoks|kghm|azoty|synthos|nask|nfośigw|nfosigw|bgk|pfr|columbus|r\.power|electrum|respect energy|"
+    r"photon energy polska|nabe)\b|sejm|senat|rp\b|rzeczpospolit|ministerstw|ministry of (climate|energy|state assets) (of poland)?", re.I)
+FOREIGN = re.compile(
+    r"\b(german\w*|niem(cy|iec|czech|iecki\w*)|czech\w*|czes\w*|czechach|lithuan\w*|litw\w*|litewsk\w*|ukrain\w*|"
+    r"slovak\w*|słowac\w*|romani\w*|rumun\w*|spain|spanish|hiszpan\w*|portug\w*|swed\w*|szwec\w*|szwedz\w*|"
+    r"denmark|danish|dani[ai]|duńsk\w*|norw\w*|norweg\w*|norwegi\w*|finland|finnish|finlandi\w*|fińsk\w*|"
+    r"estoni\w*|eston\w*|latvi\w*|łotw\w*|łotews\w*|france|french|francj\w*|francus\w*|britain|british|\buk\b|"
+    r"england|scotland|wielk\w* brytani\w*|brytyjs\w*|ireland|irish|irlandi\w*|netherlands|dutch|holandi\w*|"
+    r"holenders\w*|belgi\w*|ital\w*|włosk\w*|włoch\w*|austri\w*|swiss|switzerland|szwajcar\w*|hungar\w*|węgier\w*|"
+    r"węgrz\w*|bulgari\w*|bułgar\w*|greece|greek|grecj\w*|croati\w*|chorwac\w*|serbi\w*|slovenia\w*|"
+    r"turkey|turkish|turcj\w*|tureck\w*|united states|\busa?\b|\bu\.s\.|america\w*|ameryk\w*|stan\w* zjednoczon\w*|"
+    r"texas|california|canad\w*|kanad\w*|mexic\w*|brazil\w*|chile|china|chinese|chin(y|ach)|chińs\w*|japan\w*|japoni\w*|"
+    r"korea\w*|koreańs\w*|india|indian|indi[ae]|indyjs\w*|australi\w*|vietnam\w*|taiwan\w*|africa\w*|afryk\w*|"
+    r"saudi|qatar\w*|katar\w*|emirat\w*|israel\w*|izrael\w*|egypt\w*|morocc\w*|kazakh\w*|azerbaij\w*|georgia|"
+    r"russia\w*|rosj\w*|rosyjs\w*|belarus\w*|białoru\w*|moldov\w*|mołdaw\w*|scandinavi\w*|skandynaw\w*|nordic|"
+    r"balkan\w*|bałkan\w*|baltic states|państw\w* bałtyck\w*|kaliningrad\w*|królewc\w*|dubai)\b", re.I)
+
+def is_poland(title, summary="", lang="en"):
+    """v11.1: True only when the news is about Poland.
+       - headline names Poland / a Polish place, asset, institution or company -> keep
+       - headline names another country and nothing Polish -> drop (also for Polish-language sources)
+       - Polish-language item with no foreign country in the headline -> keep
+       - English item: the summary must name Poland or a Polish entity"""
+    t = title or ""
+    if PL_MARK.search(t):
+        return True
+    if FOREIGN.search(t):
+        return bool(PL_MARK.search(summary or ""))   # v11.2: partly about Poland (summary names Poland) -> keep
+    if lang == "pl":
+        return True
+    return bool(PL_MARK.search(summary or ""))
 
 def in_scope(title):
     t = title or ""
-    return bool(IN_SCOPE.search(t)) and not OFF_SCOPE.search(t)
+    if HARD_OFF.search(t):
+        return False
+    if SOFT_OFF.search(t) and not ENERGY_LINK.search(t):
+        return False
+    return bool(IN_SCOPE.search(t))
+
+SECTIONS = [
+    ("A", "Policy & market design", re.compile(r"law|act\b|bill|amend|regulat|ustaw|rozporz|consultation|konsultac|sejm|senat|minist|government|rząd|rzad|president|prezydent|tribunal|trybunał|ure\b|tariff|taryf|price (cap|freeze)|capacity market|rynek mocy|rynku mocy|\bcfd\b|state aid|pomoc publiczn|auction|aukcj|necp|kpeik|pep ?2040|\bets\b|cbam|modernisation fund|\bkpo\b|nfoś|nfos|court|sąd|uokik|support scheme|derogation", re.I)),
+    ("B", "Thermal generation & nuclear", re.compile(r"ccgt|ocgt|peaker|gas[- ]fired|gas engine|\bchp\b|cogenerat|kogenera|elektrociepł|\bcoal\b|lignite|węgl|wegl|nuclear|jądrow|atomow|\bsmr\b|bwrx|ap1000|reactor|reaktor|\bnabe\b|\blng\b|fsru|baltic pipe|gaz-system|turbine island|outage", re.I)),
+    ("C", "Storage & renewables", re.compile(r"batter|\bbess\b|storage|magazyn|solar|\bpv\b|fotowolt|wind|wiatr|offshore|onshore|hydro|pumped|biomass|biomas|biogas|biogaz|biomethane|biometan|hydrogen|wodór|wodor|geotherm|\bppa\b|renewabl|odnawialn|\boze\b|repower", re.I)),
+    ("D", "Company & transaction signals", re.compile(r"acqui|sale|sells?|sold|buy|stake|merger|takeover|przejęc|sprzeda|fid\b|financ|loan|bond|obligac|kredyt|results|ebitda|profit|zysk|dividend|dywidend|ceo|prezes|board|zarząd|zarzad|appoint|dismiss|strategy|strategi|contract|umow|epc|tender|przetarg|joint venture|partnership|mou|rating", re.I)),
+    ("E", "Infrastructure & system development", re.compile(r"\bgrid\b|sieci|transmission|przesył|distribution|dystrybuc|substation|interconnect|connection|przyłącz|przylacz|district heating|ciepłown|cieplown|gas grid|gazociąg|pipeline|digitali", re.I)),
+    ("F", "Demand & flexibility", re.compile(r"data cent|centr\w* danych|smart meter|licznik|\bev\b|electric vehicle|elektromobil|charging|ładowar|ladowar|retail|sprzedaż energii|demand|popyt|zużycie|flexibilit|elastyczn|\bdsr\b|demand response|behind-the-meter|prosument|prosumer|aggregat|agregat|industrial", re.I)),
+    ("G", "Competitiveness & just transition", re.compile(r"just transition|sprawiedliw\w* transformac|mining|górnict|gornict|kopaln|miner|bogdanka|\bpgg\b|employment|jobs|zatrudn|vulnerable|ubóstw|ubostw|bon energetyczn|energy poverty|competitiv|konkurencyjn|imported coal|import\w* węgl", re.I)),
+    ("H", "Market data & system operations", re.compile(r"price spike|negative price|ujemn\w* cen|day-ahead|intraday|\btge\b|forward|demand record|rekord|reserve margin|curtail|redispatch|blackout|awari|outage|cross-border flow|import record|export record|cyber|sabotage|sabotaż|emergency|przywołani", re.I)),
+    ("I", "Adjacent sectors affecting power", re.compile(r"\blng\b|gas market|rynek gazu|heat pump|pomp\w* ciepła|electric boiler|steel|stal|chemic|chemiczn|fertili|nawoz|azoty|kghm|hydrogen|wodór|e-fuel|interest rate|stopy procentowe|green bond|charging", re.I)),
+]
+HIGH = re.compile(r"\b(decid|decision|decyzj|award|wins?|won|granted|fid\b|final investment|permit|pozwoleni|licen[cs]|koncesj|auction result|wyniki aukcji|adopt|signed into law|passes|passed|uchwal|przyjął|acqui|takeover|merger|squeeze|sells?|sold|sale of|buys?|bought|przejęc|financ|loan|financial close|kredyt|commission|first power|first electricity|commercial operation|rozruch|cancel|anulow|delay|opóźni|postpone|withdr|terminat|suspend|insolven|restructur)", re.I)
+MEDIUM = re.compile(r"\b(announc|plan|draft|projekt ustawy|consultation|konsultac|tender|przetarg|mou\b|memorand|letter of intent|list intencyjn|pipeline|study|studium|analiz|intend|zamierza|propos|aims? to|seeks?|applies|application|wniosek)", re.I)
+LOW = re.compile(r"\b(opinion|op-ed|comment|felieton|komentarz|analysis|forecast|prognoz|outlook|interview|wywiad|explainer|podcast|webinar|conference|konferencj|weekly|monthly|podsumowanie|przegląd|rumou?r|reportedly|weighs?|considers?|mulls?)", re.I)
+
+def scope_tags(title, summary=""):
+    t = f"{title or ''} {summary or ''}"
+    secs = [k for k, _, rx in SECTIONS if rx.search(t)]
+    if LOW.search(title or ""): pr = "Low"
+    elif HIGH.search(title or ""): pr = "High"
+    elif MEDIUM.search(title or "") or secs: pr = "Medium"
+    else: pr = "Low"
+    if not secs: pr = "Low"
+    return pr, secs
 
 # ── 2. SOURCE PRIORITY ──────────────────────────────────────────────────────
 PAYWALL_PATH = re.compile(r"wysokienapiecie\.pl/ole/", re.I)
@@ -635,7 +745,7 @@ def feed_entries(root):
                it.findtext(ATOM + "published") or it.findtext(ATOM + "updated") or "", it)
 
 
-def fetch(name, url, google=False, polish_feed=False, min_date="2024-01-01", accept_any=None):   # v10: accept_any=(lang, tier)
+def fetch(name, url, google=False, polish_feed=False, min_date=COVERAGE_START, accept_any=None):   # v10: accept_any=(lang, tier)
     req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
         root = ET.fromstring(r.read())
@@ -666,8 +776,11 @@ def fetch(name, url, google=False, polish_feed=False, min_date="2024-01-01", acc
         if not (title and link and date_) or date_ < min_date:
             continue
         hay = f"{title} {desc}"
-        local = lang == "pl"                              # Polish sources are about Poland by definition
-        if not ((local or POLAND.search(hay)) and (POWER.search(hay) or IN_SCOPE.search(title))):
+        if not is_poland(title, desc, lang):              # v11.1: Poland-only guard (Polish sources included)
+            dropped += 1
+            print(f"  NOT-POLAND ({publisher}): {title[:90]}")
+            continue
+        if not (POWER.search(hay) or IN_SCOPE.search(title)):
             continue
         if not in_scope(title):
             dropped += 1
@@ -685,6 +798,7 @@ def fetch(name, url, google=False, polish_feed=False, min_date="2024-01-01", acc
         }
         if is_paid(item):
             item["links"][0]["label"] += " · subscription required"
+        item["priority"], item["scope_sections"] = scope_tags(title, item["summary"])   # v11
         out.append(item)
     return out, dropped
 
@@ -818,7 +932,7 @@ def home_url(site):
 
 def keep_headline(t, lang):
     """Same relevance test the feeds use: about Poland (Polish sites are by definition), power-sector, in scope."""
-    if not ((lang == "pl" or POLAND.search(t)) and (POWER.search(t) or IN_SCOPE.search(t))):
+    if not (is_poland(t, "", lang) and (POWER.search(t) or IN_SCOPE.search(t))):   # v11.1
         return False
     return in_scope(t)
 
@@ -828,7 +942,7 @@ def read_site(src, state, now):
     name, site, tier, lang, g = src
     rep = {"source": name, "site": site, "checked": True, "method": "", "read": [], "items": 0}
     st = state["sites"].setdefault(site, {})
-    min_date = (now - timedelta(days=MAX_AGE_DAYS)).strftime("%Y-%m-%d")
+    min_date = (now - timedelta(days=MAX_AGE_DAYS)).strftime("%Y-%m-%d") if MAX_AGE_DAYS else COVERAGE_START
     today = now.strftime("%Y-%m-%d")
     items = []
     try:
@@ -979,6 +1093,65 @@ def extra_report(status, sigs):
             "not_fetched": [{"source": k, "reason": v} for k, v in EXTRA_SKIP.items()],
             "reference_only": [s["name"] for s in EXTRA_REF], "sources": rows}
 
+# ── E. v11: HISTORICAL BACKFILL (1 Jan 2020 → today) ────────────────────────
+BACKFILL_QUERIES = [   # every query is tied to Poland; edit freely
+    ("pl", '(elektrownia OR "blok gazowo-parowy" OR kogeneracja OR "wygaszanie bloków" OR węgiel) (Polska OR Polsce)'),
+    ("pl", '("elektrownia jądrowa" OR SMR OR PEJ OR "małe reaktory modułowe") (Polska OR Polsce)'),
+    ("pl", '("magazyn energii" OR "magazyny energii" OR fotowoltaika OR "farma wiatrowa" OR "morska farma wiatrowa") (Polska OR Polsce)'),
+    ("pl", '("rynek mocy" OR "aukcja mocy" OR URE OR taryfa OR "ceny energii" OR "Prawo energetyczne" OR "ustawa o OZE")'),
+    ("pl", '(PGE OR Tauron OR Enea OR Energa OR Orlen OR "ZE PAK" OR Polenergia) (inwestycja OR przejęcie OR umowa OR przetarg OR strategia)'),
+    ("pl", '("przyłączenie do sieci" OR PSE OR ciepłownictwo OR "centra danych" OR elastyczność) (Polska OR Polsce)'),
+    ("en", 'Poland (power plant OR CCGT OR OCGT OR coal OR nuclear OR SMR OR "capacity market")'),
+    ("en", 'Poland ("battery storage" OR BESS OR "offshore wind" OR "onshore wind" OR solar OR PPA)'),
+    ("en", 'Poland (PGE OR Tauron OR Enea OR Energa OR Orlen OR Polenergia) (acquisition OR financing OR contract OR strategy)'),
+    ("en", 'Poland (grid OR "data centre" OR "data center" OR "energy prices" OR tariff OR "just transition" OR mining)'),
+]
+BACKFILL_WINDOWS = int(os.environ.get("PPP_BACKFILL_WINDOWS", "3"))
+
+def _month_windows(start, end):
+    y, m = int(start[:4]), int(start[5:7])
+    while True:
+        a = date(y, m, 1)
+        if a > end:
+            return
+        ny, nm = (y + 1, 1) if m == 12 else (y, m + 1)
+        yield a, date(ny, nm, 1)
+        y, m = ny, nm
+
+def backfill(state, now, take):
+    bf = state.setdefault("backfill", {})
+    sig = hashlib.md5(json.dumps([COVERAGE_START, BACKFILL_QUERIES]).encode()).hexdigest()[:10]
+    if bf.get("sig") != sig:
+        bf.clear(); bf.update(sig=sig, next=COVERAGE_START, done=False)
+    rep = {"method": "Google News backfill (month by month)", "from": COVERAGE_START, "next_month": bf.get("next"),
+           "complete": bf.get("done", False), "windows_this_run": 0, "items": 0}
+    if bf.get("done") or BACKFILL_WINDOWS <= 0:
+        return rep
+    today = now.date()
+    for a, b in _month_windows(bf["next"], today):
+        if rep["windows_this_run"] >= BACKFILL_WINDOWS or time.time() - RUN_T0 > RUN_BUDGET - 60:
+            break
+        got = 0
+        for lang, q in BACKFILL_QUERIES:
+            full = f"{q} after:{a.isoformat()} before:{b.isoformat()}"
+            loc = "hl=pl&gl=PL&ceid=PL:pl" if lang == "pl" else "hl=en-GB&gl=GB&ceid=GB:en"
+            url = "https://news.google.com/rss/search?q=" + quote(full) + "&" + loc
+            try:
+                items, _ = fetch(f"Google News backfill · {a:%Y-%m}", url, True, False, COVERAGE_START, (lang, "general"))
+                items = [x for x in items if a.isoformat() <= x["date"] < b.isoformat()]
+                take(items); got += len(items)
+            except Exception as e:
+                print(f"SKIP backfill {a:%Y-%m} ({lang}): {str(e)[:120]}")
+            time.sleep(0.6)
+        print(f"OK   Backfill {a:%Y-%m}: {got} items")
+        rep["windows_this_run"] += 1; rep["items"] += got
+        bf["next"] = b.isoformat()
+        if b > today:
+            bf["done"] = True
+            break
+    rep.update(next_month=bf.get("next"), complete=bf.get("done", False))
+    return rep
+
 def main():
     now = datetime.now(timezone.utc)
     load_extra()                                               # v10
@@ -1047,6 +1220,9 @@ def main():
             print(("OK   " if rec["status"] == "ok" else "SKIP ") + f"Google News · {rec['source']}: {rec.get('items', 0)} items"
                   + (f" - {rec.get('error')}" if rec.get("error") else ""))
 
+    # E. v11: BACKFILL from 1 Jan 2020 (month by month, cursor saved in site_watch.json)
+    status["backfill"] = backfill(state, now, take)
+
     # C. Google News safety net
     if USE_GOOGLE_NEWS:
         for g, url in build_groups().items():
@@ -1066,7 +1242,9 @@ def main():
             status["google_news"].append(rec)
             time.sleep(1)                                      # be polite to Google News
 
-    kept = [s for s in store.values() if in_scope(s.get("title_pl") or s.get("title", ""))]
+    kept = [s for s in store.values() if in_scope(s.get("title_pl") or s.get("title", ""))
+            and is_poland(s.get("title_pl") or s.get("title", ""), s.get("summary", ""), s.get("lang", "en"))
+            and (not s.get("title_pl") or is_poland(s.get("title", ""), s.get("summary", ""), "pl"))]   # v11.1
     for s in kept:
         s["summary"] = tidy(s.get("summary", "")) if s.get("summary") else ""
         if not s.get("change_src") and (not s.get("change") or s["change"].endswith("…")):   # v7: never touch an enriched line
@@ -1077,8 +1255,10 @@ def main():
     print(f"Duplicate clean-up: merged {before - len(kept)} duplicate items")
     for s in kept:
         s["cos_headline"] = headline_companies(s)             # v7
+        if "priority" not in s or "scope_sections" not in s:   # v11: tag items saved by older versions
+            s["priority"], s["scope_sections"] = scope_tags(s.get("title_pl") or s.get("title", ""), s.get("summary", ""))
     names = sorted({n for n, *_ in SOURCES})
-    sigs = sorted(kept, key=lambda s: (s["date"], s["id"]), reverse=True)[:600]
+    sigs = sorted(kept, key=lambda s: (s["date"], s["id"]), reverse=True)[:MAX_ITEMS]   # v11
     OUT.parent.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
@@ -1087,7 +1267,7 @@ def main():
         tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
         tmp.replace(path)
 
-    write(OUT, {"updated": stamp, "fetcher": "v10.3", "sources_monitored": len(names), "signals": sigs})   # v10.2: shows which script wrote the file
+    write(OUT, {"updated": stamp, "fetcher": "v11.2", "sources_monitored": len(names), "coverage_start": COVERAGE_START, "signals": sigs})   # v10.2: shows which script wrote the file
     write(WATCH, state)
     web = status["websites"]
     new_ids = [s["id"] for s in sigs if s["id"] not in old]
@@ -1105,6 +1285,7 @@ def main():
         "polish_items_waiting_for_translation": sum(1 for s in sigs if s.get("lang") == "pl" and not s.get("translated")),
         "rss": status["rss"], "websites": web, "google_news": status["google_news"],
         "extra_google_news": status.get("extra_google_news", []),                 # v10
+        "coverage_start": COVERAGE_START, "backfill": status.get("backfill", {}),   # v11
         "not_monitored": [{"source": n, "reason": r} for n, r in NOT_MONITORED],
         "additional_sources": extra_report(status, sigs),                        # v10
     })
