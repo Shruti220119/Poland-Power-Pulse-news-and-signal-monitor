@@ -4,6 +4,11 @@ on:
     # Backup trigger only. The 30-minute cycle is driven by the "schedule-next" job below.
     - cron: "7,37 * * * *"
   workflow_dispatch:                # "Run workflow" button + self-chaining 30-minute loop
+    inputs:
+      backfill_windows:
+        description: "Months of 2020+ history to backfill in this run (0 = none)"
+        required: false
+        default: "3"
   push:                             # run straight away when the scripts or source list change
     branches: [main]
     paths:
@@ -45,8 +50,8 @@ jobs:
           done
           mkdir -p data
           head -1 scripts/feed_fetcher.py
-          if ! grep -q "RUN_BUDGET" scripts/feed_fetcher.py; then
-            echo "::warning::scripts/feed_fetcher.py is an OLD version (no 12-minute time limit). Upload fetcher v10.3 - runs will be slow."
+          if ! grep -q "is_poland" scripts/feed_fetcher.py; then
+            echo "::warning::scripts/feed_fetcher.py is an OLD version (no 2020 coverage / Poland-only guard). Upload fetcher v11.1."
           fi
           exit $missing
       - name: Fetch sources (existing + additional)
@@ -54,6 +59,7 @@ jobs:
         env:
           AZURE_TRANSLATOR_KEY: ${{ secrets.AZURE_TRANSLATOR_KEY }}
           AZURE_TRANSLATOR_REGION: ${{ secrets.AZURE_TRANSLATOR_REGION }}
+          PPP_BACKFILL_WINDOWS: ${{ github.event.inputs.backfill_windows || '3' }}   # v11: history from 1 Jan 2020
         run: python scripts/feed_fetcher.py
       - name: Enrich new items from the original articles
         timeout-minutes: 4          # v10.5: was unlimited - could hold the job until it was killed
@@ -77,6 +83,8 @@ jobs:
           print("Additional sources checked:", a.get("checked_this_run"), "/", a.get("live_sources"),
                 "· read OK:", a.get("with_at_least_one_ok_read"))
           print("New items this run:", s.get("new_items_this_run"), "· items in feed:", len(sig.get("signals", [])))
+          b = s.get("backfill", {})
+          print("Coverage from:", s.get("coverage_start"), "· backfill next month:", b.get("next_month"), "· complete:", b.get("complete"), "· items this run:", b.get("items"))
           PY
       - name: Commit updated data
         id: commit
