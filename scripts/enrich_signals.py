@@ -1,26 +1,45 @@
-"""Poland Power Pulse - enrich_signals.py (stdlib only).
-Runs after feed_fetcher.py. For each live item in data/signals.json that has not been enriched yet, it opens
-the ORIGINAL article and writes fields the dashboard reads:
-  source_text   - first paragraphs of the article (lead)          → Technology / Asset / Company tagging
-  change        - most informative lead sentence  + change_src    → "What changed / Specifics"
-  capacity_text - capacity stated in the article (MW, MWh, GW …)  → "Affected entities · Capacity"
-  delay_text    - "from <date> to <date>" when the article reports a delay
-  enriched_at   - timestamp (items are enriched once; feed_fetcher.py keeps these fields between runs)
-Headlines, dates and links are never changed. Fields are only written when the article states them."""
-import json, re, html, time, urllib.request
+"""Poland Power Pulse - enrich_signals.py v2.0 (stdlib only, no pip installs).
+
+Runs after feed_fetcher.py. For every live item in data/signals.json it writes an English summary of
+5-6 lines (about 70-110 words) taken from the ORIGINAL article, and translates Polish text into English.
+
+v2.0 (18 Dec 2026)
+  - SUMMARIES FOR GOOGLE NEWS ITEMS: most items (all 2020+ history items and the expanded-scope searches)
+    come from Google News, whose feed has no article text. The Google News link is now resolved to the
+    publisher's own article, the article lead is read, and a 5-6 line summary is written from it.
+    The resolved article link replaces the Google redirect (article_url), so "Open original source" goes
+    straight to the publisher.
+  - TRANSLATION: Polish headlines and summaries are translated into English (Azure AI Translator when the
+    AZURE_TRANSLATOR_KEY secret is set; otherwise the free Google Translate web endpoint). The Polish text
+    is kept in title_pl / summary_pl.
+  - Time-boxed: works newest-first for up to PPP_ENRICH_MINUTES (default 7) per run; the rest continues on
+    the next run. Items whose article cannot be opened are retried up to 3 times.
+  - Also writes, as before: source_text, change (+ change_src), capacity_text, delay_text.
+Headlines, dates and item ids are never changed. Summaries only contain sentences from the article."""
+import base64, json, os, re, html, time, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import quote, urlencode, urlsplit
 
 DATA = Path(__file__).resolve().parent.parent / "data" / "signals.json"
-UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) PolandPowerPulse/10.0 (news monitor)",
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+                    "Chrome/124.0 Safari/537.36 PolandPowerPulse/12",
+      "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
       "Accept-Language": "pl,en;q=0.8"}
-MAX_PER_RUN, TIMEOUT, PAUSE = 60, 15, 0.7
-SKIP_HOSTS = ("news.google.com",)          # Google News redirect pages hold no article text
+TIMEOUT, PAUSE = 15, 0.5
+BUDGET = float(os.environ.get("PPP_ENRICH_MINUTES") or "7") * 60
+MAX_TRIES = 3
+SUM_MIN, SUM_TARGET, SUM_MAX = 45, 75, 115           # words: 5-6 lines in the News Feed
+T0 = time.time()
 
+# ── text helpers ────────────────────────────────────────────────────────────
 P_TAG = re.compile(r"<p\b[^>]*>(.*?)</p>", re.I | re.S)
-DROP = re.compile(r"<(script|style|nav|header|footer|aside|form|noscript)\b.*?</\1>", re.I | re.S)
+DROP = re.compile(r"<(script|style|nav|header|footer|aside|form|noscript|figure|figcaption)\b.*?</\1>", re.I | re.S)
+META = re.compile(r'<meta\b[^>]*(?:property|name)\s*=\s*["\'](?:og:description|description|twitter:description)["\'][^>]*>', re.I)
+CONTENT = re.compile(r'content\s*=\s*["\']([^"\']{40,})["\']', re.I)
 NOISE = re.compile(r"cookie|subscribe|newsletter|zaloguj|log in|sign up|all rights reserved|udostępnij|share this|"
-                   r"czytaj także|read also|advertis|reklama", re.I)
+                   r"czytaj także|czytaj też|read also|read more|advertis|reklama|prenumerat|polub nas|follow us|"
+                   r"zdjęcie:|photo:|fot\.|źródło:|source:|©|javascript|przeglądark|browser", re.I)
 NUM = r"(\d{1,3}(?:[ ,]\d{3})+(?:\.\d+)?|\d+(?:[.,]\d+)?)"
 CAP = re.compile(NUM + r"\s?(GW|MWe|MWp|MWac|MWt|MW)\b(?:\s?/\s?" + NUM + r"\s?(GWh|MWh))?", re.I)
 CAP_BAD = re.compile(r"(PLN|zł|EUR|€|\$|per|/kW|capacity (market|auction)|aukcj)\s*$", re.I)
@@ -30,38 +49,201 @@ DATEW = re.compile(r"\b((?:Q[1-4]|H[12])\s?20\d\d|(?:January|February|March|Apri
 STRONG = re.compile(r"\b(sign|award|select|acquir|sell|sold|buy|start|begin|complet|commission|approv|adopt|"
                     r"launch|secur|reach|deliver|install|win|won|order|financ|decid|podpisa|rozpocz|zakończ|wybra)\w*", re.I)
 
+
 def clean(t):
-    t = html.unescape(re.sub(r"<[^>]+>", " ", t or ""))
+    t = html.unescape(html.unescape(re.sub(r"<[^>]+>", " ", t or "")))
     return re.sub(r"\s+", " ", t).strip()
 
-def get(url):
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-        raw = r.read(3_000_000)
-        return raw.decode(r.headers.get_content_charset() or "utf-8", errors="replace")
 
-def lead(page, n=4):
-    page = DROP.sub(" ", page)
-    paras = [clean(p) for p in P_TAG.findall(page)]
-    paras = [p for p in paras if len(p.split()) >= 12 and not NOISE.search(p)]
-    return " ".join(paras[:n])[:2500]
+def words(t):
+    return len(str(t or "").split())
+
 
 def sentences(t):
-    return [s.strip() for s in re.split(r"(?<=[.!?])\s+(?=[A-ZĄĆĘŁŃÓŚŹŻ0-9\"„(])", t) if s.strip()]
+    t = re.sub(r"\b(ok|np|tzw|ul|mln|mld|tys|r|nr|godz|Inc|Ltd|Co|Corp|No|St|Mr|Dr|approx|vs)\.(?=\s)", r"\1§", t or "")
+    return [s.replace("§", ".").strip() for s in re.split(r"(?<=[.!?])\s+(?=[A-ZĄĆĘŁŃÓŚŹŻ0-9\"„(])", t) if s.strip()]
 
+
+def wset(t):
+    return set(re.findall(r"\w{4,}", (t or "").lower()))
+
+
+def overlap(a, b):
+    A, B = wset(a), wset(b)
+    return len(A & B) / max(1, len(A | B))
+
+
+def get(url, data=None, headers=None):
+    h = dict(UA, **(headers or {}))
+    req = urllib.request.Request(url, data=data, headers=h)
+    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+        raw = r.read(3_000_000)
+        return r.geturl(), raw.decode(r.headers.get_content_charset() or "utf-8", errors="replace")
+
+
+# ── 1. resolve a Google News link to the publisher's article ────────────────
+def gn_id(url):
+    p = urlsplit(url or "")
+    if p.netloc.lower().endswith("news.google.com"):
+        parts = [x for x in p.path.split("/") if x]
+        if len(parts) >= 2 and parts[-2] in ("articles", "read"):
+            return parts[-1]
+    return ""
+
+
+def gn_decode_old(aid):
+    """Older Google News ids carry the article URL inside the base64 text."""
+    try:
+        raw = base64.urlsafe_b64decode(aid + "=" * (-len(aid) % 4))
+    except Exception:
+        return ""
+    m = re.search(rb"https?://[\x21-\x7e]+", raw)
+    if not m:
+        return ""
+    u = m.group(0).decode("ascii", "ignore")
+    return "" if "AU_yqL" in u else u
+
+
+def gn_decode_new(aid):
+    """Newer ids: read the signature from the article page, then ask Google's batchexecute endpoint."""
+    _, page = get(f"https://news.google.com/rss/articles/{aid}")
+    sg = re.search(r'data-n-a-sg="([^"]+)"', page)
+    ts = re.search(r'data-n-a-ts="([^"]+)"', page)
+    if not (sg and ts):
+        return ""
+    inner = ('["garturlreq",[["X","X",["X","X"],null,null,1,1,"US:en",null,1,null,null,null,null,null,0,1],'
+             '"X","X",1,[1,1,1],1,1,null,0,0,null,0],"%s",%s,"%s"]' % (aid, ts.group(1), sg.group(1)))
+    body = "f.req=" + quote(json.dumps([[["Fbv4je", inner]]]))
+    _, txt = get("https://news.google.com/_/DotsSplashUi/data/batchexecute", data=body.encode(),
+                 headers={"Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"})
+    parsed = json.loads(txt.split("\n\n")[1])[:-2]
+    return json.loads(parsed[0][2])[1]
+
+
+def resolve(url):
+    aid = gn_id(url)
+    if not aid:
+        return url
+    u = gn_decode_old(aid)
+    if u:
+        return u
+    try:
+        return gn_decode_new(aid) or ""
+    except Exception as e:
+        print(f"  GOOGLE-LINK not resolved: {str(e)[:70]}")
+        return ""
+
+
+# ── 2. read the article ─────────────────────────────────────────────────────
+def article(page):
+    page = DROP.sub(" ", page)
+    paras = [clean(p) for p in P_TAG.findall(page)]
+    paras = [p for p in paras if words(p) >= 10 and not NOISE.search(p)]
+    lead = " ".join(paras[:8])[:4000]
+    desc = ""
+    for tag in META.findall(page):
+        m = CONTENT.search(tag)
+        if m:
+            desc = clean(m.group(1)); break
+    return lead, desc
+
+
+def make_summary(lead, desc, title, rss=""):
+    """5-6 lines (about 70-110 words) of whole sentences from the article; never invented text."""
+    pool = []
+    for src in (desc, lead, rss):
+        for s in sentences(src):
+            if words(s) < 6 or NOISE.search(s) or overlap(s, title) > 0.7:
+                continue
+            if any(overlap(s, p) > 0.6 for p in pool):
+                continue
+            pool.append(s)
+    out, n = [], 0
+    for s in pool:
+        w = words(s)
+        if n >= SUM_TARGET or (n and n + w > SUM_MAX):
+            break
+        if not n and w > SUM_MAX:                     # one very long first sentence: cut at a clause
+            s = " ".join(s.split()[:SUM_MAX]).rstrip(",;:") + "…"
+            w = SUM_MAX
+        out.append(s if re.search(r"[.!?…]$", s) else s + ".")
+        n += w
+    return " ".join(out), n
+
+
+# ── 3. translation (Azure when the key is set, otherwise the free Google endpoint) ──
+TR_KEY, TR_REGION = os.environ.get("AZURE_TRANSLATOR_KEY", ""), os.environ.get("AZURE_TRANSLATOR_REGION", "")
+FREE_TR = (os.environ.get("PPP_FREE_TRANSLATE") or "on").lower() not in ("off", "0", "no", "false")
+_azure_ok = bool(TR_KEY)
+
+
+def _azure(texts):
+    global _azure_ok
+    if not _azure_ok:
+        return None
+    try:
+        req = urllib.request.Request(
+            "https://api.cognitive.microsofttranslator.com/translate?api-version=3.0&from=pl&to=en",
+            data=json.dumps([{"Text": t} for t in texts]).encode(),
+            headers={"Ocp-Apim-Subscription-Key": TR_KEY, "Ocp-Apim-Subscription-Region": TR_REGION,
+                     "Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=25) as r:
+            return [x["translations"][0]["text"] for x in json.loads(r.read())]
+    except Exception as e:
+        print(f"  AZURE TRANSLATE failed ({str(e)[:60]}) - switching to the free translator for this run")
+        _azure_ok = False
+        return None
+
+
+def _free_one(text):
+    out = []
+    for chunk in _chunks(text, 1400):
+        url = ("https://translate.googleapis.com/translate_a/single?client=gtx&sl=pl&tl=en&dt=t&q=" + quote(chunk))
+        _, body = get(url)
+        data = json.loads(body)
+        out.append("".join(seg[0] for seg in (data[0] or []) if seg and seg[0]))
+        time.sleep(0.15)
+    return " ".join(out).strip()
+
+
+def _chunks(text, size):
+    parts, cur = [], ""
+    for s in sentences(text) or [text]:
+        if cur and len(cur) + len(s) + 1 > size:
+            parts.append(cur); cur = s
+        else:
+            cur = (cur + " " + s).strip()
+    if cur:
+        parts.append(cur)
+    return parts
+
+
+def translate(texts):
+    texts = [t or "" for t in texts]
+    res = _azure(texts) if TR_KEY else None
+    if res:
+        return res
+    if not FREE_TR:
+        return None
+    try:
+        return [_free_one(t) if t.strip() else "" for t in texts]
+    except Exception as e:
+        print(f"  FREE TRANSLATE failed: {str(e)[:80]}")
+        return None
+
+
+# ── 4. other fields (unchanged logic from v1) ───────────────────────────────
 def best_change(text, title):
-    tw = set(re.findall(r"\w{4,}", (title or "").lower()))
     best, score = "", -1
     for s in sentences(text)[:6]:
-        w = len(s.split())
+        w = words(s)
         if not 8 <= w <= 40:
             continue
-        sw = set(re.findall(r"\w{4,}", s.lower()))
-        overlap = len(sw & tw) / max(1, len(sw | tw))
-        sc = (2 if STRONG.search(s) else 0) + (1 if CAP.search(s) or re.search(r"\d", s) else 0) - (3 if overlap > 0.8 else 0)
+        sc = (2 if STRONG.search(s) else 0) + (1 if re.search(r"\d", s) else 0) - (3 if overlap(s, title) > 0.8 else 0)
         if sc > score:
             best, score = s, sc
     return best
+
 
 def capacity(text):
     out = []
@@ -73,6 +255,7 @@ def capacity(text):
             out.append(v)
     return " · ".join(out[:3])
 
+
 def delay(text):
     for s in sentences(text):
         if DELAY.search(s):
@@ -81,44 +264,116 @@ def delay(text):
                 return f"from {ds[0]} to {ds[-1]}"
     return ""
 
+
+# ── 5. one item ─────────────────────────────────────────────────────────────
+def is_polish(s):
+    return s.get("lang") == "pl"
+
+
+def needs_work(s):
+    if s.get("summary_method") in ("article", "unavailable"):
+        return is_polish(s) and not s.get("translated")
+    return True
+
+
+def enrich(s):
+    stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    title_orig = s.get("title_pl") or s.get("title") or ""
+    link0 = (s.get("links") or [{}])[0].get("url", "")
+    url = s.get("article_url") or resolve(link0)
+    lead = desc = ""
+    if url:
+        try:
+            final, page = get(url)
+            url = final
+            lead, desc = article(page)
+        except Exception as e:
+            print(f"  SKIP {url[:80]}: {str(e)[:60]}")
+    if url and url != link0 and not gn_id(url):
+        s["article_url"] = url
+        s["links"][0]["url"] = url                      # "Open original source" goes to the publisher
+    summ, n = make_summary(lead, desc, title_orig, s.get("summary_pl") or s.get("summary") or "")
+    ok = n >= 25
+    if ok:
+        if is_polish(s):
+            s["summary_pl"] = summ                      # Polish article text; English set by translation below
+            s["summary"] = summ
+        else:
+            s["summary"] = summ
+        s["summary_method"], s["summary_src"] = "article", url
+    else:
+        s["sum_tries"] = s.get("sum_tries", 0) + 1
+        if s["sum_tries"] >= MAX_TRIES:
+            s["summary_method"] = "unavailable"
+    # translation of Polish items: headline + summary
+    if is_polish(s):
+        pl_title = s.get("title_pl") or s.get("title", "")
+        pl_sum = s.get("summary_pl") if ok else (s.get("summary_pl") or s.get("summary") or "")
+        need_title = not s.get("translated")
+        res = translate(([pl_title] if need_title else []) + [pl_sum or ""])
+        if res:
+            if need_title:
+                s["title_pl"], s["title"] = pl_title, res[0] or pl_title
+                res = res[1:]
+            if pl_sum and res and res[0]:
+                s["summary_pl"], s["summary"] = pl_sum, res[0]
+            s["translated"] = True
+            s.pop("tr_pending", None)
+    # what changed / capacity / delay (only once)
+    if lead and not s.get("source_text"):
+        s["source_text"] = lead[:2500]
+        if not is_polish(s):
+            ch = best_change(lead, title_orig)
+            if ch:
+                s["change"], s["change_src"] = ch, url
+        cap = capacity(lead)
+        if cap:
+            s["capacity_text"] = cap
+            s["capacity_src"] = [{"label": s.get("publisher", "Source"), "url": url, "type": "press"}]
+        dl = delay(lead)
+        if dl:
+            s["delay_text"] = dl
+            s["delay_src"] = [{"label": s.get("publisher", "Source"), "url": url, "type": "press"}]
+    if is_polish(s) and s.get("summary") and s.get("translated") and not s.get("change_src"):
+        first = sentences(s["summary"])[:1]
+        if first and 6 <= words(first[0]) <= 35:
+            s["change"] = first[0]
+    s["enriched_at"] = stamp
+    return ok
+
+
 def main():
     if not DATA.exists():
         print("No data/signals.json - run feed_fetcher.py first"); return
     doc = json.loads(DATA.read_text(encoding="utf-8"))
-    todo = [s for s in doc.get("signals", []) if not s.get("enriched_at")]
-    done = 0
-    for s in todo[:MAX_PER_RUN]:
-        url = (s.get("links") or [{}])[0].get("url", "")
-        stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
-        if not url or any(h in url for h in SKIP_HOSTS):
-            s["enriched_at"] = stamp; continue
+    sigs = doc.get("signals", [])
+    todo = [s for s in sigs if needs_work(s)]
+    # items with no summary first, then untranslated Polish, then newest first
+    todo.sort(key=lambda s: (bool(s.get("summary")) and words(s.get("summary")) >= 40,
+                             not (is_polish(s) and not s.get("translated")), [-ord(c) for c in s.get("date", "")]))
+    print(f"Translation: {'Azure AI Translator' if TR_KEY else ('free Google endpoint' if FREE_TR else 'OFF')} · "
+          f"{len(todo)} items need a summary or translation")
+    done = summ = 0
+    for s in todo:
+        if time.time() - T0 > BUDGET:
+            break
         try:
-            text = lead(get(url))
+            summ += 1 if enrich(s) else 0
         except Exception as e:
-            print(f"  SKIP {url[:80]}: {str(e)[:60]}")
-            s.setdefault("enrich_tries", 0); s["enrich_tries"] += 1
-            if s["enrich_tries"] >= 3:
-                s["enriched_at"] = stamp
-            continue
-        if text:
-            s["source_text"] = text
-            ch = best_change(text, s.get("title_pl") or s.get("title"))
-            if ch and s.get("lang") != "pl":            # Polish lead stays as context; translated title is used
-                s["change"], s["change_src"] = ch, url
-            cap = capacity(text)
-            if cap:
-                s["capacity_text"] = cap
-                s["capacity_src"] = [{"label": s.get("publisher", "Source"), "url": url, "type": "press"}]
-            dl = delay(text)
-            if dl:
-                s["delay_text"] = dl
-                s["delay_src"] = [{"label": s.get("publisher", "Source"), "url": url, "type": "press"}]
-        s["enriched_at"] = stamp
+            print(f"  ERROR {s.get('id')}: {str(e)[:80]}")
         done += 1
         time.sleep(PAUSE)
+        if done % 25 == 0:                                 # save progress regularly
+            tmp = DATA.with_suffix(".json.tmp")
+            tmp.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8"); tmp.replace(DATA)
     tmp = DATA.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8"); tmp.replace(DATA)
-    print(f"Enriched {done} items · {max(0, len(todo) - MAX_PER_RUN)} waiting for the next run")
+    have = sum(1 for s in sigs if s.get("summary_method") == "article" or words(s.get("summary")) >= 40)
+    pl_left = sum(1 for s in sigs if is_polish(s) and not s.get("translated"))
+    print(f"Enriched {done} items this run ({summ} new article summaries) · "
+          f"{max(0, len(todo) - done)} waiting for the next run")
+    print(f"Summaries in feed: {have}/{len(sigs)} items · Polish items still untranslated: {pl_left}")
+
 
 if __name__ == "__main__":
     main()
