@@ -1,0 +1,51 @@
+name: AI headlines and summaries
+
+on:
+  workflow_run:                       # runs automatically right after every feed update
+    workflows: ["Update live news feed"]
+    types: [completed]
+  workflow_dispatch:                  # or by hand: Actions -> AI headlines and summaries -> Run workflow
+    inputs:
+      minutes:
+        description: "Minutes of AI work in this run"
+        default: "25"
+
+permissions:
+  contents: write
+  models: read                        # lets GITHUB_TOKEN call GitHub Models - no key or account needed
+
+concurrency:
+  group: ai-rewrite
+  cancel-in-progress: false
+
+jobs:
+  rewrite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Write AI headlines and summaries from the original articles
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PPP_AI_MINUTES: ${{ github.event.inputs.minutes || '25' }}
+        run: python scripts/ai_rewrite.py
+      - name: Save
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          cp data/ai_rewrites.json "$RUNNER_TEMP/ai_rewrites.json"
+          for i in 1 2 3; do
+            git add data/signals.json data/ai_rewrites.json
+            git diff --cached --quiet && { echo "Nothing to commit"; exit 0; }
+            git commit -m "AI headlines and summaries" && git push && exit 0
+            echo "Feed changed meanwhile - re-applying the AI results to the newest feed"
+            git fetch origin && git reset --hard "origin/${{ github.event.repository.default_branch }}"
+            cp "$RUNNER_TEMP/ai_rewrites.json" data/ai_rewrites.json
+            python scripts/ai_rewrite.py --apply-only
+          done
+          exit 1
