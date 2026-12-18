@@ -30,7 +30,7 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 30             # v10.5: was 20 - too short when the fetcher + enrich ran long,
+    timeout-minutes: 45             # v12.2: fetch (25) + summaries & translation (10) + saving
                                     # so the job was killed before "Commit updated data"
     concurrency:
       group: feed-update-v105
@@ -56,12 +56,15 @@ jobs:
           done
           mkdir -p data
           head -1 scripts/feed_fetcher.py
-          if ! grep -q "HISTORY_QUERIES" scripts/feed_fetcher.py; then
-            echo "::warning::scripts/feed_fetcher.py is an OLD version - the 2020 history will not be collected. Upload fetcher v12.0."
+          if ! grep -q "translator_name" scripts/feed_fetcher.py; then
+            echo "::warning::scripts/feed_fetcher.py is an OLD version - upload fetcher v12.2."
+          fi
+          if ! grep -q "make_summary" scripts/enrich_signals.py; then
+            echo "::warning::scripts/enrich_signals.py is an OLD version - summaries will not be written. Upload enrich_signals v2.0."
           fi
           exit $missing
       - name: Fetch sources (existing + additional)
-        timeout-minutes: 22         # v10.5: hard stop for the fetcher only
+        timeout-minutes: 25         # v12.2: hard stop for the fetcher only
         env:
           AZURE_TRANSLATOR_KEY: ${{ secrets.AZURE_TRANSLATOR_KEY }}
           AZURE_TRANSLATOR_REGION: ${{ secrets.AZURE_TRANSLATOR_REGION }}
@@ -70,9 +73,13 @@ jobs:
         run: |
           [ -z "$PPP_BACKFILL_WINDOWS" ] && unset PPP_BACKFILL_WINDOWS
           python scripts/feed_fetcher.py
-      - name: Enrich new items from the original articles
-        timeout-minutes: 4          # v10.5: was unlimited - could hold the job until it was killed
+      - name: Write summaries and translate Polish items
+        timeout-minutes: 10         # v12.2: enrich_signals v2 stops itself after PPP_ENRICH_MINUTES
         continue-on-error: true     # a slow or failed article read must not block publishing
+        env:
+          AZURE_TRANSLATOR_KEY: ${{ secrets.AZURE_TRANSLATOR_KEY }}
+          AZURE_TRANSLATOR_REGION: ${{ secrets.AZURE_TRANSLATOR_REGION }}
+          PPP_ENRICH_MINUTES: "8"
         run: python scripts/enrich_signals.py
       - name: Show run summary
         if: always()
@@ -96,6 +103,8 @@ jobs:
           print("Mode:", s.get("mode"), "· coverage from:", s.get("coverage_start"), "· earliest item in feed:", s.get("earliest_item"))
           print("History: next month to collect", b.get("next_month"), "· complete:", b.get("complete"), "· months this run:", b.get("windows_this_run"), "· items this run:", b.get("items"))
           print("Items by year:", s.get("items_by_year"))
+          sg = sig.get("signals", [])
+          print("Items with an article summary:", sum(1 for x in sg if x.get("summary_method") == "article"), "/", len(sg), "· Polish items still untranslated:", sum(1 for x in sg if x.get("lang") == "pl" and not x.get("translated")))
           PY
       - name: Commit updated data
         id: commit
