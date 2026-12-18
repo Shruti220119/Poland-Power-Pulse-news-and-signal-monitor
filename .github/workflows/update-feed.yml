@@ -30,7 +30,7 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 45             # v12.2: fetch (25) + summaries & translation (10) + saving
+    timeout-minutes: 55             # v12.3: fetch (25) + summaries & translation (10) + saving
                                     # so the job was killed before "Commit updated data"
     concurrency:
       group: feed-update-v105
@@ -56,15 +56,15 @@ jobs:
           done
           mkdir -p data
           head -1 scripts/feed_fetcher.py
-          if ! grep -q "translator_name" scripts/feed_fetcher.py; then
-            echo "::warning::scripts/feed_fetcher.py is an OLD version - upload fetcher v12.2."
+          if ! grep -q "NOT_POWER" scripts/feed_fetcher.py; then
+            echo "::error::scripts/feed_fetcher.py is an OLD version (no strict scope / translation) - upload fetcher v12.3."; missing=1
           fi
           if ! grep -q "make_summary" scripts/enrich_signals.py; then
             echo "::warning::scripts/enrich_signals.py is an OLD version - summaries will not be written. Upload enrich_signals v2.0."
           fi
           exit $missing
       - name: Fetch sources (existing + additional)
-        timeout-minutes: 25         # v12.2: hard stop for the fetcher only
+        timeout-minutes: 30         # v12.3: fetch + batched translation
         env:
           AZURE_TRANSLATOR_KEY: ${{ secrets.AZURE_TRANSLATOR_KEY }}
           AZURE_TRANSLATOR_REGION: ${{ secrets.AZURE_TRANSLATOR_REGION }}
@@ -74,12 +74,13 @@ jobs:
           [ -z "$PPP_BACKFILL_WINDOWS" ] && unset PPP_BACKFILL_WINDOWS
           python scripts/feed_fetcher.py
       - name: Write summaries and translate Polish items
-        timeout-minutes: 10         # v12.2: enrich_signals v2 stops itself after PPP_ENRICH_MINUTES
+        timeout-minutes: 15         # v12.3: enrich_signals v2.1 stops itself after PPP_ENRICH_MINUTES
         continue-on-error: true     # a slow or failed article read must not block publishing
         env:
           AZURE_TRANSLATOR_KEY: ${{ secrets.AZURE_TRANSLATOR_KEY }}
           AZURE_TRANSLATOR_REGION: ${{ secrets.AZURE_TRANSLATOR_REGION }}
-          PPP_ENRICH_MINUTES: "8"
+          PPP_ENRICH_MINUTES: "12"
+          PPP_ENRICH_WORKERS: "8"
         run: python scripts/enrich_signals.py
       - name: Show run summary
         if: always()
@@ -94,7 +95,7 @@ jobs:
           sig = json.load(open("data/signals.json"))
           print("Fetcher:", sig.get("fetcher"), "· signals.json updated =", sig.get("updated"))
           print("Run finished:", s.get("run_finished_utc"))
-          print("Translation:", s.get("translation"))
+          print("Translation:", s.get("translation"), "· scope filter:", s.get("scope_filter", "OLD - upload fetcher v12.3"))
           print("Websites OK:", s.get("websites_ok"), "/", s.get("websites_read_directly"))
           print("Additional sources checked:", a.get("checked_this_run"), "/", a.get("live_sources"),
                 "· read OK:", a.get("with_at_least_one_ok_read"))
