@@ -1,0 +1,33 @@
+name: Translate Polish backlog
+
+on:
+  workflow_dispatch:          # run by hand: Actions -> Translate Polish backlog -> Run workflow
+
+permissions:
+  contents: write
+
+concurrency:
+  group: feed-update          # never runs at the same time as "Update live news feed"
+  cancel-in-progress: false
+
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Translate remaining Polish headlines and summaries
+        env:
+          AZURE_TRANSLATOR_KEY: ${{ secrets.AZURE_TRANSLATOR_KEY }}
+          AZURE_TRANSLATOR_REGION: ${{ secrets.AZURE_TRANSLATOR_REGION }}
+          PPP_TRANSLATE_MINUTES: "40"
+        run: python scripts/translate_backlog.py
+      - name: Save translated feed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/signals.json
+          git diff --cached --quiet && echo "Nothing to commit" || (git commit -m "Translate Polish backlog" && git pull --rebase && git push)
