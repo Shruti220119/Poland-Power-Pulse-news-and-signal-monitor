@@ -1,4 +1,17 @@
-"""Poland Power Pulse - live feed fetcher v11.2 (stdlib only, no pip installs).
+"""Poland Power Pulse - live feed fetcher v12.0 (stdlib only, no pip installs).
+v12.0 (18 Dec 2026): HISTORY FROM 2020 THAT ACTUALLY RUNS + EXPANDED-SCOPE SEARCHES
+  - Why 2020 news was missing: the month-by-month history search ran LAST in each run and stopped once the
+    run had used 10 minutes - which the website reading already used - so it never collected a month.
+  - Now the history search runs FIRST, with its own time budget (HISTORY_BUDGET), 6 months per run by default
+    (2020 -> today fills in automatically within about a day of 30-minute runs).
+  - History mode: PPP_MODE=history skips the live sources and only collects history (36 months per run by
+    default, ~18 minutes). Started from "Run workflow" (mode = history).
+  - History queries cover all expanded-scope sections A-I in Polish and English (HISTORY_QUERIES, 20 searches
+    per month). Changing them restarts the history from Jan 2020 automatically.
+  - Expanded-scope searches also run for the last 7 days on every live run (section F), so new
+    data-centre, grid, demand, just-transition, market-operations and gas/LNG news is picked up.
+  - Polish items that could not be translated are retried every run (up to TRANSLATE_PER_RUN).
+  - Duplicate check is faster (word sets cached) so thousands of history items do not slow the run.
 v11.2 (17 Dec 2026): items PARTLY about Poland are kept - a headline naming another country is accepted
   when the summary names Poland or a Polish entity (e.g. a multi-country deal that includes Polish assets).
 v11.1 (17 Dec 2026): POLAND-ONLY GUARD
@@ -64,7 +77,10 @@ USE_GOOGLE_NEWS = True                          # v9: safety net only - every si
 WORKERS = 16                                    # v10.3: websites read in parallel (was 12)
 TIMEOUT = 12                                    # v10.3: seconds per request (was 15)
 DIRECT_BUDGET = 6 * 60                          # v10.3: stop starting new sites after 6 minutes (was 15)
-RUN_BUDGET = 11 * 60                            # v10.3: after this, remaining searches are skipped so the run ends on time
+MODE = (os.environ.get("PPP_MODE") or "live").strip().lower()   # v12: "live" (default) or "history"
+HISTORY_BUDGET = int(os.environ.get("PPP_HISTORY_MINUTES") or ("18" if MODE == "history" else "6")) * 60   # v12
+RUN_BUDGET = (11 * 60) + (0 if MODE == "history" else HISTORY_BUDGET)   # v12: live searches get their 11 min after history
+TRANSLATE_PER_RUN = int(os.environ.get("PPP_TRANSLATE_PER_RUN", "400"))   # v12: retry untranslated Polish items
 RUN_T0 = time.time()
 COVERAGE_START = "2020-01-01"                   # v11: news is captured from this date
 MAX_ITEMS = 6000                                # v11: items kept in signals.json (was 600)
@@ -612,7 +628,17 @@ def canon(url):
     p = urlsplit(url or "")
     return (p.netloc.lower().removeprefix("www.") + p.path.rstrip("/")).lower()
 
+_WCACHE = {}
 def words(t):
+    w = _WCACHE.get(t)
+    if w is not None:
+        return w
+    if len(_WCACHE) > 50000:
+        _WCACHE.clear()
+    _WCACHE[t] = w = _words(t)
+    return w
+
+def _words(t):
     x = " " + (t or "").lower() + " "
     for rx, rep in SYN:
         x = re.sub(rx, rep, x)
@@ -628,8 +654,13 @@ def lead_name(title):
             return w.lower()
     return ""
 
+def _ord(x):
+    if x.get("_ordd") != x["date"]:
+        x["_ord"], x["_ordd"] = date.fromisoformat(x["date"]).toordinal(), x["date"]
+    return x["_ord"]
+
 def days(a, b):
-    return abs((date.fromisoformat(a["date"]) - date.fromisoformat(b["date"])).days)
+    return abs(_ord(a) - _ord(b))
 
 def same_event(a, b):
     d = days(a, b)
@@ -681,7 +712,11 @@ def merge(keep, drop):
 def dedupe(items):
     out = []
     for s in sorted(items, key=lambda s: (s["date"], s["id"])):          # v7: id tie-break → identical order every run
-        for i, o in enumerate(out):
+        lo = len(out)                                                    # v12: only items within 14 days can match
+        while lo > 0 and days(out[lo - 1], s) <= 14:
+            lo -= 1
+        for i in range(lo, len(out)):
+            o = out[i]
             rule = same_event(o, s)
             if rule:
                 keep, drop = (s, o) if better(s, o) else (o, s)
@@ -1093,20 +1128,42 @@ def extra_report(status, sigs):
             "not_fetched": [{"source": k, "reason": v} for k, v in EXTRA_SKIP.items()],
             "reference_only": [s["name"] for s in EXTRA_REF], "sources": rows}
 
-# ── E. v11: HISTORICAL BACKFILL (1 Jan 2020 → today) ────────────────────────
-BACKFILL_QUERIES = [   # every query is tied to Poland; edit freely
-    ("pl", '(elektrownia OR "blok gazowo-parowy" OR kogeneracja OR "wygaszanie bloków" OR węgiel) (Polska OR Polsce)'),
-    ("pl", '("elektrownia jądrowa" OR SMR OR PEJ OR "małe reaktory modułowe") (Polska OR Polsce)'),
-    ("pl", '("magazyn energii" OR "magazyny energii" OR fotowoltaika OR "farma wiatrowa" OR "morska farma wiatrowa") (Polska OR Polsce)'),
-    ("pl", '("rynek mocy" OR "aukcja mocy" OR URE OR taryfa OR "ceny energii" OR "Prawo energetyczne" OR "ustawa o OZE")'),
-    ("pl", '(PGE OR Tauron OR Enea OR Energa OR Orlen OR "ZE PAK" OR Polenergia) (inwestycja OR przejęcie OR umowa OR przetarg OR strategia)'),
-    ("pl", '("przyłączenie do sieci" OR PSE OR ciepłownictwo OR "centra danych" OR elastyczność) (Polska OR Polsce)'),
-    ("en", 'Poland (power plant OR CCGT OR OCGT OR coal OR nuclear OR SMR OR "capacity market")'),
-    ("en", 'Poland ("battery storage" OR BESS OR "offshore wind" OR "onshore wind" OR solar OR PPA)'),
-    ("en", 'Poland (PGE OR Tauron OR Enea OR Energa OR Orlen OR Polenergia) (acquisition OR financing OR contract OR strategy)'),
-    ("en", 'Poland (grid OR "data centre" OR "data center" OR "energy prices" OR tariff OR "just transition" OR mining)'),
+# ── E. v12: HISTORY FROM 1 JAN 2020 (month-by-month Google News searches) ────
+# Every query is tied to Poland and together they cover expanded-scope sections A-I. Edit freely:
+# a change restarts the history from COVERAGE_START on the next run.
+HISTORY_QUERIES = [
+    # A. Policy & market design
+    ("pl", '("rynek mocy" OR "aukcja mocy" OR "Prawo energetyczne" OR "ustawa o OZE" OR "ustawa wiatrakowa" OR "ustawa offshore")'),
+    ("pl", '(URE OR taryfa OR "ceny energii" OR "zamrożenie cen" OR "bon energetyczny") (prąd OR energia)'),
+    ("en", 'Poland ("capacity market" OR "energy law" OR "RES Act" OR "wind law" OR tariff OR "price freeze" OR "energy regulator")'),
+    # B. Thermal generation & nuclear (incl. gas / LNG)
+    ("pl", '(elektrownia OR "blok gazowo-parowy" OR kogeneracja OR elektrociepłownia OR "wygaszanie bloków") (Polska OR Polsce)'),
+    ("pl", '("elektrownia jądrowa" OR SMR OR "Polskie Elektrownie Jądrowe" OR "małe reaktory")'),
+    ("en", 'Poland ("power plant" OR CCGT OR "coal plant" OR lignite OR nuclear OR SMR OR LNG OR "Baltic Pipe")'),
+    # C. Storage & renewables
+    ("pl", '("magazyn energii" OR "magazyny energii" OR fotowoltaika OR "farma wiatrowa" OR "morska farma wiatrowa" OR biometan) (Polska OR Polsce)'),
+    ("en", 'Poland ("battery storage" OR BESS OR "offshore wind" OR "onshore wind" OR "solar farm" OR PPA OR hydrogen)'),
+    # D. Company & transaction signals
+    ("pl", '(PGE OR Tauron OR Enea OR Energa OR Orlen OR PGNiG OR "ZE PAK" OR Polenergia) (inwestycja OR przejęcie OR umowa OR przetarg OR strategia OR finansowanie)'),
+    ("en", 'Poland (PGE OR Tauron OR Enea OR Energa OR Orlen OR PGNiG OR Polenergia) (acquisition OR financing OR contract OR strategy OR stake)'),
+    # E. Infrastructure & system development
+    ("pl", '("przyłączenie do sieci" OR "sieć przesyłowa" OR "sieć dystrybucyjna" OR PSE OR "Gaz-System" OR ciepłownictwo) (energia OR prąd OR gaz)'),
+    ("en", 'Poland (grid OR transmission OR interconnector OR "district heating" OR "grid connection")'),
+    # F. Demand & flexibility
+    ("pl", '("centra danych" OR "liczniki zdalnego odczytu" OR elektromobilność OR "stacje ładowania" OR elastyczność OR prosument) energia'),
+    ("en", 'Poland ("data centre" OR "data center" OR "smart meter" OR "electric vehicle" OR "demand response" OR prosumer) energy'),
+    # G. Competitiveness & just transition
+    ("pl", '(górnictwo OR kopalnia OR "sprawiedliwa transformacja" OR PGG OR Bogdanka OR "ubóstwo energetyczne")'),
+    ("en", 'Poland ("just transition" OR "coal mining" OR miners OR "energy-intensive" OR "energy poverty")'),
+    # H. Market data & system operations
+    ("pl", '(PSE OR TGE) ("ceny energii" OR rekord OR "okres przywołania" OR awaria OR "ujemne ceny" OR import)'),
+    ("en", 'Poland ("electricity prices" OR "power prices" OR blackout OR "record demand" OR "negative prices" OR sabotage) grid'),
+    # I. Adjacent sectors affecting power
+    ("pl", '(wodór OR "pompy ciepła" OR LNG OR "rynek gazu" OR Azoty OR KGHM) energia (Polska OR Polsce)'),
+    ("en", 'Poland (hydrogen OR "heat pumps" OR "gas market" OR LNG OR "green bonds") energy'),
 ]
-BACKFILL_WINDOWS = int(os.environ.get("PPP_BACKFILL_WINDOWS", "3"))
+BACKFILL_QUERIES = HISTORY_QUERIES                      # name kept for older notes
+BACKFILL_WINDOWS = int(os.environ.get("PPP_BACKFILL_WINDOWS") or ("36" if MODE == "history" else "6"))
 
 def _month_windows(start, end):
     y, m = int(start[:4]), int(start[5:7])
@@ -1118,39 +1175,97 @@ def _month_windows(start, end):
         yield a, date(ny, nm, 1)
         y, m = ny, nm
 
+def gn_search(q, lang, extra):
+    loc = "hl=pl&gl=PL&ceid=PL:pl" if lang == "pl" else "hl=en-GB&gl=GB&ceid=GB:en"
+    return "https://news.google.com/rss/search?q=" + quote(f"{q} {extra}") + "&" + loc
+
 def backfill(state, now, take):
+    """v12: collects one calendar month at a time from COVERAGE_START; runs FIRST with its own time budget."""
+    t0 = time.time()
     bf = state.setdefault("backfill", {})
-    sig = hashlib.md5(json.dumps([COVERAGE_START, BACKFILL_QUERIES]).encode()).hexdigest()[:10]
+    sig = hashlib.md5(json.dumps([COVERAGE_START, HISTORY_QUERIES]).encode()).hexdigest()[:10]
     if bf.get("sig") != sig:
-        bf.clear(); bf.update(sig=sig, next=COVERAGE_START, done=False)
-    rep = {"method": "Google News backfill (month by month)", "from": COVERAGE_START, "next_month": bf.get("next"),
-           "complete": bf.get("done", False), "windows_this_run": 0, "items": 0}
+        bf.clear(); bf.update(sig=sig, next=COVERAGE_START, done=False, months={})
+    bf.setdefault("months", {})
+    today = now.date()
+    if bf.get("done") and bf.get("next", "") <= today.isoformat()[:7] + "-01":
+        bf["done"] = False                              # a new month started since the history was completed
+    rep = {"method": "Google News history (month by month)", "mode": MODE, "from": COVERAGE_START,
+           "next_month": bf.get("next"), "complete": bf.get("done", False), "windows_this_run": 0, "items": 0}
     if bf.get("done") or BACKFILL_WINDOWS <= 0:
         return rep
-    today = now.date()
     for a, b in _month_windows(bf["next"], today):
-        if rep["windows_this_run"] >= BACKFILL_WINDOWS or time.time() - RUN_T0 > RUN_BUDGET - 60:
+        if rep["windows_this_run"] >= BACKFILL_WINDOWS or time.time() - t0 > HISTORY_BUDGET - 45:
             break
-        got = 0
-        for lang, q in BACKFILL_QUERIES:
-            full = f"{q} after:{a.isoformat()} before:{b.isoformat()}"
-            loc = "hl=pl&gl=PL&ceid=PL:pl" if lang == "pl" else "hl=en-GB&gl=GB&ceid=GB:en"
-            url = "https://news.google.com/rss/search?q=" + quote(full) + "&" + loc
+        got, filtered, errors = 0, 0, 0
+        for lang, q in HISTORY_QUERIES:
+            url = gn_search(q, lang, f"after:{a.isoformat()} before:{b.isoformat()}")
             try:
-                items, _ = fetch(f"Google News backfill · {a:%Y-%m}", url, True, False, COVERAGE_START, (lang, "general"))
+                items, d = fetch(f"History · {a:%Y-%m}", url, True, False, COVERAGE_START, (lang, "general"))
                 items = [x for x in items if a.isoformat() <= x["date"] < b.isoformat()]
-                take(items); got += len(items)
+                for x in items:
+                    x["detected"] = "history"
+                take(items); got += len(items); filtered += d
             except Exception as e:
-                print(f"SKIP backfill {a:%Y-%m} ({lang}): {str(e)[:120]}")
-            time.sleep(0.6)
-        print(f"OK   Backfill {a:%Y-%m}: {got} items")
+                errors += 1
+                print(f"  SKIP history {a:%Y-%m} [{lang}] {q[:40]}: {str(e)[:100]}")
+            time.sleep(0.8)
+        if errors == len(HISTORY_QUERIES):              # Google blocked every search: retry this month next run
+            print(f"FAIL History {a:%Y-%m}: all searches failed - will retry next run")
+            break
+        bf["months"][f"{a:%Y-%m}"] = {"items": got, "filtered_out": filtered, "failed_searches": errors}
+        print(f"OK   History {a:%Y-%m}: {got} items kept · {filtered} filtered out (not Poland / out of scope)")
         rep["windows_this_run"] += 1; rep["items"] += got
         bf["next"] = b.isoformat()
         if b > today:
             bf["done"] = True
             break
-    rep.update(next_month=bf.get("next"), complete=bf.get("done", False))
+    rep.update(next_month=bf.get("next"), complete=bf.get("done", False),
+               months_collected=len(bf["months"]), minutes=round((time.time() - t0) / 60, 1))
     return rep
+
+# ── F. v12: EXPANDED-SCOPE SEARCHES FOR NEW NEWS (last 7 days, every live run) ──
+def scope_searches(take, status):
+    recs = []
+    for lang, q in HISTORY_QUERIES:
+        rec = {"source": f"Scope search [{lang}] {q[:50]}", "checked": True, "method": "expanded-scope search (7 days)"}
+        if time.time() - RUN_T0 > RUN_BUDGET:
+            rec.update(status="skipped", error="time budget reached", items=0); recs.append(rec); continue
+        try:
+            items, d = fetch("Scope search", gn_search(q, lang, "when:7d"), True, False, COVERAGE_START, (lang, "general"))
+            take(items)
+            rec.update(status="ok", items=len(items), out_of_scope=d)
+        except Exception as e:
+            rec.update(status="error", error=str(e)[:200], items=0)
+        recs.append(rec)
+        time.sleep(0.6)
+    ok = sum(1 for r in recs if r.get("status") == "ok")
+    print(f"OK   Expanded-scope searches: {ok}/{len(recs)} ran · {sum(r.get('items', 0) for r in recs)} items")
+    status["scope_searches"] = recs
+
+def translate_pending(store):
+    """v12: Polish items saved without a translation (no key, or translator down) are retried here."""
+    if not TR_KEY:
+        return 0
+    todo = [s for s in store.values() if s.get("lang") == "pl" and not s.get("translated")][:TRANSLATE_PER_RUN]
+    done = 0
+    for i in range(0, len(todo), 20):
+        if time.time() - RUN_T0 > RUN_BUDGET + 120:
+            break
+        chunk = todo[i:i + 20]
+        heads = translate([x["title"] for x in chunk])
+        if not heads:
+            break
+        sums = translate([x.get("summary") or "-" for x in chunk]) or [None] * len(chunk)
+        for x, h, sm in zip(chunk, heads, sums):
+            x["title_pl"], x["title"], x["translated"] = x["title"], h, True
+            if sm and x.get("summary"):
+                x["summary_pl"], x["summary"] = x["summary"], sm
+            x["change"] = change_line(x["title"], x.get("summary", ""))
+            done += 1
+    if done:
+        print(f"OK   Translated {done} Polish items saved earlier without a translation")
+    return done
 
 def main():
     now = datetime.now(timezone.utc)
@@ -1176,8 +1291,14 @@ def main():
             store[s["id"]] = keep_enrichment(s, old)             # v7: enrichment survives the refresh
             found[s["publisher"]] = found.get(s["publisher"], 0) + 1
 
+    # E. v12: HISTORY FIRST (own time budget) - month by month from 1 Jan 2020
+    status["backfill"] = backfill(state, now, take)
+    b = status["backfill"]
+    print(f"History: next month {b.get('next_month')} · complete {b.get('complete')} · {b.get('items')} items this run")
+    if MODE == "history":
+        print("History mode: live sources skipped in this run")
     # A. known RSS feeds
-    for name, url in FEEDS.items():
+    for name, url in (FEEDS.items() if MODE != "history" else []):
         rec = {"source": name, "checked": True, "method": "known RSS feed", "read": [url]}
         try:
             items, dropped = fetch(name, url, False, name in POLISH_FEEDS)
@@ -1190,8 +1311,10 @@ def main():
         status["rss"].append(rec)
 
     # B. every other website, read directly
-    site_items, status["websites"] = read_all_sites(state, now)
-    take(site_items)
+    if MODE != "history":
+        site_items, status["websites"] = read_all_sites(state, now)
+        take(site_items)
+        scope_searches(take, status)                       # F. v12
 
     # D. v10: Google News searches of the additional sources (last EXTRA_GN_DAYS days, 4 at a time)
     status["extra_google_news"] = []
@@ -1212,7 +1335,7 @@ def main():
             rec.update(status="error", error=str(e)[:200], items=0)
             return [], rec
     with ThreadPoolExecutor(max_workers=EXTRA_GN_WORKERS) as ex:
-        for items, rec in ex.map(run_gn, EXTRA_GN):
+        for items, rec in ex.map(run_gn, EXTRA_GN if MODE != "history" else []):
             new = [x for x in items if x["id"] not in store]
             take(items)
             rec["new_items"] = len(new)
@@ -1220,11 +1343,9 @@ def main():
             print(("OK   " if rec["status"] == "ok" else "SKIP ") + f"Google News · {rec['source']}: {rec.get('items', 0)} items"
                   + (f" - {rec.get('error')}" if rec.get("error") else ""))
 
-    # E. v11: BACKFILL from 1 Jan 2020 (month by month, cursor saved in site_watch.json)
-    status["backfill"] = backfill(state, now, take)
-
     # C. Google News safety net
-    if USE_GOOGLE_NEWS:
+    translate_pending(store)                                   # v12
+    if USE_GOOGLE_NEWS and MODE != "history":
         for g, url in build_groups().items():
             rec = {"source": g, "checked": True, "method": "Google News safety net"}
             if time.time() - RUN_T0 > RUN_BUDGET + 90:              # v10.3: skip the rest if the run is late
@@ -1257,6 +1378,8 @@ def main():
         s["cos_headline"] = headline_companies(s)             # v7
         if "priority" not in s or "scope_sections" not in s:   # v11: tag items saved by older versions
             s["priority"], s["scope_sections"] = scope_tags(s.get("title_pl") or s.get("title", ""), s.get("summary", ""))
+    for s in kept:
+        s.pop("_ord", None); s.pop("_ordd", None)
     names = sorted({n for n, *_ in SOURCES})
     sigs = sorted(kept, key=lambda s: (s["date"], s["id"]), reverse=True)[:MAX_ITEMS]   # v11
     OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -1267,7 +1390,7 @@ def main():
         tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
         tmp.replace(path)
 
-    write(OUT, {"updated": stamp, "fetcher": "v11.2", "sources_monitored": len(names), "coverage_start": COVERAGE_START, "signals": sigs})   # v10.2: shows which script wrote the file
+    write(OUT, {"updated": stamp, "fetcher": "v12.0", "sources_monitored": len(names), "coverage_start": COVERAGE_START, "signals": sigs})   # v10.2: shows which script wrote the file
     write(WATCH, state)
     web = status["websites"]
     new_ids = [s["id"] for s in sigs if s["id"] not in old]
@@ -1286,6 +1409,9 @@ def main():
         "rss": status["rss"], "websites": web, "google_news": status["google_news"],
         "extra_google_news": status.get("extra_google_news", []),                 # v10
         "coverage_start": COVERAGE_START, "backfill": status.get("backfill", {}),   # v11
+        "mode": MODE, "scope_searches": status.get("scope_searches", []),          # v12
+        "earliest_item": min((s["date"] for s in sigs), default=""),               # v12
+        "items_by_year": {y: sum(1 for s in sigs if s["date"][:4] == y) for y in sorted({s["date"][:4] for s in sigs})},
         "not_monitored": [{"source": n, "reason": r} for n, r in NOT_MONITORED],
         "additional_sources": extra_report(status, sigs),                        # v10
     })
