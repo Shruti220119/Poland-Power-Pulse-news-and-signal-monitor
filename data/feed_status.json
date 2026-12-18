@@ -1,12 +1,12 @@
 {
- "run_started_utc": "2026-12-18T21:19:46+00:00",
- "run_finished_utc": "2026-12-18T21:37:38+00:00",
+ "run_started_utc": "2026-12-18T21:50:23+00:00",
+ "run_finished_utc": "2026-12-18T22:08:26+00:00",
  "translation": "free Google endpoint",
  "scope_filter": "v12.3 strict monitoring scope",
  "items_with_article_summary": 2778,
  "registry_sources": 224,
  "websites_read_directly": 174,
- "websites_ok": 155,
+ "websites_ok": 153,
  "websites_failed": [
   "BGK — Modernisation / Energy Transformation Fund",
   "Bloomberg",
@@ -19,11 +19,13 @@
   "RCL (Government Legislation Centre)",
   "Reuters",
   "SeeNews",
+  "Sejm",
   "TotalEnergies",
   "Traders Union — Companies (EN)",
   "Utility Dive",
   "Ørsted",
   "CEEnergyNews",
+  "Baltic Wind",
   "Renewables Now",
   "offshoreWIND.biz",
   "Offshore Energy"
@@ -31,12 +33,13 @@
  "read_by_site_feed": 40,
  "read_by_news_page": 104,
  "google_news_safety_net": "on",
- "new_items_this_run": 1,
+ "new_items_this_run": 2,
  "new_item_ids": [
-  "live-9f43416a1c"
+  "live-cd6dd570a9",
+  "live-1cd27639bb"
  ],
- "items_in_feed": 3252,
- "polish_items_waiting_for_translation": 2668,
+ "items_in_feed": 3254,
+ "polish_items_waiting_for_translation": 2669,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -89,9 +92,9 @@
    "read": [
     "https://balticwind.eu/feed/"
    ],
-   "status": "ok",
-   "items": 15,
-   "out_of_scope": 85
+   "status": "error",
+   "error": "HTTP Error 500: Internal Server Error",
+   "items": 0
   },
   {
    "source": "Renewables Now",
@@ -306,7 +309,7 @@
     "https://www.bankier.pl/wiadomosc/"
    ],
    "items": 0,
-   "links_on_page": 147,
+   "links_on_page": 148,
    "status": "ok"
   },
   {
@@ -1290,7 +1293,10 @@
     "https://www.orlen.pl/pl"
    ],
    "items": 0,
-   "links_on_page": 58,
+   "links_on_page": 14,
+   "page_errors": [
+    "https://www.orlen.pl/pl: Remote end closed connection without response"
+   ],
    "status": "ok"
   },
   {
@@ -1769,8 +1775,9 @@
    "read": [
     "https://www.sejm.gov.pl/rss.nsf/feed.xsp?symbol=NEWS"
    ],
-   "items": 1,
-   "status": "ok"
+   "items": 0,
+   "status": "error",
+   "error": "syntax error: line 1, column 0"
   },
   {
    "source": "Senate of Poland",
@@ -1820,7 +1827,7 @@
     "https://www.stockwatch.pl/w-mediach/captortx"
    ],
    "items": 0,
-   "links_on_page": 151,
+   "links_on_page": 150,
    "status": "ok"
   },
   {
@@ -1945,7 +1952,7 @@
     "https://tradersunion.com/"
    ],
    "items": 0,
-   "links_on_page": 69,
+   "links_on_page": 70,
    "status": "ok"
   },
   {
@@ -1971,7 +1978,7 @@
     "https://ua.news/"
    ],
    "items": 0,
-   "links_on_page": 40,
+   "links_on_page": 38,
    "status": "ok"
   },
   {
@@ -2154,7 +2161,7 @@
     "https://tech.yahoo.com/news/"
    ],
    "items": 0,
-   "links_on_page": 189,
+   "links_on_page": 190,
    "status": "ok"
   },
   {
@@ -3518,7 +3525,7 @@
   "2023": 168,
   "2024": 806,
   "2025": 977,
-  "2026": 1301
+  "2026": 1303
  },
  "not_monitored": [
   {
