@@ -1,4 +1,12 @@
-"""Poland Power Pulse - live feed fetcher v12.2 (stdlib only, no pip installs).
+"""Poland Power Pulse feed fetcher
+v12.3 (18 Dec 2026): STRICT MONITORING SCOPE + FAST TRANSLATION
+  - Scope: a headline is kept only if it is about the power sector (CORE) and is not CSR / sponsorship / sport /
+    tourism / culture / salt mines / consumer advice / opinion & interviews / job ads / transport / non-power
+    business (NOT_POWER). The test is re-applied to EVERY stored item on every run, so old off-scope items
+    are removed from signals.json automatically.
+  - Translation: Polish headlines and summaries are sent to the translator in batches (one request per
+    ~3,500 characters instead of one per text), up to 3,000 items / 7 minutes per run.
+Poland Power Pulse - live feed fetcher v12.2 (stdlib only, no pip installs).
 v12.2 (18 Dec 2026): TRANSLATION THAT ALWAYS RUNS + SUMMARIES KEPT
   - Translation no longer depends on the Azure key alone: if AZURE_TRANSLATOR_KEY is missing or rejected, the
     free Google Translate web endpoint is used (switch off with PPP_FREE_TRANSLATE=off).
@@ -84,9 +92,9 @@ DIRECT_BUDGET = 6 * 60                          # v10.3: stop starting new sites
 MODE = (os.environ.get("PPP_MODE") or "live").strip().lower()                    # v12: "live" (default) or "history"
 HISTORY_BUDGET = int(os.environ.get("PPP_HISTORY_MINUTES") or ("15" if MODE == "history" else "4")) * 60   # v12.2
 RUN_BUDGET = (11 * 60) + (0 if MODE == "history" else HISTORY_BUDGET)              # v12: live searches keep their 11 min
-TRANSLATE_PER_RUN = int(os.environ.get("PPP_TRANSLATE_PER_RUN") or "400")          # v12: retry untranslated Polish items
-TRANSLATE_BUDGET = int(os.environ.get("PPP_TRANSLATE_MINUTES") or "4") * 60          # v12.2: own time for translation
-STEP_LIMIT = 23 * 60                                                                # v12.2: whole fetch step (workflow allows 25 min)
+TRANSLATE_PER_RUN = int(os.environ.get("PPP_TRANSLATE_PER_RUN") or "3000")          # v12: retry untranslated Polish items
+TRANSLATE_BUDGET = int(os.environ.get("PPP_TRANSLATE_MINUTES") or "7") * 60          # v12.2: own time for translation
+STEP_LIMIT = 28 * 60                                                                # v12.2: whole fetch step (workflow allows 25 min)
 RUN_T0 = time.time()
 COVERAGE_START = "2020-01-01"                   # v11: news is captured from this date
 MAX_ITEMS = 6000                                # v11: items kept in signals.json (was 600)
@@ -549,13 +557,63 @@ def is_poland(title, summary="", lang="en"):
     return bool(PL_MARK.search(summary or ""))
 
 
-def in_scope(title):
+# ── v12.3 STRICT SCOPE (monitoring scope only) ──────────────────────────────
+# An item is kept only when its headline is (1) about the power sector AND (2) about one of the
+# monitoring-scope topics, and (3) is not CSR / sport / lifestyle / consumer advice / opinion / off-topic.
+CORE = re.compile(
+    r"electric|electricity|power (plant|station|market|grid|sector|price|generation|purchase|demand|supply|system|unit|project)|"
+    r"\bgrid\b|\bwind\b|wind farm|offshore|onshore|solar|\bpv\b|photovolt|batter|storage|\bbess\b|pumped|hydropower|"
+    r"nuclear|\bsmr\b|reactor|ccgt|ocgt|gas[- ]fired|gas turbine|\bcoal\b|lignite|\bchp\b|cogenerat|district heating|heat pump|"
+    r"hydrogen|electroly|biomethane|biogas|biomass|capacity market|capacity auction|\bcfd\b|renewabl|\bppa\b|"
+    r"energy (price|tariff|market|security|transition|storage|bill|sector|policy|company|group|law|act|regulat|mix|cluster|communit)|"
+    r"interconnect|transmission|substation|turbine|repower|curtail|blackout|redispatch|balancing|\bets\b|\bco2\b|carbon|cbam|"
+    r"necp|pep ?2040|utilit|\blng\b|\bfsru\b|baltic pipe|gas (market|price|supply|import|grid|pipeline)|data cent|smart meter|"
+    r"prosumer|net-billing|\bmine\b|mines\b|mining|energy|elektromobil|electromobil|charging|ładowar|rynk\w* (energii|gazu|mocy)|\bmoc\w* zainstal|produkcj\w* energii|"
+    r"prąd|energi[ai] elektryczn|elektrown|elektrociepł|ciepłown|cieplown|wiatr|farm\w* wiatrow|fotowolt|magazyn\w* energii|"
+    r"jądrow|atomow|reaktor|węgl|wegl|kopal(ni|ń)|górnict|gornict|ciepł\w* systemow|kogenera|bloku? gazow|gazow|\bgaz(u|em|ie)?\b|"
+    r"wodór|wodor|biometan|biogaz|biomas|sieci (elektro|energ|przesył|dystryb|ciepł|gaz)|przesył|dystrybuc|operator\w* system|"
+    r"rynek mocy|rynku mocy|aukcj\w* (oze|mocy|offshore)|kontrakt\w* różnicow|taryf|\boze\b|odnawialn|cen\w* (energii|prądu|gazu|ciepła)|"
+    r"\bdsr\b|wymian\w* licznik|centr\w* danych|licznik\w* (zdaln|inteligent)|prosument|net-billing|klaster\w* energ|spółdziel\w* energ|bilansow|"
+    r"energetyk[aiętuo]\b|energetyczn|energii\b|turbin|\bgas\b|magazyn\w* (energii|ciepła)|nfoś|nfos|cyberat\w* .*(energ|tauron|pge|enea|orlen|pse)|infrastruktur\w* krytyczn|"
+    r"tauron\w*|\benei\b|\benea\w*|\benerg(a|i|ą|ę|ę)\b|orlen\w*|lotos|"
+    r"\benergi\w*|energetyc|ciepła\b|ciepło\b|ogrzewan|pomp\w* ciepła|uprawnie\w* do emisji|\bets\b|"
+    r"\b(pge|tauron|enea|energa|orlen|pgnig|pse|ure|tge|gaz-system|ze pak|zepak|polenergia|pej|pgg|bogdanka|węglokoks|weglokoks|nabe|"
+    r"baltic power|bałtyk|baltyk|baltica|osge|synthos green|qair|photon energy|r\.power|engie|fortum|equinor|ørsted|orsted|rwe|iberdrola|"
+    r"edpr|axpo|statkraft|northland|ocean winds|electrum|greenvolt|eneris|polsat energi|westinghouse|gazprom)\b", re.I)
+
+NOT_POWER = re.compile(   # CSR, sport, lifestyle, consumer advice, opinion, general business with no power angle
+    r"sponsor|sponsoring|\bklub\w*|drużyn|druzyn|mecz\w*|\bliga\b|ligi\b|esport|e-sport|league of legends|\bmsi\b|siatk|piłk|pilk|"
+    r"koszyk|hokej|żużel|zuzel|kibic|turnie|zawodnik|olimpi|mistrzost|\bsport|football|volleyball|basketball|"
+    r"turyst|tourism|tourist|wakac|holiday|kultur|koncert|concert|teatr|muzeum|museum|wystaw|exhibition|film|serial|"
+    r"dokument\w* (o|tv)|\bksiąż|book|"
+    r"uczni|szkoł|szkol|school|student|dzieci|children|młodzież|mlodziez|youth|seniorz|charit|fundacj\w* (pge|tauron|enea|energa|orlen)|"
+    r"wolontar|volunteer|darowizn|donat|konkurs|competition for|nagrod\w* (dla|w konkursie)|plebiscyt|ranking pracodaw|employer brand|"
+    r"kobiet|women in|dzień (wiatru|ziemi|dziecka)|world wind day|piknik|festyn|festiwal|"
+    r"jak wybrać|jak wybrac|poradnik|krok po kroku|czy warto|ile kosztuje|ile zapłacisz|how to choose|tips for|"
+    r"opinion|op-ed|felieton|komentarz|wywiad|interview|podcast|webinar|"
+    r"venture capital|\bvc/pe\b|fundusz\w* vc|kryptowalut|crypto|nieruchomoś|real estate|mieszkani|housing|"
+    r"wielick|sol(i)? kamienn|salt mine|kopalni\w* soli|wypad\w* drogow|car crash|"
+    r"na świecie|world'?s (largest|fastest|first)|"
+    r"\bbal(e|u)?\b|bankiet|galeri|kopalnia sztuki|projekt mojego życia|powiśl|podprowadzaj|\brow\b|zawalił|pazern|"
+    r"falownik|inwerter|\binverter|wprowadza (nowy|nową|nowe|do oferty)|blaupunkt|podwodn|horror|"
+    r"horoskop|pogoda na|weather forecast|stadion|wisla plock|wisła płock|tauron liga|pge narodow|on loan|handball|piłkar|"
+    r"media regionaln|pomysł na weekend|wieża ciśnień|talent|konsultant\w* snu|\bwstawać|energy drink|napoj|energetyki podbijają|"
+    r"autobus|\bbus(es)?\b|pociąg|tramwaj|\bsamochod(?!\w* elektr)|\bcars?\b|toyota|hyundai|car of the year|ai clearing|biedronk|"
+    r"zmarł|nie żyje|\bdied\b|obituar|renault|jaskini|ochry|piasku|kapitalocen|butl\w* z gaz|strona \d+ z \d+|arkusz zleceń|"
+    r"instructor|\bjob\b|oferta pracy|opuszczon|abandoned|łapacz mgły|\bkin(o|ie)\b|\brap(er\w*|ow\w*|u|ie)?\b|dopalacz|sklep|tesla model|"
+    r"airbus|samolot|aircraft|ghan|meksyk|mexic|"
+    r"top ?10|historia kombinatu|ciemny dym|\bvc\b|startup|start-up|voice of poland|sanepid", re.I)
+
+def in_scope(title, summary=""):
+    """v12.3: strict monitoring-scope test on the headline (the summary is only used to rescue clear power items)."""
     t = title or ""
-    if HARD_OFF.search(t):
+    if HARD_OFF.search(t) or NOT_POWER.search(t):
         return False
     if SOFT_OFF.search(t) and not ENERGY_LINK.search(t):
         return False
-    return bool(IN_SCOPE.search(t))
+    if len(t.split()) < 3:                     # bare labels such as "Tauron" or "Innowacja | TAURON Wytwarzanie"
+        return False
+    return bool(CORE.search(t))
 
 
 SECTIONS = [
@@ -669,6 +727,45 @@ def _free_one(text):
     return " ".join(out).strip()
 
 
+def _free_post(text):
+    """v12.3: one POST call (no URL-length limit); retries on HTTP 429 / network errors."""
+    body = urlencode({"q": text}).encode()
+    for attempt in range(4):
+        try:
+            req = urllib.request.Request("https://translate.googleapis.com/translate_a/single?client=gtx&sl=pl&tl=en&dt=t",
+                                         data=body, headers={**UA, "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"})
+            with urllib.request.urlopen(req, timeout=25) as r:
+                data = json.loads(r.read().decode("utf-8", errors="replace"))
+            return "".join(seg[0] for seg in (data[0] or []) if seg and seg[0])
+        except Exception as e:
+            if attempt == 3:
+                raise
+            time.sleep(2 * (attempt + 1))
+    return ""
+
+
+def _free_batch(texts):
+    """v12.3: many short texts in ONE request (joined by new lines) - ~20x faster than one call per text.
+       Falls back to one call per text when the line count does not come back unchanged."""
+    out = [""] * len(texts)
+    idx = [i for i, t in enumerate(texts) if (t or "").strip() and t != "-"]
+    i = 0
+    while i < len(idx):
+        group, size = [], 0
+        while i < len(idx) and (not group or size + len(texts[idx[i]]) < 3500):
+            group.append(idx[i]); size += len(texts[idx[i]]) + 1; i += 1
+        clean_lines = [re.sub(r"\s+", " ", texts[k]).strip() for k in group]
+        res = _free_post("\n".join(clean_lines)).split("\n")
+        if len(res) == len(group):
+            for k, r in zip(group, res):
+                out[k] = r.strip()
+        else:
+            for k in group:
+                out[k] = _free_one(texts[k])
+        time.sleep(0.3)
+    return out
+
+
 def translate(texts):
     if not texts:
         return None
@@ -678,7 +775,8 @@ def translate(texts):
     if not FREE_TR:
         return None
     try:
-        return [_free_one(t) if (t or "").strip() and t != "-" else (t or "") for t in texts]
+        res = _free_batch(texts)
+        return [r or (t if t == "-" else "") for r, t in zip(res, texts)]
     except Exception as e:
         print(f"  FREE TRANSLATE failed: {str(e)[:80]}")
         return None
@@ -1367,10 +1465,10 @@ def translate_pending(store):
     todo.sort(key=lambda s: s.get("date", ""), reverse=True)            # newest first
     todo = todo[:TRANSLATE_PER_RUN]
     done = 0
-    for i in range(0, len(todo), 20):
+    for i in range(0, len(todo), 40):
         if time.time() > deadline:
             break
-        chunk = todo[i:i + 20]
+        chunk = todo[i:i + 40]
         heads = translate([x["title"] for x in chunk])
         if not heads:
             break
@@ -1405,8 +1503,8 @@ def main():
     state.setdefault("sites", {}); state.setdefault("pages", {})
     store, found = dict(old), {}
     status = {"rss": [], "websites": [], "google_news": []}
-    print("Fetcher v12.2 · mode:", MODE)
-    print("Fetcher v12.2 · translation:", translator_name() or "OFF (no AZURE_TRANSLATOR_KEY and PPP_FREE_TRANSLATE=off)")
+    print("Fetcher v12.3 · mode:", MODE)
+    print("Fetcher v12.3 · translation:", translator_name() or "OFF (no AZURE_TRANSLATOR_KEY and PPP_FREE_TRANSLATE=off)")
 
     def take(items, translate_now=True):
         for s in items:
@@ -1493,6 +1591,7 @@ def main():
     translate_pending(store)
 
     kept = [s for s in store.values() if in_scope(s.get("title_pl") or s.get("title", ""))
+            and not (s.get("title_pl") and NOT_POWER.search(s.get("title", "")))      # v12.3: English headline too
             and is_poland(s.get("title_pl") or s.get("title", ""), s.get("summary", ""), s.get("lang", "en"))
             and (not s.get("title_pl") or is_poland(s.get("title", ""), s.get("summary", ""), "pl"))]   # v11.1
     for s in kept:
@@ -1519,7 +1618,7 @@ def main():
         tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
         tmp.replace(path)
 
-    write(OUT, {"updated": stamp, "fetcher": "v12.2", "sources_monitored": len(names),
+    write(OUT, {"updated": stamp, "fetcher": "v12.3", "sources_monitored": len(names),
                 "coverage_start": COVERAGE_START, "signals": sigs})
     write(WATCH, state)
     web = status["websites"]
@@ -1527,6 +1626,7 @@ def main():
     write(STATUS, {
         "run_started_utc": now.isoformat(timespec="seconds"), "run_finished_utc": stamp,
         "translation": translator_name() or "OFF",
+        "scope_filter": "v12.3 strict monitoring scope",
         "items_with_article_summary": sum(1 for s in sigs if s.get("summary_method") == "article"),
         "registry_sources": len(names),
         "websites_read_directly": len(web) + len(status["rss"]),
