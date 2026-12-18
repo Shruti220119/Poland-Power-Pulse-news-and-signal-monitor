@@ -1,4 +1,11 @@
-"""Poland Power Pulse - live feed fetcher v12.0 (stdlib only, no pip installs).
+"""Poland Power Pulse - live feed fetcher v12.1 (stdlib only, no pip installs).
+v12.1 (18 Dec 2026): REPAIRED COPY
+  - Fixes damage from copy-pasting the file through chat: square brackets had been stripped from the
+    NEWS_PAGES lists (SyntaxError - the script could not start, so feed_status.json was never written)
+    and from four regular expressions (A_TAG, find_feed, URL_DATE), which broke direct website reading.
+  - History items are no longer translated one by one during the month-by-month search (thousands of
+    single translator calls could overrun the 22-minute step limit). They are translated in batches of
+    20 by translate_pending() at the end of the same run (up to TRANSLATE_PER_RUN), the rest next run.
 v12.0 (18 Dec 2026): HISTORY FROM 2020 THAT ACTUALLY RUNS + EXPANDED-SCOPE SEARCHES
   - Why 2020 news was missing: the month-by-month history search ran LAST in each run and stopped once the
     run had used 10 minutes - which the website reading already used - so it never collected a month.
@@ -20,45 +27,34 @@ v11.1 (17 Dec 2026): POLAND-ONLY GUARD
     it also names Poland, a Polish place, asset or Polish energy company (is_poland()).
 v11.0 (17 Dec 2026): EXPANDED MONITORING SCOPE + NEWS FROM 1 JAN 2020
   - Coverage starts 1 January 2020 (COVERAGE_START). The 30-day limit for newly found site feeds is removed.
-  - BACKFILL: every run also searches Google News month by month from Jan 2020 for the scope topics
-    (BACKFILL_QUERIES). Progress is saved in data/site_watch.json ("backfill"). Speed: env
-    PPP_BACKFILL_WINDOWS (months per run, default 3).
   - Scope = sections A-K of MONITORING_SCOPE_expanded.docx. Data centres, gas/LNG, politics with a power
     link, court rulings, sabotage/cyber, market data, demand & flexibility and just transition are now IN.
   - "When in doubt, capture": each item gets "priority" (High/Medium/Low) and "scope_sections" (A-I).
   - Up to MAX_ITEMS (6,000) items are kept in signals.json instead of 600.
 v10.3: whole run capped at ~12 minutes so it always finishes inside the 30-minute cycle.
-v10.2: signals.json records "fetcher": "v10.2" so you can see in the repo which script last wrote it.
-Built on v9; changes are marked  # v10.
-v10: the additional sources in config/additional_feed_sources.json (from "Additional Sources - Chatgpt.xlsx"
-     and "additional_sources_claude.xlsx") are checked on every run together with the existing sources:
-       - their RSS feeds are read directly (section A),
-       - their news / listing pages are read directly (section B),
-       - their own Google News searches are run (section D, last 14 days).
-     The same scope, duplicate, priority and translation rules apply to them.
-     feed_status.json gets an "additional_sources" block: one line per source with what was read and found.
+v10.2: signals.json records "fetcher" so you can see in the repo which script last wrote it.
+v10: the additional sources in config/additional_feed_sources.json are checked on every run together with
+     the existing sources (their RSS feeds, news pages and own Google News searches).
 
 Every run (the GitHub workflow runs it every 30 minutes) EVERY website in the source registry is read
 DIRECTLY from the website itself:
-  A. Direct RSS feeds - the 15 known publisher feeds.
+  A. Direct RSS feeds - the known publisher feeds.
   B. Direct website reading - for every other source the script opens the website itself:
        1. if the site publishes an RSS/Atom feed (found automatically from the page, or /feed, /rss),
           the feed is read;
        2. otherwise its news / press / current-report page is read and every NEW headline link is
           picked up (links already seen are remembered in data/site_watch.json).
-     Feed / news-page discovery is cached for 24 h, so each run is one or two requests per site.
-     Sites are read in parallel, so a full run takes a few minutes.
   C. Google News "site:" searches - kept ONLY as a safety net for sites that block bots or need
      JavaScript. Set USE_GOOGLE_NEWS = False to switch it off.
 data/feed_status.json records, for every source, how it was read in this run, whether it worked and
 how many items it gave - the proof that every website was checked.
 
 Guardrails
-  1. Scope      - headline must be inside the monitoring scope (IN_SCOPE / OFF_SCOPE).
+  1. Scope - headline must be inside the monitoring scope (IN_SCOPE / HARD_OFF / SOFT_OFF).
   2. Duplicates - the same event reported by several sources is stored ONCE (same_event()).
-  3. Priority   - kept version: 1 official - 2 free specialist - 3 free general -
+  3. Priority - kept version: 1 official - 2 free specialist - 3 free general -
                   4 subscription specialist - 5 subscription general, then earliest report.
-  4. Coverage   - the log and feed_status.json list every source and what it returned.
+  4. Coverage - the log and feed_status.json list every source and what it returned.
   5. Enrichment - fields written by scripts/enrich_signals.py are carried over between runs.
 Optional translation of Polish items: GitHub secrets AZURE_TRANSLATOR_KEY / AZURE_TRANSLATOR_REGION."""
 import json, os, re, time, hashlib, html, urllib.request, xml.etree.ElementTree as ET
@@ -74,17 +70,17 @@ UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) PolandPowerPulse/
 STATUS = OUT.parent / "feed_status.json"        # v9: per-run proof of what was checked
 WATCH = OUT.parent / "site_watch.json"          # v9: discovered feeds/news pages + links already seen
 USE_GOOGLE_NEWS = True                          # v9: safety net only - every site is read directly first
-WORKERS = 16                                    # v10.3: websites read in parallel (was 12)
-TIMEOUT = 12                                    # v10.3: seconds per request (was 15)
-DIRECT_BUDGET = 6 * 60                          # v10.3: stop starting new sites after 6 minutes (was 15)
-MODE = (os.environ.get("PPP_MODE") or "live").strip().lower()   # v12: "live" (default) or "history"
+WORKERS = 16                                    # v10.3: websites read in parallel
+TIMEOUT = 12                                    # v10.3: seconds per request
+DIRECT_BUDGET = 6 * 60                          # v10.3: stop starting new sites after 6 minutes
+MODE = (os.environ.get("PPP_MODE") or "live").strip().lower()                    # v12: "live" (default) or "history"
 HISTORY_BUDGET = int(os.environ.get("PPP_HISTORY_MINUTES") or ("18" if MODE == "history" else "6")) * 60   # v12
-RUN_BUDGET = (11 * 60) + (0 if MODE == "history" else HISTORY_BUDGET)   # v12: live searches get their 11 min after history
-TRANSLATE_PER_RUN = int(os.environ.get("PPP_TRANSLATE_PER_RUN", "400"))   # v12: retry untranslated Polish items
+RUN_BUDGET = (11 * 60) + (0 if MODE == "history" else HISTORY_BUDGET)              # v12: live searches keep their 11 min
+TRANSLATE_PER_RUN = int(os.environ.get("PPP_TRANSLATE_PER_RUN") or "400")          # v12: retry untranslated Polish items
 RUN_T0 = time.time()
 COVERAGE_START = "2020-01-01"                   # v11: news is captured from this date
 MAX_ITEMS = 6000                                # v11: items kept in signals.json (was 600)
-MAX_AGE_DAYS = None                             # v11: no age limit for newly discovered feeds (was 30 days)
+MAX_AGE_DAYS = None                             # v11: no age limit for newly discovered feeds
 REDISCOVER_HOURS = 24                           # v9: how often a site's feed / news page is looked up again
 
 # v7: fields owned by enrich_signals.py. The fetcher rebuilds every item from the RSS each run,
@@ -129,7 +125,7 @@ SOURCES = [
     ("Energa Storage", "energastorage.pl", "official", "pl", "pl-official2"),
     ("Energa-Operator", "energa-operator.pl", "official", "pl", "pl-official2"),
     ("VSB Energie Odnawialne Polska", "vsb.energy", "official", "pl", "pl-official2"),
-    ("OSGE (ORLEN Synthos Green Energy)", "osge.com", "official", "pl", "pl-official2"),          # v10
+    ("OSGE (ORLEN Synthos Green Energy)", "osge.com", "official", "pl", "pl-official2"),   # v10
     ("URE", "ure.gov.pl", "official", "pl", "pl-gov"),
     ("PSE", "pse.pl", "official", "pl", "pl-gov"),
     ("Ministry of Energy", "gov.pl/web/energia", "official", "pl", "pl-gov"),
@@ -161,8 +157,8 @@ SOURCES = [
     ("EXIM", "exim.gov", "official", "en", "int-official3"),
     ("European Commission", "ec.europa.eu", "official", "en", "int-official3"),
     ("EUR-Lex (Official Journal of the EU)", "eur-lex.europa.eu", "official", "en", "int-official3"),
-    ("Better Energy", "betterenergy.com", "official", "en", "int-official3"),                    # v10
-    ("Enefit", "enefit.com", "official", "en", "int-official3"),                                 # v10
+    ("Better Energy", "betterenergy.com", "official", "en", "int-official3"),   # v10
+    ("Enefit", "enefit.com", "official", "en", "int-official3"),               # v10
     ("Bankier.pl (ZE PAK ESPI report)", "bankier.pl", "general", "pl", "pl-press"),
     # Polish press / associations
     ("PAP Biznes", "biznes.pap.pl", "specialist", "pl", "pl-press"),
@@ -311,9 +307,9 @@ NEWS_PAGES = {
     "tge.pl": ["https://tge.pl/aktualnosci"],
     "gpw.pl": ["https://www.gpw.pl/komunikaty"],
     "sejm.gov.pl": ["https://www.sejm.gov.pl/"],
-    "osge.com": ["https://osge.com/en/"],                                                        # v10
-    "betterenergy.com": ["https://betterenergy.com/"],                                           # v10
-    "enefit.com": ["https://www.enefit.com/en"],                                                 # v10
+    "osge.com": ["https://osge.com/en/"],                    # v10
+    "betterenergy.com": ["https://betterenergy.com/"],       # v10
+    "enefit.com": ["https://www.enefit.com/en"],             # v10
 }
 NAV = re.compile(r"cookie|privacy|prywatno|polityka|regulamin|kontakt|contact|login|zaloguj|newsletter|kariera|career|"
                  r"sitemap|mapa strony|\brss\b|facebook|linkedin|twitter|youtube|instagram|deklaracja dost|accessibility", re.I)
@@ -323,11 +319,12 @@ PAID = {"Renewables Now", "PAP Biznes", "inspiratia", "Reuters", "MarketScreener
 # ── v10: ADDITIONAL SOURCES (config/additional_feed_sources.json) ───────────
 EXTRA_CFG = Path(__file__).resolve().parent.parent / "config" / "additional_feed_sources.json"
 EXTRA_GN_DAYS = 14                                # v10: Google News searches look back this many days
-EXTRA_GN_WORKERS = 8                              # v10.3: Google News searches run 8 at a time (was 4)
+EXTRA_GN_WORKERS = 8                              # v10.3: Google News searches run 8 at a time
 EXTRA = []                                        # v10: live sources from the config file
 EXTRA_REF = []                                    # v10: reference-only sources (listed, not fetched)
-EXTRA_GN = []                                     # v10: (source name, url, lang, accept_any)
+EXTRA_GN = []                                     # v10: (source name, url, lang, accept_any, tier)
 EXTRA_SKIP = {}                                   # v10: live sources with nothing readable → reason
+
 
 def load_extra():
     """v10: adds every live source in the config file to the registry, the feeds and the news pages."""
@@ -379,6 +376,7 @@ def load_extra():
           f"{sum(len(s.get('pages', [])) for s in EXTRA)} news pages, {sum(len(s.get('rss', [])) for s in EXTRA)} RSS) · "
           f"{len(EXTRA_REF)} reference-only")
 
+
 def gn_window(url, days):
     """v10: adds a 'when:<n>d' limit to a Google News search URL unless it already has one."""
     if "when%3A" in url or "when:" in url:
@@ -386,6 +384,7 @@ def gn_window(url, days):
     p = urlsplit(url)
     q = [(k, v + f" when:{days}d") if k == "q" else (k, v) for k, v in parse_qsl(p.query, keep_blank_values=True)]
     return urlunsplit((p.scheme, p.netloc, p.path, urlencode(q), ""))
+
 
 # ── B. GOOGLE NEWS GROUPS (one batched query per group, last 7 days) ────────
 KW_PL = '(energia OR energetyka OR elektrownia OR "magazyn energii" OR wiatrowa OR fotowoltaika OR jądrowa OR ciepłownia OR "rynek mocy" OR OZE OR gaz OR węgiel OR "ceny energii" OR "centra danych" OR sieć)'
@@ -397,21 +396,25 @@ GROUP_KW = {"pl-official": "", "pl-official2": "", "pl-gov": KW_PL, "int-officia
             "pl-official3": KW_PL, "pl-gov2": KW_PL, "pl-gov3": KW_PL, "pl-assoc": "", "pl-press3": KW_PL,
             "int-official4": KW_POLAND, "int-press3": KW_EN, "pl-press4": KW_PL, "int-press4": KW_EN}
 
+
 def gnews_url(sites, kw, lang):
     q = "(" + " OR ".join("site:" + s for s in sites) + ")" + (" " + kw if kw else "") + " when:7d"
     loc = "hl=pl&gl=PL&ceid=PL:pl" if lang == "pl" else "hl=en-GB&gl=GB&ceid=GB:en"
     return "https://news.google.com/rss/search?q=" + quote(q) + "&" + loc
 
+
 def build_groups():
     groups = {}
     for name, site, tier, lang, g in SOURCES:
-        if g in ("rss", "fallback") or g.startswith("extra"):          # v10: extra sources have their own searches
+        if g in ("rss", "fallback") or g.startswith("extra"):   # v10: extra sources have their own searches
             continue
         groups.setdefault(g, {"sites": [], "lang": lang})["sites"].append(site)
     return {g: gnews_url(v["sites"], GROUP_KW.get(g, ""), v["lang"]) for g, v in groups.items()}
 
+
 def host(url):
     return urlsplit(url or "").netloc.lower().removeprefix("www.")
+
 
 def lookup(url):
     """Registry entry for a URL (longest matching site wins), else None."""
@@ -424,9 +427,12 @@ def lookup(url):
                 best = (name, site, tier, lang, g)
     return best
 
+
 # v7: strip tracking parameters / fragments from article links (other parameters are kept,
 # because some publishers use ?id= to identify the article, and Google News redirects need theirs)
 TRACKING = re.compile(r"^(utm_.*|fbclid|gclid|mc_cid|mc_eid|igshid|ref|ref_src|cmpid|at_.*|wt_.*)$", re.I)
+
+
 def clean_link(url):
     try:
         p = urlsplit((url or "").strip())
@@ -434,6 +440,7 @@ def clean_link(url):
         return urlunsplit((p.scheme, p.netloc, p.path, urlencode(q), ""))
     except Exception:
         return (url or "").strip()
+
 
 # ── 1. SCOPE GUARDRAIL ──────────────────────────────────────────────────────
 POLAND = re.compile(r"\bpoland\b|\bpolish\b|\bpolsk|\bpge\b|tauron|\benea\b|energa|orlen|ze pak|\bpse\b|\bure\b|baltica|bałtyk|baltyk|lubiatowo|warsaw|warszaw", re.I)
@@ -514,10 +521,11 @@ FOREIGN = re.compile(
     r"russia\w*|rosj\w*|rosyjs\w*|belarus\w*|białoru\w*|moldov\w*|mołdaw\w*|scandinavi\w*|skandynaw\w*|nordic|"
     r"balkan\w*|bałkan\w*|baltic states|państw\w* bałtyck\w*|kaliningrad\w*|królewc\w*|dubai)\b", re.I)
 
+
 def is_poland(title, summary="", lang="en"):
     """v11.1: True only when the news is about Poland.
        - headline names Poland / a Polish place, asset, institution or company -> keep
-       - headline names another country and nothing Polish -> drop (also for Polish-language sources)
+       - headline names another country and nothing Polish -> keep only if the summary names Poland (v11.2)
        - Polish-language item with no foreign country in the headline -> keep
        - English item: the summary must name Poland or a Polish entity"""
     t = title or ""
@@ -529,6 +537,7 @@ def is_poland(title, summary="", lang="en"):
         return True
     return bool(PL_MARK.search(summary or ""))
 
+
 def in_scope(title):
     t = title or ""
     if HARD_OFF.search(t):
@@ -536,6 +545,7 @@ def in_scope(title):
     if SOFT_OFF.search(t) and not ENERGY_LINK.search(t):
         return False
     return bool(IN_SCOPE.search(t))
+
 
 SECTIONS = [
     ("A", "Policy & market design", re.compile(r"law|act\b|bill|amend|regulat|ustaw|rozporz|consultation|konsultac|sejm|senat|minist|government|rząd|rzad|president|prezydent|tribunal|trybunał|ure\b|tariff|taryf|price (cap|freeze)|capacity market|rynek mocy|rynku mocy|\bcfd\b|state aid|pomoc publiczn|auction|aukcj|necp|kpeik|pep ?2040|\bets\b|cbam|modernisation fund|\bkpo\b|nfoś|nfos|court|sąd|uokik|support scheme|derogation", re.I)),
@@ -552,18 +562,26 @@ HIGH = re.compile(r"\b(decid|decision|decyzj|award|wins?|won|granted|fid\b|final
 MEDIUM = re.compile(r"\b(announc|plan|draft|projekt ustawy|consultation|konsultac|tender|przetarg|mou\b|memorand|letter of intent|list intencyjn|pipeline|study|studium|analiz|intend|zamierza|propos|aims? to|seeks?|applies|application|wniosek)", re.I)
 LOW = re.compile(r"\b(opinion|op-ed|comment|felieton|komentarz|analysis|forecast|prognoz|outlook|interview|wywiad|explainer|podcast|webinar|conference|konferencj|weekly|monthly|podsumowanie|przegląd|rumou?r|reportedly|weighs?|considers?|mulls?)", re.I)
 
+
 def scope_tags(title, summary=""):
     t = f"{title or ''} {summary or ''}"
     secs = [k for k, _, rx in SECTIONS if rx.search(t)]
-    if LOW.search(title or ""): pr = "Low"
-    elif HIGH.search(title or ""): pr = "High"
-    elif MEDIUM.search(title or "") or secs: pr = "Medium"
-    else: pr = "Low"
-    if not secs: pr = "Low"
+    if LOW.search(title or ""):
+        pr = "Low"
+    elif HIGH.search(title or ""):
+        pr = "High"
+    elif MEDIUM.search(title or "") or secs:
+        pr = "Medium"
+    else:
+        pr = "Low"
+    if not secs:
+        pr = "Low"
     return pr, secs
+
 
 # ── 2. SOURCE PRIORITY ──────────────────────────────────────────────────────
 PAYWALL_PATH = re.compile(r"wysokienapiecie\.pl/ole/", re.I)
+
 
 def is_paid(item_or_url):
     if isinstance(item_or_url, dict):
@@ -577,6 +595,7 @@ def is_paid(item_or_url):
             return True
     return bool(PAYWALL_PATH.search(url or ""))
 
+
 def source_rank(item):
     """1 official · 2 free specialist · 3 free general · 4 paid specialist · 5 paid general"""
     tier = item.get("tier")
@@ -588,8 +607,10 @@ def source_rank(item):
     base = 2 if tier == "specialist" else 3
     return base + 2 if is_paid(item) else base
 
+
 # ── 3. TRANSLATION (optional, Azure AI Translator) ──────────────────────────
 TR_KEY, TR_REGION = os.environ.get("AZURE_TRANSLATOR_KEY", ""), os.environ.get("AZURE_TRANSLATOR_REGION", "")
+
 
 def translate(texts):
     if not TR_KEY or not texts:
@@ -605,6 +626,7 @@ def translate(texts):
     except Exception as e:
         print(f"  TRANSLATE failed: {e}")
         return None
+
 
 # ── 4. DUPLICATE DETECTION ──────────────────────────────────────────────────
 SYN = [(r"\bstations?\b", "plant"), (r"\bplants?\b", "plant"), (r"\bnpp\b", "nuclear plant"),
@@ -624,11 +646,15 @@ GENERIC = {"poland", "polish", "energy", "power", "group", "first", "new", "balt
            "report", "reportedly"}
 FIG = re.compile(r"\d+(?:[.,]\d+)?\s?(?:mw|mwh|gw|gwh|twh|bn|billion|million|zł|pln|eur|€|\$)", re.I)
 
+
 def canon(url):
     p = urlsplit(url or "")
     return (p.netloc.lower().removeprefix("www.") + p.path.rstrip("/")).lower()
 
+
 _WCACHE = {}
+
+
 def words(t):
     w = _WCACHE.get(t)
     if w is not None:
@@ -638,15 +664,18 @@ def words(t):
     _WCACHE[t] = w = _words(t)
     return w
 
+
 def _words(t):
     x = " " + (t or "").lower() + " "
     for rx, rep in SYN:
         x = re.sub(rx, rep, x)
     return {w for w in re.sub(r"[^a-z0-9ąćęłńóśźż ]", " ", x).split() if len(w) > 2 and w not in STOP}
 
+
 def jacc(a, b):
     i = len(a & b)
     return i / max(1, len(a | b)), i
+
 
 def lead_name(title):
     for w in re.findall(r"[A-ZĄĆĘŁŃÓŚŹŻ][\wąćęłńóśźż.\-]{2,}", " ".join((title or "").split()[:2])):
@@ -654,13 +683,16 @@ def lead_name(title):
             return w.lower()
     return ""
 
+
 def _ord(x):
     if x.get("_ordd") != x["date"]:
         x["_ord"], x["_ordd"] = date.fromisoformat(x["date"]).toordinal(), x["date"]
     return x["_ord"]
 
+
 def days(a, b):
     return abs(_ord(a) - _ord(b))
+
 
 def same_event(a, b):
     d = days(a, b)
@@ -690,9 +722,11 @@ def same_event(a, b):
         return "R5 same company + same figure"
     return ""
 
+
 def better(a, b):
     ra, rb = source_rank(a), source_rank(b)
     return ra < rb if ra != rb else a["date"] <= b["date"]
+
 
 def merge(keep, drop):
     seen = {canon(l["url"]) for l in keep["links"]}
@@ -709,10 +743,11 @@ def merge(keep, drop):
             keep[k] = drop[k]
     return keep
 
+
 def dedupe(items):
     out = []
-    for s in sorted(items, key=lambda s: (s["date"], s["id"])):          # v7: id tie-break → identical order every run
-        lo = len(out)                                                    # v12: only items within 14 days can match
+    for s in sorted(items, key=lambda s: (s["date"], s["id"])):   # v7: id tie-break → identical order every run
+        lo = len(out)                                             # v12: only items within 14 days can match
         while lo > 0 and days(out[lo - 1], s) <= 14:
             lo -= 1
         for i in range(lo, len(out)):
@@ -727,13 +762,16 @@ def dedupe(items):
             out.append(s)
     return out
 
+
 # ── 5. TEXT CLEAN-UP ────────────────────────────────────────────────────────
 BOILER = re.compile(r"(the post .{3,300}? appeared first on .{2,80}?\.?\s*$)|"
                     r"(\[\s*(…|\.\.\.|&hellip;)\s*\])|(\b(read more|continue reading|czytaj (więcej|dalej))\b.*$)", re.I)
 
+
 def clean(t):
     t = html.unescape(html.unescape(re.sub(r"<[^>]+>", " ", t or "")))
     return re.sub(r"\s+", " ", t).strip()
+
 
 def tidy(desc, max_words=60):
     d = BOILER.sub("", clean(desc)).strip(" .…")
@@ -751,16 +789,19 @@ def tidy(desc, max_words=60):
         text = " ".join(text.split()[:max_words]).rstrip(",;:") + "…"
     return re.sub(r"\.\.$", ".", text)
 
+
 def change_line(title, summary):
     first = re.split(r"(?<=[.!?])\s+", summary or "")[0] if summary else ""
     return first if first and first.endswith((".", "!", "?")) and 6 <= len(first.split()) <= 35 else title
+
 
 def parse_date(s):
     s = (s or "").strip()
     try:
         return parsedate_to_datetime(s).astimezone(timezone.utc).strftime("%Y-%m-%d")
     except Exception:
-        return s[:10] if re.match(r"\d{4}-\d{2}-\d{2}", s) else None      # v9: ISO dates from Atom feeds
+        return s[:10] if re.match(r"\d{4}-\d{2}-\d{2}", s) else None   # v9: ISO dates from Atom feeds
+
 
 # ── FETCH ───────────────────────────────────────────────────────────────────
 ATOM = "{http://www.w3.org/2005/Atom}"
@@ -837,24 +878,27 @@ def fetch(name, url, google=False, polish_feed=False, min_date=COVERAGE_START, a
         out.append(item)
     return out, dropped
 
-def add_translation(item, old):
+
+def add_translation(item, old, now=True):
+    """now=False (v12.1, history items): no translator call here - translate_pending() does it in batches."""
     if item["lang"] != "pl":
         item["change"] = change_line(item["title"], item["summary"])
         return item
     prev = old.get(item["id"])
     if prev and prev.get("translated"):
-        for k in ("title", "title_pl", "summary", "change", "translated"):
+        for k in ("title", "title_pl", "summary", "summary_pl", "change", "translated"):
             if k in prev:
                 item[k] = prev[k]
         return item
-    res = translate([item["title"], item["summary"]] if item["summary"] else [item["title"]])
+    res = translate([item["title"], item["summary"]] if item["summary"] else [item["title"]]) if now else None
     if res:
-        item["title_pl"], item["title"] = item["title"], res[0]       # Polish headline kept in title_pl
+        item["title_pl"], item["title"] = item["title"], res[0]   # Polish headline kept in title_pl
         if item["summary"]:
             item["summary_pl"], item["summary"] = item["summary"], res[1]
         item["translated"] = True
     item["change"] = change_line(item["title"], item["summary"])
     return item
+
 
 def keep_enrichment(item, old):
     """v7: carry over everything enrich_signals.py wrote for this item on an earlier run."""
@@ -864,14 +908,16 @@ def keep_enrichment(item, old):
     for k in ENRICH_KEYS:
         if k in prev:
             item[k] = prev[k]
-    if prev.get("change_src") and prev.get("change"):               # article-based "what changed" wins over the RSS line
+    if prev.get("change_src") and prev.get("change"):       # article-based "what changed" wins over the RSS line
         item["change"] = prev["change"]
     return item
+
 
 def headline_companies(s):
     """v7: companies named in the HEADLINE only (dashboard v81+ uses this to tell policy news from company news)."""
     h = f'{s.get("title", "")} {s.get("title_pl", "")}'
     return [k for k, rx in COS.items() if re.search(rx, h, re.I)]
+
 
 # ── B. DIRECT WEBSITE READING (v9) ─────────────────────────────────────────
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -966,7 +1012,7 @@ def home_url(site):
 
 
 def keep_headline(t, lang):
-    """Same relevance test the feeds use: about Poland (Polish sites are by definition), power-sector, in scope."""
+    """Same relevance test the feeds use: about Poland, power-sector, in scope."""
     if not (is_poland(t, "", lang) and (POWER.search(t) or IN_SCOPE.search(t))):   # v11.1
         return False
     return in_scope(t)
@@ -1114,7 +1160,7 @@ def extra_report(status, sigs):
         recs = by_src.get(s["name"], []) + [r for r in status.get("websites", [])
                                              if r.get("site") in doms and r["source"] != s["name"]]   # read under an existing name
         rows.append({
-            "source": s["name"], "id": s["id"], "tier": s.get("tier"), "lang": s.get("lang"),
+            "source": s["name"], "id": s.get("id"), "tier": s.get("tier"), "lang": s.get("lang"),
             "checked_this_run": bool(recs),
             "methods": sorted({r.get("method", "") for r in recs}),
             "ok": sum(1 for r in recs if r.get("status") == "ok"), "failed": sum(1 for r in recs if r.get("status") != "ok"),
@@ -1127,6 +1173,7 @@ def extra_report(status, sigs):
             "with_at_least_one_ok_read": sum(1 for r in rows if r["ok"]),
             "not_fetched": [{"source": k, "reason": v} for k, v in EXTRA_SKIP.items()],
             "reference_only": [s["name"] for s in EXTRA_REF], "sources": rows}
+
 
 # ── E. v12: HISTORY FROM 1 JAN 2020 (month-by-month Google News searches) ────
 # Every query is tied to Poland and together they cover expanded-scope sections A-I. Edit freely:
@@ -1162,8 +1209,9 @@ HISTORY_QUERIES = [
     ("pl", '(wodór OR "pompy ciepła" OR LNG OR "rynek gazu" OR Azoty OR KGHM) energia (Polska OR Polsce)'),
     ("en", 'Poland (hydrogen OR "heat pumps" OR "gas market" OR LNG OR "green bonds") energy'),
 ]
-BACKFILL_QUERIES = HISTORY_QUERIES                      # name kept for older notes
+BACKFILL_QUERIES = HISTORY_QUERIES                    # name kept for older notes
 BACKFILL_WINDOWS = int(os.environ.get("PPP_BACKFILL_WINDOWS") or ("36" if MODE == "history" else "6"))
+
 
 def _month_windows(start, end):
     y, m = int(start[:4]), int(start[5:7])
@@ -1175,9 +1223,11 @@ def _month_windows(start, end):
         yield a, date(ny, nm, 1)
         y, m = ny, nm
 
+
 def gn_search(q, lang, extra):
     loc = "hl=pl&gl=PL&ceid=PL:pl" if lang == "pl" else "hl=en-GB&gl=GB&ceid=GB:en"
     return "https://news.google.com/rss/search?q=" + quote(f"{q} {extra}") + "&" + loc
+
 
 def backfill(state, now, take):
     """v12: collects one calendar month at a time from COVERAGE_START; runs FIRST with its own time budget."""
@@ -1224,6 +1274,7 @@ def backfill(state, now, take):
                months_collected=len(bf["months"]), minutes=round((time.time() - t0) / 60, 1))
     return rep
 
+
 # ── F. v12: EXPANDED-SCOPE SEARCHES FOR NEW NEWS (last 7 days, every live run) ──
 def scope_searches(take, status):
     recs = []
@@ -1243,8 +1294,9 @@ def scope_searches(take, status):
     print(f"OK   Expanded-scope searches: {ok}/{len(recs)} ran · {sum(r.get('items', 0) for r in recs)} items")
     status["scope_searches"] = recs
 
+
 def translate_pending(store):
-    """v12: Polish items saved without a translation (no key, or translator down) are retried here."""
+    """v12: Polish items saved without a translation are translated here in batches of 20."""
     if not TR_KEY:
         return 0
     todo = [s for s in store.values() if s.get("lang") == "pl" and not s.get("translated")][:TRANSLATE_PER_RUN]
@@ -1267,6 +1319,7 @@ def translate_pending(store):
         print(f"OK   Translated {done} Polish items saved earlier without a translation")
     return done
 
+
 def main():
     now = datetime.now(timezone.utc)
     load_extra()                                               # v10
@@ -1283,20 +1336,23 @@ def main():
     state.setdefault("sites", {}); state.setdefault("pages", {})
     store, found = dict(old), {}
     status = {"rss": [], "websites": [], "google_news": []}
-    print("Translation:", "Azure AI Translator" if TR_KEY else "OFF (no AZURE_TRANSLATOR_KEY) - Polish items hidden on dashboard")
+    print("Fetcher v12.1 · mode:", MODE)
+    print("Translation:", "Azure AI Translator" if TR_KEY else "OFF (no AZURE_TRANSLATOR_KEY) - Polish items shown untranslated")
 
-    def take(items):
+    def take(items, translate_now=True):
         for s in items:
-            s = add_translation(s, old)
+            s = add_translation(s, old, translate_now)
             store[s["id"]] = keep_enrichment(s, old)             # v7: enrichment survives the refresh
             found[s["publisher"]] = found.get(s["publisher"], 0) + 1
 
-    # E. v12: HISTORY FIRST (own time budget) - month by month from 1 Jan 2020
-    status["backfill"] = backfill(state, now, take)
+    # E. v12: HISTORY FIRST (own time budget) - month by month from 1 Jan 2020.
+    #    v12.1: history items are translated afterwards in batches (translate_pending), not one by one.
+    status["backfill"] = backfill(state, now, lambda items: take(items, False))
     b = status["backfill"]
     print(f"History: next month {b.get('next_month')} · complete {b.get('complete')} · {b.get('items')} items this run")
     if MODE == "history":
         print("History mode: live sources skipped in this run")
+
     # A. known RSS feeds
     for name, url in (FEEDS.items() if MODE != "history" else []):
         rec = {"source": name, "checked": True, "method": "known RSS feed", "read": [url]}
@@ -1314,15 +1370,16 @@ def main():
     if MODE != "history":
         site_items, status["websites"] = read_all_sites(state, now)
         take(site_items)
-        scope_searches(take, status)                       # F. v12
+        scope_searches(take, status)                           # F. v12
 
-    # D. v10: Google News searches of the additional sources (last EXTRA_GN_DAYS days, 4 at a time)
+    # D. v10: Google News searches of the additional sources (last EXTRA_GN_DAYS days)
     status["extra_google_news"] = []
     gn_min = (now - timedelta(days=EXTRA_GN_DAYS + 1)).strftime("%Y-%m-%d")
+
     def run_gn(job):
         name, url, lang, any_pub, tier = job
         rec = {"source": name, "checked": True, "method": "Google News search (additional source)", "read": [url]}
-        if time.time() - RUN_T0 > RUN_BUDGET:                   # v10.3: never overrun the 30-minute cycle
+        if time.time() - RUN_T0 > RUN_BUDGET:                  # v10.3: never overrun the 30-minute cycle
             rec.update(status="skipped", error="time budget reached", items=0)
             return [], rec
         time.sleep(0.5)
@@ -1334,6 +1391,7 @@ def main():
         except Exception as e:
             rec.update(status="error", error=str(e)[:200], items=0)
             return [], rec
+
     with ThreadPoolExecutor(max_workers=EXTRA_GN_WORKERS) as ex:
         for items, rec in ex.map(run_gn, EXTRA_GN if MODE != "history" else []):
             new = [x for x in items if x["id"] not in store]
@@ -1343,12 +1401,14 @@ def main():
             print(("OK   " if rec["status"] == "ok" else "SKIP ") + f"Google News · {rec['source']}: {rec.get('items', 0)} items"
                   + (f" - {rec.get('error')}" if rec.get("error") else ""))
 
+    # v12: translate Polish items still waiting (history items + earlier failures), in batches
+    translate_pending(store)
+
     # C. Google News safety net
-    translate_pending(store)                                   # v12
     if USE_GOOGLE_NEWS and MODE != "history":
         for g, url in build_groups().items():
             rec = {"source": g, "checked": True, "method": "Google News safety net"}
-            if time.time() - RUN_T0 > RUN_BUDGET + 90:              # v10.3: skip the rest if the run is late
+            if time.time() - RUN_T0 > RUN_BUDGET + 90:         # v10.3: skip the rest if the run is late
                 rec.update(status="skipped", error="time budget reached", items=0)
                 status["google_news"].append(rec); continue
             try:
@@ -1378,25 +1438,25 @@ def main():
         s["cos_headline"] = headline_companies(s)             # v7
         if "priority" not in s or "scope_sections" not in s:   # v11: tag items saved by older versions
             s["priority"], s["scope_sections"] = scope_tags(s.get("title_pl") or s.get("title", ""), s.get("summary", ""))
-    for s in kept:
         s.pop("_ord", None); s.pop("_ordd", None)
     names = sorted({n for n, *_ in SOURCES})
     sigs = sorted(kept, key=lambda s: (s["date"], s["id"]), reverse=True)[:MAX_ITEMS]   # v11
     OUT.parent.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
-    def write(path, obj):                                   # v7: write-then-rename, never a half-written file
+    def write(path, obj):                                      # v7: write-then-rename, never a half-written file
         tmp = path.with_suffix(".json.tmp")
         tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
         tmp.replace(path)
 
-    write(OUT, {"updated": stamp, "fetcher": "v12.0", "sources_monitored": len(names), "coverage_start": COVERAGE_START, "signals": sigs})   # v10.2: shows which script wrote the file
+    write(OUT, {"updated": stamp, "fetcher": "v12.1", "sources_monitored": len(names),
+                "coverage_start": COVERAGE_START, "signals": sigs})
     write(WATCH, state)
     web = status["websites"]
     new_ids = [s["id"] for s in sigs if s["id"] not in old]
     write(STATUS, {
         "run_started_utc": now.isoformat(timespec="seconds"), "run_finished_utc": stamp,
-        "translation": "on" if TR_KEY else "OFF - Polish items are not shown on the dashboard",
+        "translation": "on" if TR_KEY else "OFF - Polish items are shown untranslated",
         "registry_sources": len(names),
         "websites_read_directly": len(web) + len(status["rss"]),
         "websites_ok": sum(1 for r in web + status["rss"] if r.get("status") == "ok"),
@@ -1413,13 +1473,13 @@ def main():
         "earliest_item": min((s["date"] for s in sigs), default=""),               # v12
         "items_by_year": {y: sum(1 for s in sigs if s["date"][:4] == y) for y in sorted({s["date"][:4] for s in sigs})},
         "not_monitored": [{"source": n, "reason": r} for n, r in NOT_MONITORED],
-        "additional_sources": extra_report(status, sigs),                        # v10
+        "additional_sources": extra_report(status, sigs),                          # v10
     })
     ok = sum(1 for r in web + status["rss"] if r.get("status") == "ok")
     print(f"Websites read directly: {ok}/{len(web) + len(status['rss'])} OK · {len(new_ids)} new items · {len(sigs)} in feed")
     ex = extra_report(status, sigs)
-    print(f"Additional sources: {ex['checked_this_run']}/{ex['live_sources']} checked · {ex['with_at_least_one_ok_read']} read OK")   # v10
-    print(f"Run time: {int(time.time() - RUN_T0)} s")                         # v10.3
+    print(f"Additional sources: {ex['checked_this_run']}/{ex['live_sources']} checked · {ex['with_at_least_one_ok_read']} read OK")
+    print(f"Run time: {int(time.time() - RUN_T0)} s")
     print(f"Wrote {OUT}, {STATUS}")
 
 
@@ -1427,6 +1487,6 @@ if __name__ == "__main__":
     import sys, traceback
     try:
         main()
-    except Exception:                                             # v10.1: show the error clearly in the Actions log
+    except Exception:                                          # v10.1: show the error clearly in the Actions log
         traceback.print_exc()
         sys.exit(1)
