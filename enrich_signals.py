@@ -1,4 +1,8 @@
-"""Poland Power Pulse - enrich_signals.py v2.1
+"""Poland Power Pulse - enrich_signals.py v2.2
+
+v2.2 (18 Dec 2026): EVERY item gets a summary. Article text is also read from JSON-LD and plain-text blocks;
+  when an article still cannot be read, a clearly labelled headline-based summary is shown and the article
+  is retried on the next runs (up to 5 times), replacing it with a real 5-6 line summary when possible.
 
 v2.1 (18 Dec 2026): articles are read 8 at a time in parallel and the step runs 12 minutes, so far more
   Polish items get a 5-6 line English summary per run; free-translator calls retry on errors.
@@ -34,7 +38,7 @@ UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.3
 TIMEOUT, PAUSE = 15, 0.5
 BUDGET = float(os.environ.get("PPP_ENRICH_MINUTES") or "12") * 60
 WORKERS = int(os.environ.get("PPP_ENRICH_WORKERS") or "8")          # v2.1: parallel article reads
-MAX_TRIES = 3
+MAX_TRIES = 5                                         # v2.2: article retries before giving up
 SUM_MIN, SUM_TARGET, SUM_MAX = 45, 75, 115           # words: 5-6 lines in the News Feed
 T0 = time.time()
 
@@ -141,17 +145,46 @@ def resolve(url):
 
 
 # ── 2. read the article ─────────────────────────────────────────────────────
+LDJSON = re.compile(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', re.I | re.S)
+DIVTXT = re.compile(r"<(?:div|section|article)\b[^>]*>([^<]{120,})", re.I)
+
+
+def _ld_text(page):
+    """v2.2: many Polish news sites keep the article text / lead in JSON-LD (articleBody, description)."""
+    body = desc = ""
+    for raw in LDJSON.findall(page):
+        for key in ("articleBody", "description"):
+            m = re.search(r'"%s"\s*:\s*"((?:[^"\\]|\\.){60,})"' % key, raw)
+            if m:
+                try:
+                    txt = clean(json.loads('"' + m.group(1) + '"'))
+                except Exception:
+                    txt = clean(m.group(1))
+                if key == "articleBody" and not body:
+                    body = txt
+                elif key == "description" and not desc:
+                    desc = txt
+    return body, desc
+
+
 def article(page):
+    ld_body, ld_desc = _ld_text(page)
     page = DROP.sub(" ", page)
     paras = [clean(p) for p in P_TAG.findall(page)]
     paras = [p for p in paras if words(p) >= 10 and not NOISE.search(p)]
     lead = " ".join(paras[:8])[:4000]
+    if words(lead) < 40 and ld_body:                  # v2.2: JSON-LD article text
+        lead = ld_body[:4000]
+    if words(lead) < 40:                              # v2.2: plain-text blocks when the site uses no <p>
+        blocks = [clean(b) for b in DIVTXT.findall(page)]
+        blocks = [b for b in blocks if words(b) >= 20 and not NOISE.search(b)]
+        lead = (lead + " " + " ".join(blocks[:6])).strip()[:4000]
     desc = ""
     for tag in META.findall(page):
         m = CONTENT.search(tag)
         if m:
             desc = clean(m.group(1)); break
-    return lead, desc
+    return lead, (desc if words(desc) >= words(ld_desc) else ld_desc)
 
 
 def make_summary(lead, desc, title, rss=""):
@@ -282,10 +315,55 @@ def is_polish(s):
     return s.get("lang") == "pl"
 
 
+SECTION_NAMES = {"A": "policy & market design", "B": "thermal generation & nuclear", "C": "storage & renewables",
+                 "D": "company & transaction signals", "E": "infrastructure & system development",
+                 "F": "demand & flexibility", "G": "competitiveness & just transition",
+                 "H": "market data & system operations", "I": "adjacent sectors affecting power"}
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+
+
+def headline_summary(s):
+    """v2.2: used ONLY when the publisher's article cannot be read. Built from facts already in the item
+    (headline, publisher, date, scope, companies) - nothing is invented - and clearly labelled."""
+    title = re.sub(r"\s+", " ", s.get("title") or "").strip().rstrip(".")
+    pub = s.get("publisher") or "The source"
+    d = s.get("date") or ""
+    try:
+        y, m, dd = d.split("-"); when = f" on {int(dd)} {MONTHS[int(m) - 1]} {y}"
+    except Exception:
+        when = ""
+    secs = [SECTION_NAMES[x] for x in (s.get("scope_sections") or []) if x in SECTION_NAMES]
+    cos = [c for c in (s.get("cos") or []) if c and c != "ALL"]
+    parts = [f"{pub} reported{when}: {title}."]
+    if secs or cos:
+        t = "The item relates to " + (" and ".join(secs[:2]) if secs else "the Polish power sector")
+        t += (f", with {', '.join(cos[:3])} named in the headline." if cos else ".")
+        parts.append(t[0].upper() + t[1:])
+    parts.append("The full article could not be read automatically, so this summary is based on the headline; "
+                 "open the original source for details.")
+    return " ".join(parts)
+
+
 def needs_work(s):
     if s.get("summary_method") in ("article", "unavailable"):
         return is_polish(s) and not s.get("translated")
-    return True
+    return True                                       # includes "headline" items: article retried next run
+
+
+def fill_missing_summaries(sigs):
+    """v2.2: every item shows a summary. Items without an article summary get (or refresh) the headline-based one."""
+    n = 0
+    for s in sigs:
+        if s.get("summary_method") == "article" and s.get("summary"):
+            continue
+        if not s.get("summary") or s.get("summary_method") in ("headline", "unavailable"):
+            if s.get("summary_method") != "unavailable" or not s.get("summary") or s.get("summary_src") == "headline":
+                s["summary"] = headline_summary(s)
+                s["summary_src"] = "headline"
+                if s.get("summary_method") != "unavailable":
+                    s["summary_method"] = "headline"
+                n += 1
+    return n
 
 
 def enrich(s):
@@ -304,7 +382,8 @@ def enrich(s):
     if url and url != link0 and not gn_id(url):
         s["article_url"] = url
         s["links"][0]["url"] = url                      # "Open original source" goes to the publisher
-    summ, n = make_summary(lead, desc, title_orig, s.get("summary_pl") or s.get("summary") or "")
+    rss = "" if s.get("summary_src") == "headline" else (s.get("summary_pl") or s.get("summary") or "")
+    summ, n = make_summary(lead, desc, title_orig, rss)
     ok = n >= 25
     if ok:
         if is_polish(s):
@@ -320,7 +399,7 @@ def enrich(s):
     # translation of Polish items: headline + summary
     if is_polish(s):
         pl_title = s.get("title_pl") or s.get("title", "")
-        pl_sum = s.get("summary_pl") if ok else (s.get("summary_pl") or s.get("summary") or "")
+        pl_sum = s.get("summary_pl") if ok else ("" if s.get("summary_src") == "headline" else (s.get("summary_pl") or s.get("summary") or ""))
         need_title = not s.get("translated")
         res = translate(([pl_title] if need_title else []) + [pl_sum or ""])
         if res:
@@ -385,12 +464,16 @@ def main():
             done += len(wave)
             tmp = DATA.with_suffix(".json.tmp")            # save progress after every wave
             tmp.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8"); tmp.replace(DATA)
+    filled = fill_missing_summaries(sigs)              # v2.2: no item is left without a summary
     tmp = DATA.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8"); tmp.replace(DATA)
+    print(f"Headline-based summaries written/refreshed: {filled} (articles retried on the next runs)")
     have = sum(1 for s in sigs if s.get("summary_method") == "article" or words(s.get("summary")) >= 40)
     pl_left = sum(1 for s in sigs if is_polish(s) and not s.get("translated"))
     print(f"Enriched {done} items this run ({summ} new article summaries) · "
           f"{max(0, len(todo) - done)} waiting for the next run")
+    print(f"Items with a summary: {sum(1 for s in sigs if s.get('summary'))}/{len(sigs)} · article-based: "
+          f"{sum(1 for s in sigs if s.get('summary_method') == 'article')}")
     print(f"Summaries in feed: {have}/{len(sigs)} items · Polish items still untranslated: {pl_left}")
 
 
