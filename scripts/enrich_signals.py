@@ -1,4 +1,9 @@
-"""Poland Power Pulse - enrich_signals.py v2.0 (stdlib only, no pip installs).
+"""Poland Power Pulse - enrich_signals.py v2.1
+
+v2.1 (18 Dec 2026): articles are read 8 at a time in parallel and the step runs 12 minutes, so far more
+  Polish items get a 5-6 line English summary per run; free-translator calls retry on errors.
+
+Previous: enrich_signals.py v2.0 (stdlib only, no pip installs).
 
 Runs after feed_fetcher.py. For every live item in data/signals.json it writes an English summary of
 5-6 lines (about 70-110 words) taken from the ORIGINAL article, and translates Polish text into English.
@@ -27,7 +32,8 @@ UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.3
       "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
       "Accept-Language": "pl,en;q=0.8"}
 TIMEOUT, PAUSE = 15, 0.5
-BUDGET = float(os.environ.get("PPP_ENRICH_MINUTES") or "7") * 60
+BUDGET = float(os.environ.get("PPP_ENRICH_MINUTES") or "12") * 60
+WORKERS = int(os.environ.get("PPP_ENRICH_WORKERS") or "8")          # v2.1: parallel article reads
 MAX_TRIES = 3
 SUM_MIN, SUM_TARGET, SUM_MAX = 45, 75, 115           # words: 5-6 lines in the News Feed
 T0 = time.time()
@@ -199,7 +205,13 @@ def _free_one(text):
     out = []
     for chunk in _chunks(text, 1400):
         url = ("https://translate.googleapis.com/translate_a/single?client=gtx&sl=pl&tl=en&dt=t&q=" + quote(chunk))
-        _, body = get(url)
+        for attempt in range(3):
+            try:
+                _, body = get(url); break
+            except Exception:
+                if attempt == 2:
+                    raise
+                time.sleep(2 * (attempt + 1))
         data = json.loads(body)
         out.append("".join(seg[0] for seg in (data[0] or []) if seg and seg[0]))
         time.sleep(0.15)
@@ -354,17 +366,24 @@ def main():
     print(f"Translation: {'Azure AI Translator' if TR_KEY else ('free Google endpoint' if FREE_TR else 'OFF')} · "
           f"{len(todo)} items need a summary or translation")
     done = summ = 0
-    for s in todo:
-        if time.time() - T0 > BUDGET:
-            break
+    # v2.1: 8 articles are read in parallel (was one at a time) -> about 6-8x more summaries per run
+    from concurrent.futures import ThreadPoolExecutor
+
+    def safe(x):
         try:
-            summ += 1 if enrich(s) else 0
+            return 1 if enrich(x) else 0
         except Exception as e:
-            print(f"  ERROR {s.get('id')}: {str(e)[:80]}")
-        done += 1
-        time.sleep(PAUSE)
-        if done % 25 == 0:                                 # save progress regularly
-            tmp = DATA.with_suffix(".json.tmp")
+            print(f"  ERROR {x.get('id')}: {str(e)[:80]}")
+            return 0
+
+    with ThreadPoolExecutor(max_workers=WORKERS) as ex:
+        for i in range(0, len(todo), WORKERS * 4):
+            if time.time() - T0 > BUDGET:
+                break
+            wave = todo[i:i + WORKERS * 4]
+            summ += sum(ex.map(safe, wave))
+            done += len(wave)
+            tmp = DATA.with_suffix(".json.tmp")            # save progress after every wave
             tmp.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8"); tmp.replace(DATA)
     tmp = DATA.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8"); tmp.replace(DATA)
