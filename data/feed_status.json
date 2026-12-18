@@ -1,9 +1,9 @@
 {
- "run_started_utc": "2026-12-18T17:55:27+00:00",
- "run_finished_utc": "2026-12-18T18:13:07+00:00",
+ "run_started_utc": "2026-12-18T18:26:04+00:00",
+ "run_finished_utc": "2026-12-18T18:46:54+00:00",
  "translation": "free Google endpoint",
  "scope_filter": "v12.3 strict monitoring scope",
- "items_with_article_summary": 2741,
+ "items_with_article_summary": 2970,
  "registry_sources": 224,
  "websites_read_directly": 174,
  "websites_ok": 155,
@@ -31,46 +31,61 @@
  "read_by_site_feed": 40,
  "read_by_news_page": 104,
  "google_news_safety_net": "on",
- "new_items_this_run": 35,
+ "new_items_this_run": 75,
  "new_item_ids": [
-  "live-faaa3ec39b",
-  "live-eb4b07c569",
-  "live-e17d15c4a1",
-  "live-e0d61f821b",
-  "live-da3f2c8f53",
-  "live-ca70220e85",
-  "live-af68643df9",
-  "live-9c345a9238",
-  "live-857e7d908a",
-  "live-577dec565a",
-  "live-4b4c0c4d85",
-  "live-4a56a07eb3",
-  "live-49f2e4db29",
-  "live-47ab6e2966",
-  "live-f12ede35d4",
-  "live-ea2d850ad6",
-  "live-7bf51ed4f3",
-  "live-3ddab8b711",
-  "live-b030b2d34a",
-  "live-80ede98f1f",
-  "live-65a266652b",
-  "live-5b988d8f02",
-  "live-0f4323ca58",
-  "live-06456022d0",
-  "live-de7ec3b32f",
-  "live-abbac41b88",
-  "live-6e28ba83b2",
-  "live-56ed48a68a",
-  "live-49c64829be",
-  "live-0b63b5033b",
-  "live-faa9e12f2c",
-  "live-89cac085a8",
-  "live-13194987cb",
-  "live-535b5caa0b",
-  "live-3ecbd59494"
+  "live-fc443165f7",
+  "live-fbc9ad219b",
+  "live-ee7dd09a9d",
+  "live-e82e453991",
+  "live-b0dfe3c5bb",
+  "live-ae8a39be49",
+  "live-a873649237",
+  "live-85dadd1e6a",
+  "live-35ef573c5d",
+  "live-2dab5feff9",
+  "live-24aa9b0140",
+  "live-23ffbde9e1",
+  "live-1cd27639bb",
+  "live-18f520dba1",
+  "live-00e5fdca9b",
+  "live-fae8cba104",
+  "live-ef6212c34e",
+  "live-eb6c2f5c8d",
+  "live-dbe870d335",
+  "live-dadc2db08f",
+  "live-cdc9275312",
+  "live-c9cc0f6f59",
+  "live-b56056d90f",
+  "live-ac694c33ec",
+  "live-9b98890c79",
+  "live-8e788ac936",
+  "live-4ff600d528",
+  "live-43c8131ebb",
+  "live-3b16a9f7c9",
+  "live-31ba55bccd",
+  "live-2c7c4df3f9",
+  "live-219b2d2c84",
+  "live-08d410d152",
+  "live-05d00987f2",
+  "live-ca8707dbaf",
+  "live-c6cf8706bb",
+  "live-9638645b14",
+  "live-74d3e557d3",
+  "live-6fb663a560",
+  "live-3d40c514ad",
+  "live-39fa504219",
+  "live-24b9ec396d",
+  "live-0a1fc4815c",
+  "live-edd8e864eb",
+  "live-d7634802f3",
+  "live-d03f7599d1",
+  "live-afc54dc5ee",
+  "live-ab72579473",
+  "live-782994c790",
+  "live-706e172167"
  ],
- "items_in_feed": 3531,
- "polish_items_waiting_for_translation": 2978,
+ "items_in_feed": 3548,
+ "polish_items_waiting_for_translation": 2965,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -340,7 +355,7 @@
     "https://www.bankier.pl/wiadomosc/"
    ],
    "items": 0,
-   "links_on_page": 147,
+   "links_on_page": 150,
    "status": "ok"
   },
   {
@@ -792,7 +807,7 @@
     "https://www.euronews.com/live"
    ],
    "items": 0,
-   "links_on_page": 118,
+   "links_on_page": 116,
    "status": "ok"
   },
   {
@@ -976,7 +991,10 @@
     "https://www.gpw.pl/"
    ],
    "items": 0,
-   "links_on_page": 2,
+   "links_on_page": 1,
+   "page_errors": [
+    "https://www.gpw.pl/: The read operation timed out"
+   ],
    "status": "ok"
   },
   {
@@ -1375,7 +1393,7 @@
     "https://polimex-mostostal.pl/aktualnosci/100?page=2",
     "https://biznes.pap.pl/"
    ],
-   "items": 2,
+   "items": 0,
    "links_on_page": 123,
    "status": "ok"
   },
@@ -1853,7 +1871,7 @@
     "https://www.stockwatch.pl/w-mediach/",
     "https://www.stockwatch.pl/w-mediach/captortx"
    ],
-   "items": 1,
+   "items": 0,
    "links_on_page": 153,
    "status": "ok"
   },
@@ -1867,7 +1885,7 @@
     "https://strefainwestorow.pl/wiadomosci",
     "https://strefainwestorow.pl/dane/raporty/lista-publikacji-raportow-okresowych"
    ],
-   "items": 2,
+   "items": 0,
    "links_on_page": 139,
    "status": "ok"
   },
@@ -1978,8 +1996,8 @@
    "read": [
     "https://tradersunion.com/"
    ],
-   "items": 1,
-   "links_on_page": 68,
+   "items": 0,
+   "links_on_page": 72,
    "status": "ok"
   },
   {
@@ -2005,7 +2023,7 @@
     "https://ua.news/"
    ],
    "items": 0,
-   "links_on_page": 38,
+   "links_on_page": 40,
    "status": "ok"
   },
   {
@@ -3399,7 +3417,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 49,
+   "items": 50,
    "out_of_scope": 2
   },
   {
@@ -3432,7 +3450,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 25,
-   "out_of_scope": 25
+   "out_of_scope": 27
   },
   {
    "source": "Scope search [pl] (\"magazyn energii\" OR \"magazyny energii\" OR fotowo",
@@ -3446,33 +3464,33 @@
    "source": "Scope search [en] Poland (\"battery storage\" OR BESS OR \"offshore win",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "skipped",
-   "error": "time budget reached",
-   "items": 0
+   "status": "ok",
+   "items": 43,
+   "out_of_scope": 6
   },
   {
    "source": "Scope search [pl] (PGE OR Tauron OR Enea OR Energa OR Orlen OR PGNiG",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "skipped",
-   "error": "time budget reached",
-   "items": 0
+   "status": "ok",
+   "items": 41,
+   "out_of_scope": 6
   },
   {
    "source": "Scope search [en] Poland (PGE OR Tauron OR Enea OR Energa OR Orlen O",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "skipped",
-   "error": "time budget reached",
-   "items": 0
+   "status": "ok",
+   "items": 45,
+   "out_of_scope": 1
   },
   {
    "source": "Scope search [pl] (\"przyłączenie do sieci\" OR \"sieć przesyłowa\" OR \"",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "skipped",
-   "error": "time budget reached",
-   "items": 0
+   "status": "ok",
+   "items": 41,
+   "out_of_scope": 1
   },
   {
    "source": "Scope search [en] Poland (grid OR transmission OR interconnector OR ",
@@ -3552,7 +3570,7 @@
   "2023": 181,
   "2024": 938,
   "2025": 1093,
-  "2026": 1319
+  "2026": 1336
  },
  "not_monitored": [
   {
@@ -4429,7 +4447,7 @@
      "time budget reached"
     ],
     "items_found_this_run": 0,
-    "items_in_feed_under_this_name": 65,
+    "items_in_feed_under_this_name": 64,
     "note": ""
    },
    {
@@ -4448,7 +4466,7 @@
      "time budget reached"
     ],
     "items_found_this_run": 1,
-    "items_in_feed_under_this_name": 67,
+    "items_in_feed_under_this_name": 69,
     "note": ""
    },
    {
@@ -4484,7 +4502,7 @@
      "time budget reached"
     ],
     "items_found_this_run": 0,
-    "items_in_feed_under_this_name": 27,
+    "items_in_feed_under_this_name": 26,
     "note": ""
    },
    {
@@ -4539,7 +4557,7 @@
      "time budget reached"
     ],
     "items_found_this_run": 0,
-    "items_in_feed_under_this_name": 5,
+    "items_in_feed_under_this_name": 6,
     "note": ""
    },
    {
@@ -4575,7 +4593,7 @@
      "HTTP Error 429: Too Many Requests"
     ],
     "items_found_this_run": 0,
-    "items_in_feed_under_this_name": 9,
+    "items_in_feed_under_this_name": 10,
     "note": ""
    },
    {
@@ -4612,7 +4630,7 @@
      "time budget reached"
     ],
     "items_found_this_run": 2,
-    "items_in_feed_under_this_name": 2,
+    "items_in_feed_under_this_name": 5,
     "note": ""
    },
    {
@@ -4704,7 +4722,7 @@
      "time budget reached"
     ],
     "items_found_this_run": 0,
-    "items_in_feed_under_this_name": 0,
+    "items_in_feed_under_this_name": 1,
     "note": ""
    },
    {
@@ -5015,7 +5033,7 @@
     "ok": 3,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 2,
+    "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
     "note": ""
    },
@@ -5054,7 +5072,7 @@
      "time budget reached"
     ],
     "items_found_this_run": 6,
-    "items_in_feed_under_this_name": 9,
+    "items_in_feed_under_this_name": 10,
     "note": ""
    },
    {
@@ -5390,7 +5408,7 @@
     "errors": [
      "time budget reached"
     ],
-    "items_found_this_run": 1,
+    "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
     "note": ""
    },
