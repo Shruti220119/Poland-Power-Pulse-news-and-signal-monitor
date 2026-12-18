@@ -5,10 +5,16 @@ on:
     - cron: "7,37 * * * *"
   workflow_dispatch:                # "Run workflow" button + self-chaining 30-minute loop
     inputs:
-      backfill_windows:
-        description: "Months of 2020+ history to backfill in this run (0 = none)"
+      mode:
+        description: "live = normal update (also adds 6 months of 2020+ history) · history = only collect 2020+ history (36 months, ~18 min)"
         required: false
-        default: "3"
+        default: "live"
+        type: choice
+        options: [live, history]
+      backfill_windows:
+        description: "Months of history to collect in this run (blank = 6 in live mode, 36 in history mode; 0 = none)"
+        required: false
+        default: ""
   push:                             # run straight away when the scripts or source list change
     branches: [main]
     paths:
@@ -50,8 +56,8 @@ jobs:
           done
           mkdir -p data
           head -1 scripts/feed_fetcher.py
-          if ! grep -q "is_poland" scripts/feed_fetcher.py; then
-            echo "::warning::scripts/feed_fetcher.py is an OLD version (no 2020 coverage / Poland-only guard). Upload fetcher v11.1."
+          if ! grep -q "HISTORY_QUERIES" scripts/feed_fetcher.py; then
+            echo "::warning::scripts/feed_fetcher.py is an OLD version - the 2020 history will not be collected. Upload fetcher v12.0."
           fi
           exit $missing
       - name: Fetch sources (existing + additional)
@@ -59,8 +65,11 @@ jobs:
         env:
           AZURE_TRANSLATOR_KEY: ${{ secrets.AZURE_TRANSLATOR_KEY }}
           AZURE_TRANSLATOR_REGION: ${{ secrets.AZURE_TRANSLATOR_REGION }}
-          PPP_BACKFILL_WINDOWS: ${{ github.event.inputs.backfill_windows || '3' }}   # v11: history from 1 Jan 2020
-        run: python scripts/feed_fetcher.py
+          PPP_MODE: ${{ github.event.inputs.mode || 'live' }}                          # v12: live | history
+          PPP_BACKFILL_WINDOWS: ${{ github.event.inputs.backfill_windows }}             # v12: blank = 6 (live) / 36 (history)
+        run: |
+          [ -z "$PPP_BACKFILL_WINDOWS" ] && unset PPP_BACKFILL_WINDOWS
+          python scripts/feed_fetcher.py
       - name: Enrich new items from the original articles
         timeout-minutes: 4          # v10.5: was unlimited - could hold the job until it was killed
         continue-on-error: true     # a slow or failed article read must not block publishing
@@ -84,7 +93,9 @@ jobs:
                 "· read OK:", a.get("with_at_least_one_ok_read"))
           print("New items this run:", s.get("new_items_this_run"), "· items in feed:", len(sig.get("signals", [])))
           b = s.get("backfill", {})
-          print("Coverage from:", s.get("coverage_start"), "· backfill next month:", b.get("next_month"), "· complete:", b.get("complete"), "· items this run:", b.get("items"))
+          print("Mode:", s.get("mode"), "· coverage from:", s.get("coverage_start"), "· earliest item in feed:", s.get("earliest_item"))
+          print("History: next month to collect", b.get("next_month"), "· complete:", b.get("complete"), "· months this run:", b.get("windows_this_run"), "· items this run:", b.get("items"))
+          print("Items by year:", s.get("items_by_year"))
           PY
       - name: Commit updated data
         id: commit
