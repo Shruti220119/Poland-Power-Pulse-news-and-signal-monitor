@@ -6132,4 +6132,85 @@ a.nx-hl:hover{text-decoration:underline;color:var(--purple)}
   render();
 })();
 </script>
+<script>
+/* ═══ v128 (18 Dec 2026): key 2020 developments (curated, source-checked) — exact publisher headlines ═══
+   These appear immediately; the GitHub history run (feed_fetcher v12.1, mode = history) adds the wider 2020–2023 coverage. */
+(function(){
+  const L=(pub,url,type)=>({label:pub+' — article',url,type:type||'press'});
+  const ITEMS=[
+   {id:'y20a',date:'2020-01-27',cos:['PGE'],region:'Baltic Sea',sub:'LIC',tech:['offshore'],assets:['Baltica 2','Baltica 3'],
+    title:'PGE received an environmental permit for the Baltica offshore wind farms',publisher:'PGE Baltica',
+    links:[L('PGE Baltica','https://pgebaltica.pl/en/press-office/press-releases/pge-received-an-environmental-permit-for-the-baltica-offshore-wind-farms','official')],
+    unit:'Baltica 2 & Baltica 3 offshore wind (up to 2.5 GW)',change:'RDOŚ Gdańsk issues the environmental decision for Baltica 2 and Baltica 3',
+    why:'Clears the way for basic design of PGE’s first offshore wind projects.',
+    summary:'On 24 January 2020 the Regional Director for Environmental Protection in Gdańsk issued the environmental consent for PGE’s Baltica 2 and Baltica 3 offshore wind farms, with up to 2.5 GW in total. The decision allows basic design to start. In December 2019 PGE and Ørsted had signed a preliminary agreement on Ørsted taking a 50% stake.'},
+   {id:'y20b',date:'2020-02-13',cos:['ENEA','ENERGA'],region:'Masovia',sub:'SET',tech:['coal'],assets:['Ostrołęka C'],
+    title:'Decision to suspend the financing of Ostrołęka C',publisher:'Enea',
+    links:[L('Enea','https://ir.enea.pl/en/pr/486802/decision-to-suspend-the-financing-of-ostroleka-c','filing'),
+           {label:'Enea — current report 5/2020 (works suspended)',url:'https://ir.enea.pl/en/pr/485526/suspension-of-works-on-the-ostroleka-c-project',type:'filing'}],
+    unit:'Ostrołęka C coal unit (~1,000 MW)',change:'Enea and Energa suspend financing and construction of the 1 GW Ostrołęka C coal unit',
+    why:'Marks the end of new coal build in Poland; the site later switches to gas.',
+    summary:'Enea and Energa agreed to suspend financing of the ~1,000 MW Ostrołęka C coal unit, citing EU climate policy, lenders’ policies and ORLEN’s bid for Energa. The next day the project company ordered contractor GE Power and Alstom to suspend all works. Progress stood at about 5% at end-January 2020.'},
+   {id:'y20c',date:'2020-04-30',cos:['ORLEN','ENERGA'],region:'National',sub:'MA',tech:['cross'],assets:[],
+    title:'PKN ORLEN closes the acquisition of the ENERGA Group',publisher:'ORLEN',
+    links:[L('ORLEN','https://www.orlen.pl/en/about-the-company/media/press-releases/archive/2020/april/pkn-orlen-closes-the-acquisition-of-the-energa-Group','official')],
+    unit:'ORLEN — Energa takeover',change:'ORLEN completes purchase of about 80% of Energa for about PLN 2.77bn',
+    why:'Creates a combined fuels-and-power group and reshapes Energa’s investment plans.',
+    summary:'PKN ORLEN acquired about 80% of Energa’s shares, giving it roughly 85% of voting rights, for about PLN 2.77bn at PLN 8.35 per share. The tender offer was raised from PLN 7 and extended because of the pandemic. ORLEN and the State Treasury agreed that Energa’s strategic investment projects would continue.'},
+   {id:'y20d',date:'2020-06-02',cos:['ENEA','ENERGA','ORLEN'],region:'Masovia',sub:'MOU',tech:['gas','coal'],assets:['Ostrołęka C'],
+    title:'Enea and Energa have completed detailed analyses of the Ostrołęka C Project',publisher:'Enea',
+    links:[L('Enea','https://ir.enea.pl/en/pr/523787/enea-and-energa-have-completed-detailed-analyses-of-the-ostroleka-c-project','filing'),
+           {label:'ORLEN — regulatory announcement 33/2020',url:'https://www.orlen.pl/en/investor-relations/reports-and-publications/regulatory-announcements/2020/02/Regulatory-announcement-no-33-2020',type:'filing'}],
+    unit:'Ostrołęka C — switch from coal to gas',change:'Ostrołęka C to continue as a gas-fired plant; Enea, Energa and ORLEN sign agreement',
+    why:'Converts a stranded coal project into the later Ostrołęka CCGT.',
+    summary:'Enea and Energa concluded that the Ostrołęka C project should continue using natural gas rather than coal, citing EU rules, lender policies and ORLEN’s control of Energa. The three companies signed an agreement under which ORLEN may join as shareholder and Enea becomes a minority partner with limited exposure.'},
+   {id:'y20e',date:'2020-07-14',cos:['ALL'],region:'National',sub:'SUP',tech:['solar'],assets:[],lang:'pl',translated:true,
+    title:'100,000 applications in the government “Mój Prąd” programme',title_pl:'100 000 wniosków w rządowym programie „Mój Prąd”',publisher:'Ministry of Climate and Environment',
+    links:[L('Gov.pl','https://www.gov.pl/web/klimat/100-000-wnioskow-w-rzadowym-programie-moj-prad','gov'),
+           {label:'Mój Prąd — calls MP1 and MP2',url:'https://mojprad.gov.pl/poprzednie-edycje/nabor-i-i-ii/',type:'gov'}],
+    unit:'“Mój Prąd” prosumer PV grants (NFOŚiGW)',change:'“Mój Prąd” passes 100,000 applications for 560 MW of home solar; Polish PV reaches 2.1 GW',
+    why:'Shows the home-solar boom driving Poland’s fast PV growth.',
+    summary:'The climate ministry said the “Mój Prąd” programme had received 100,000 applications for home PV systems totalling 560 MW. Grants cover up to 50% of costs, capped at PLN 5,000, for 2–10 kW installations. Installed solar capacity in Poland reached 2,108.9 MW, up about 175% year on year.'},
+   {id:'y20f',date:'2020-09-25',cos:['ALL'],region:'Silesia',sub:'STR',tech:['coal'],assets:[],
+    title:'Poland to close coal mines by 2049 in deal with unions',publisher:'MINING.COM (Reuters)',
+    links:[L('MINING.COM (Reuters)','https://www.mining.com/web/polands-last-coal-mines-to-close-in-2049-in-deal-with-unions/')],
+    unit:'Hard-coal mining — PGG closure schedule',change:'Government and miners’ unions agree to close PGG coal mines gradually by 2049',
+    why:'Sets the long-term end date for Polish hard-coal mining and coal supply to power plants.',
+    summary:'Poland’s government agreed with trade unions to close its hard-coal mines gradually by 2049, with no compulsory redundancies. The plan covers PGG’s mines in Silesia; the last to close would be Chwałowice and Jankowice in Rybnik. PGE shares rose more than 20% on the news.'},
+   {id:'y20g',date:'2020-10-20',cos:['PGE'],region:'National',sub:'STR',tech:['coal','offshore','onshore','solar'],assets:[],
+    title:"Poland's PGE to Split Coal Assets by End of 2021",publisher:'World Energy (Reuters)',
+    links:[L('World Energy (Reuters)','https://www.world-energy.org/article/13188.html')],
+    unit:'PGE Group — strategy to 2030 / 2050',change:'PGE targets climate neutrality by 2050 and a coal-asset carve-out by end-2021',
+    why:'Starts the coal carve-out that later became the NABE plan and frees PGE to fund renewables.',
+    summary:'PGE presented a strategy to become climate neutral by 2050, with about PLN 75bn of investment by 2030 in renewables and other projects. Its CEO said coal and lignite assets should be separated from the group by end-2021 to ease bank financing. PGE shares rose 6.3%.'},
+   {id:'y20h',date:'2020-10-29',cos:['PEJ'],region:'National',sub:'LEG',tech:['nuclear'],assets:[],
+    title:'Update of the Polish Nuclear Power Program',publisher:'PEJ',
+    links:[L('PEJ','https://pej.pl/en/press-center/news/update-of-the-polish-nuclear-power-program/','official'),
+           {label:'PAA — Polish Nuclear Power Programme',url:'https://www.gov.pl/web/paa-en/Polish-Nuclear-Power-Program',type:'gov'}],
+    unit:'Polish Nuclear Power Programme (PPEJ) update',change:'Cabinet adopts updated nuclear programme: 6–9 GWe, first reactor in 2033',
+    why:'Sets the official plan and timetable for Poland’s first nuclear plants.',
+    summary:'The Council of Ministers adopted the updated Polish Nuclear Power Programme on 2 October 2020. It foresees 6 to 9 GWe of large Generation III/III+ pressurised-water reactors, with the first unit in 2033, technology selection in 2021 and site approval and contracts in 2022.'},
+   {id:'y20i',date:'2020-12-17',cos:['PGE','ALL'],region:'National',sub:'CAP',tech:['cross'],assets:[],
+    title:'Publication of preliminary results of main capacity market auction for the year 2025',publisher:'PGE',
+    links:[L('PGE','https://www.gkpge.pl/en/for-investors/current-reports/publication-of-preliminary-results-of-main-capacity-market-auction-for-the-year-2025','filing'),
+           {label:'PGE — current report 35/2020',url:'https://www.gkpge.pl/en/for-investors/current-reports/result-of-main-capacity-market-auction-for-the-year-2025',type:'filing'}],
+    unit:'PSE main capacity auction — 2025 delivery year',change:'2025 capacity auction clears at PLN 172.85/kW/year; PGE wins 364 MW',
+    why:'Last auction before EU emission limits restricted support for coal units.',
+    summary:'PSE published preliminary results of the main capacity auction for 2025, with a clearing price of PLN 172.85/kW/year. PGE secured 364.15 MW, including 161.6 MW of modernised units on 7-year contracts, bringing its total 2025 capacity obligations to 10,037 MW.'},
+   {id:'y20j',date:'2020-12-22',cos:['ENEA','ENERGA'],region:'Masovia',sub:'MA',tech:['gas'],assets:['Ostrołęka C'],
+    title:'Signing of agreements on the Ostrołęka C project',publisher:'Enea',
+    links:[L('Enea','https://ir.enea.pl/en/pr/623435/signing-of-agreements-on-the-ostroleka-c-project','filing')],
+    unit:'Ostrołęka C — gas-fired project',change:'Enea opts out of the Ostrołęka gas project; SPV to be split up',
+    why:'Leaves the Ostrołęka CCGT to the ORLEN Group.',
+    summary:'Enea, Energa and the Ostrołęka project company signed agreements to split up the company and settle costs of the abandoned coal project. Enea opted out of the gas-fired project to focus on renewables and its own generation assets; the split-up was scheduled for Q2 2021.'}
+  ];
+  ITEMS.forEach(x=>{ CLS[x.id]={sub:x.sub,tech:x.tech}; x.cat='x'; ASSET_FIX[x.id]=x.assets.slice(); });
+  const have=new Set(SEED.map(s=>s.id));
+  const add=ITEMS.filter(x=>!have.has(x.id)).map(x=>normalise(x));
+  SEED.push(...add);
+  const inSig=new Set(SIGNALS.map(s=>s.id));
+  add.forEach(s=>{ if(!inSig.has(s.id)) SIGNALS.push(s); });
+  render();
+})();
+</script>
 </body></html>
