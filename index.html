@@ -5493,9 +5493,9 @@ a.nx-hl:hover{text-decoration:underline;color:var(--purple)}
       const more = otherLinks(s, url);
       return `<tr class="nrow" data-sid="${esc(s.id)}"><td class="nd">${fmtDate(s.date)}</td>
         <td class="nhd"><a class="nx-hl" href="${esc(url)}" target="_blank" rel="noopener noreferrer" id="${id}-b">${acrHtml(d)}</a></td>
-        <td class="ns">${esc(s.publisher)}${s.tr_pending?'<span class="prio prio-low" title="Polish article — English translation will be added on a later feed run">PL · translation pending</span>':''}${s.priority?`<span class="prio prio-${esc(String(s.priority).toLowerCase())}" title="Monitoring priority (scope ${esc((s.scope_sections||[]).join(', ')||'—')})">${esc(s.priority)}</span>`:''}</td></tr>
+        <td class="ns">${esc(s.publisher)}</td></tr>
         <tr class="nx-row nx-inline" id="${id}-p"><td colspan="3"><div class="nx-panel" role="region" aria-labelledby="${id}-b">
-          <p class="nx-sum">${sm.text ? acrHtml(sm.text, seen) : 'No summary could be produced from the source. Please open the original article.'}</p>
+          <p class="nx-sum">${sm.text ? acrHtml(sm.text, seen) : 'Summary is being prepared from the original article and will appear after the next update.'}</p>
           <span class="nx-lab">Original headline</span><p class="nx-orig" lang="${pl ? 'pl' : 'en'}">${acrHtml(s.src_title || s.title, seen)} <i>— ${esc(s.publisher)}, ${fmtDate(s.date)}</i></p>
           ${pl ? `<span class="nx-lab">English translation</span><p class="nx-orig" lang="en">${acrHtml(s.src_en, seen)}</p>` : ''}
           <div class="nx-acts"><a class="nx-open" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Open original source ↗</a>
@@ -6082,7 +6082,7 @@ a.nx-hl:hover{text-decoration:underline;color:var(--purple)}
    • News list shows 300 rows at a time ("Show more") so years of history stay fast.
    • De-duplication results are cached per list, so the larger feed does not slow filtering. */
 (function(){
-  document.documentElement.setAttribute('data-ppp','v127');
+  document.documentElement.setAttribute('data-ppp','v129');
   const W=window;
   let ST=null;
   fetch('data/feed_status.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ if(j){ ST=j; (W.__parsed||Promise.resolve()).then(()=>setTimeout(()=>{ if(!W.__quiet) render(); },0)); } }).catch(()=>{});
