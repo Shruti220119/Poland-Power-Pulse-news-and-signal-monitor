@@ -1,16 +1,17 @@
 {
- "run_started_utc": "2026-12-18T22:54:27+00:00",
- "run_finished_utc": "2026-12-18T23:17:41+00:00",
+ "run_started_utc": "2026-12-18T23:30:35+00:00",
+ "run_finished_utc": "2026-12-18T23:54:15+00:00",
  "translation": "free Google endpoint",
  "scope_filter": "v12.3 strict monitoring scope",
- "items_with_article_summary": 2766,
+ "items_with_article_summary": 2796,
  "registry_sources": 224,
  "websites_read_directly": 174,
- "websites_ok": 155,
+ "websites_ok": 154,
  "websites_failed": [
   "BGK — Modernisation / Energy Transformation Fund",
   "Bloomberg",
   "Dentons",
+  "Industry Alarm",
   "ISBnews",
   "NFOŚiGW — National Fund for Environmental Protection",
   "PGE",
@@ -31,61 +32,61 @@
  "read_by_site_feed": 40,
  "read_by_news_page": 104,
  "google_news_safety_net": "on",
- "new_items_this_run": 73,
+ "new_items_this_run": 60,
  "new_item_ids": [
-  "live-d4dd6ef038",
-  "live-cfda799766",
-  "live-cd6dd570a9",
-  "live-bbf0d75a74",
-  "live-b0dfe3c5bb",
-  "live-8fc41747cc",
-  "live-7c5dd5967e",
-  "live-699953b152",
-  "live-59bcd9d585",
-  "live-3522418c6d",
-  "live-2dab5feff9",
-  "live-1cd27639bb",
-  "live-185734d49e",
-  "live-15c94e5442",
-  "live-0df287a180",
-  "live-f55ae41db0",
-  "live-f3199fa542",
-  "live-dbe870d335",
-  "live-ac27888ef8",
-  "live-9d7cd9d3f1",
-  "live-8d3bf7d954",
-  "live-7bf51ed4f3",
-  "live-786c567c39",
-  "live-6d99c4aaf6",
-  "live-694821c169",
-  "live-60c19f3103",
-  "live-5c3a01da58",
-  "live-3b16a9f7c9",
-  "live-39c844ac88",
-  "live-08d410d152",
-  "live-f71082667a",
-  "live-dab495136c",
-  "live-d103da0db0",
-  "live-c6b544a21f",
-  "live-bd4dafd28f",
-  "live-954bcdf0b4",
-  "live-94b0bf2188",
-  "live-935013b59c",
-  "live-8998fffc47",
-  "live-736e315a32",
-  "live-fdc25a505d",
-  "live-f9052c0ec3",
-  "live-f1d226120a",
-  "live-e4898b7226",
-  "live-abbac41b88",
-  "live-1251017ead",
-  "live-f8079ae473",
-  "live-df7a6a0618",
-  "live-98e4b08070",
-  "live-6d66821537"
+  "live-f5d1c2795d",
+  "live-e36be796b4",
+  "live-e0d61f821b",
+  "live-be6f57affc",
+  "live-af68643df9",
+  "live-a873649237",
+  "live-8b27a9ad3a",
+  "live-7a2add9ddd",
+  "live-78f26145e0",
+  "live-6360d78d4b",
+  "live-577dec565a",
+  "live-47ab6e2966",
+  "live-318b3f75af",
+  "live-26cc34e2e4",
+  "live-18f520dba1",
+  "live-ff474d660c",
+  "live-f12ede35d4",
+  "live-d72b1cf231",
+  "live-c9cc0f6f59",
+  "live-c85f09140c",
+  "live-c21946d666",
+  "live-ac694c33ec",
+  "live-a0e51f1edd",
+  "live-9ea675045d",
+  "live-97599a8903",
+  "live-8e788ac936",
+  "live-8a3bde963b",
+  "live-27a38cb697",
+  "live-219b2d2c84",
+  "live-0eab4ab547",
+  "live-089e6d5d50",
+  "live-01ce537b68",
+  "live-ed1cf83ba8",
+  "live-e94797eeef",
+  "live-e1925f1bc6",
+  "live-dfbcf37caf",
+  "live-ca8707dbaf",
+  "live-c8505b79f8",
+  "live-b030b2d34a",
+  "live-0f4323ca58",
+  "live-0a1fc4815c",
+  "live-e9d8bd7f3a",
+  "live-e7727cc405",
+  "live-de7ec3b32f",
+  "live-d7634802f3",
+  "live-d1d7214409",
+  "live-782994c790",
+  "live-5cf9c43546",
+  "live-4dc492c025",
+  "live-11e274505a"
  ],
- "items_in_feed": 3298,
- "polish_items_waiting_for_translation": 2655,
+ "items_in_feed": 3328,
+ "polish_items_waiting_for_translation": 2653,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -341,7 +342,10 @@
     "https://balticpower.pl/"
    ],
    "items": 0,
-   "links_on_page": 16,
+   "links_on_page": 6,
+   "page_errors": [
+    "https://balticpower.pl/news/: Remote end closed connection without response"
+   ],
    "status": "ok"
   },
   {
@@ -355,7 +359,7 @@
     "https://www.bankier.pl/wiadomosc/"
    ],
    "items": 0,
-   "links_on_page": 148,
+   "links_on_page": 146,
    "status": "ok"
   },
   {
@@ -1074,8 +1078,9 @@
    "read": [
     "https://industryalarm.eu/feed/"
    ],
-   "items": 3,
-   "status": "ok"
+   "items": 0,
+   "status": "error",
+   "error": "The read operation timed out"
   },
   {
    "source": "inspiratia",
@@ -1339,7 +1344,10 @@
     "https://www.orlen.pl/pl"
    ],
    "items": 0,
-   "links_on_page": 58,
+   "links_on_page": 14,
+   "page_errors": [
+    "https://www.orlen.pl/pl: Remote end closed connection without response"
+   ],
    "status": "ok"
   },
   {
@@ -1463,7 +1471,7 @@
    "read": [
     "https://polandinsight.com/feed/"
    ],
-   "items": 2,
+   "items": 3,
    "status": "ok"
   },
   {
@@ -1883,7 +1891,7 @@
     "https://strefainwestorow.pl/dane/raporty/lista-publikacji-raportow-okresowych"
    ],
    "items": 0,
-   "links_on_page": 139,
+   "links_on_page": 142,
    "status": "ok"
   },
   {
@@ -1993,8 +2001,8 @@
    "read": [
     "https://tradersunion.com/"
    ],
-   "items": 2,
-   "links_on_page": 69,
+   "items": 0,
+   "links_on_page": 68,
    "status": "ok"
   },
   {
@@ -2020,7 +2028,7 @@
     "https://ua.news/"
    ],
    "items": 0,
-   "links_on_page": 38,
+   "links_on_page": 40,
    "status": "ok"
   },
   {
@@ -2203,7 +2211,7 @@
     "https://tech.yahoo.com/news/"
    ],
    "items": 0,
-   "links_on_page": 188,
+   "links_on_page": 187,
    "status": "ok"
   },
   {
@@ -3414,7 +3422,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 50,
+   "items": 49,
    "out_of_scope": 2
   },
   {
@@ -3423,7 +3431,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 14,
-   "out_of_scope": 19
+   "out_of_scope": 17
   },
   {
    "source": "Scope search [pl] (elektrownia OR \"blok gazowo-parowy\" OR kogeneracj",
@@ -3431,7 +3439,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 43,
-   "out_of_scope": 4
+   "out_of_scope": 5
   },
   {
    "source": "Scope search [pl] (\"elektrownia jądrowa\" OR SMR OR \"Polskie Elektrow",
@@ -3446,7 +3454,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 22,
+   "items": 21,
    "out_of_scope": 29
   },
   {
@@ -3462,7 +3470,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 44,
+   "items": 43,
    "out_of_scope": 7
   },
   {
@@ -3470,23 +3478,23 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 42,
-   "out_of_scope": 5
+   "items": 40,
+   "out_of_scope": 6
   },
   {
    "source": "Scope search [en] Poland (PGE OR Tauron OR Enea OR Energa OR Orlen O",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 45,
-   "out_of_scope": 1
+   "items": 46,
+   "out_of_scope": 0
   },
   {
    "source": "Scope search [pl] (\"przyłączenie do sieci\" OR \"sieć przesyłowa\" OR \"",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 43,
+   "items": 42,
    "out_of_scope": 1
   },
   {
@@ -3502,7 +3510,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 39,
+   "items": 41,
    "out_of_scope": 9
   },
   {
@@ -3518,7 +3526,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 65,
+   "items": 66,
    "out_of_scope": 20
   },
   {
@@ -3567,7 +3575,7 @@
   "2023": 168,
   "2024": 805,
   "2025": 977,
-  "2026": 1348
+  "2026": 1378
  },
  "not_monitored": [
   {
@@ -4444,7 +4452,7 @@
      "time budget reached"
     ],
     "items_found_this_run": 0,
-    "items_in_feed_under_this_name": 58,
+    "items_in_feed_under_this_name": 59,
     "note": ""
    },
    {
@@ -4463,7 +4471,7 @@
      "time budget reached"
     ],
     "items_found_this_run": 1,
-    "items_in_feed_under_this_name": 62,
+    "items_in_feed_under_this_name": 61,
     "note": ""
    },
    {
@@ -4499,7 +4507,7 @@
      "time budget reached"
     ],
     "items_found_this_run": 0,
-    "items_in_feed_under_this_name": 25,
+    "items_in_feed_under_this_name": 26,
     "note": ""
    },
    {
@@ -4554,7 +4562,7 @@
      "time budget reached"
     ],
     "items_found_this_run": 0,
-    "items_in_feed_under_this_name": 5,
+    "items_in_feed_under_this_name": 6,
     "note": ""
    },
    {
@@ -5405,8 +5413,8 @@
     "errors": [
      "time budget reached"
     ],
-    "items_found_this_run": 2,
-    "items_in_feed_under_this_name": 2,
+    "items_found_this_run": 0,
+    "items_in_feed_under_this_name": 0,
     "note": ""
    },
    {
