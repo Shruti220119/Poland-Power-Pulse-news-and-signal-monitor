@@ -1,13 +1,14 @@
 {
- "run_started_utc": "2026-12-19T09:04:45+00:00",
- "run_finished_utc": "2026-12-19T09:29:27+00:00",
+ "run_started_utc": "2026-12-19T09:42:31+00:00",
+ "run_finished_utc": "2026-12-19T10:07:09+00:00",
  "translation": "free Google endpoint",
  "scope_filter": "v12.3 strict monitoring scope",
- "items_with_article_summary": 2778,
+ "items_with_article_summary": 2777,
  "registry_sources": 224,
  "websites_read_directly": 174,
- "websites_ok": 155,
+ "websites_ok": 154,
  "websites_failed": [
+  "Best Magazine",
   "BGK — Modernisation / Energy Transformation Fund",
   "Bloomberg",
   "Dentons",
@@ -31,20 +32,13 @@
  "read_by_site_feed": 40,
  "read_by_news_page": 104,
  "google_news_safety_net": "on",
- "new_items_this_run": 9,
+ "new_items_this_run": 2,
  "new_item_ids": [
-  "live-eb4b07c569",
-  "live-cd6dd570a9",
-  "live-c21946d666",
-  "live-97599a8903",
-  "live-0eab4ab547",
-  "live-e94797eeef",
-  "live-e9d8bd7f3a",
-  "live-dfbcf37caf",
-  "live-9f43416a1c"
+  "live-afa4a6be86",
+  "live-1cd27639bb"
  ],
- "items_in_feed": 3184,
- "polish_items_waiting_for_translation": 2504,
+ "items_in_feed": 3183,
+ "polish_items_waiting_for_translation": 2502,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -76,8 +70,8 @@
     "https://www.pv-magazine.com/feed/"
    ],
    "status": "ok",
-   "items": 1,
-   "out_of_scope": 9
+   "items": 0,
+   "out_of_scope": 10
   },
   {
    "source": "Notes From Poland",
@@ -328,8 +322,13 @@
     "https://www.bestmag.co.uk/technology/corporate-news/"
    ],
    "items": 0,
-   "links_on_page": 5,
-   "status": "ok"
+   "page_errors": [
+    "https://www.bestmag.co.uk/: HTTP Error 400: Bad Request",
+    "https://www.bestmag.co.uk/type/news/: HTTP Error 400: Bad Request",
+    "https://www.bestmag.co.uk/technology/corporate-news/: HTTP Error 400: Bad Request"
+   ],
+   "status": "error",
+   "error": "https://www.bestmag.co.uk/: HTTP Error 400: Bad Request; https://www.bestmag.co.uk/type/news/: HTTP Error 400: Bad Request; https://www.bestmag.co.uk/technology/corporate-news/: HTTP Error 400: Bad Re"
   },
   {
    "source": "Better Energy",
@@ -1826,7 +1825,7 @@
     "https://www.stockwatch.pl/w-mediach/",
     "https://www.stockwatch.pl/w-mediach/captortx"
    ],
-   "items": 1,
+   "items": 0,
    "links_on_page": 150,
    "status": "ok"
   },
@@ -1952,7 +1951,7 @@
     "https://tradersunion.com/"
    ],
    "items": 0,
-   "links_on_page": 67,
+   "links_on_page": 69,
    "status": "ok"
   },
   {
@@ -2161,7 +2160,7 @@
     "https://tech.yahoo.com/news/"
    ],
    "items": 0,
-   "links_on_page": 191,
+   "links_on_page": 190,
    "status": "ok"
   },
   {
@@ -3525,7 +3524,7 @@
   "2023": 167,
   "2024": 796,
   "2025": 973,
-  "2026": 1248
+  "2026": 1247
  },
  "not_monitored": [
   {
@@ -4421,7 +4420,7 @@
      "time budget reached"
     ],
     "items_found_this_run": 2,
-    "items_in_feed_under_this_name": 60,
+    "items_in_feed_under_this_name": 61,
     "note": ""
    },
    {
