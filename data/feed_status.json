@@ -1,14 +1,13 @@
 {
- "run_started_utc": "2026-12-19T09:42:31+00:00",
- "run_finished_utc": "2026-12-19T10:07:09+00:00",
+ "run_started_utc": "2026-12-19T10:20:05+00:00",
+ "run_finished_utc": "2026-12-19T10:44:26+00:00",
  "translation": "free Google endpoint",
  "scope_filter": "v12.3 strict monitoring scope",
- "items_with_article_summary": 2777,
+ "items_with_article_summary": 2778,
  "registry_sources": 224,
  "websites_read_directly": 174,
- "websites_ok": 154,
+ "websites_ok": 155,
  "websites_failed": [
-  "Best Magazine",
   "BGK — Modernisation / Energy Transformation Fund",
   "Bloomberg",
   "Dentons",
@@ -34,11 +33,11 @@
  "google_news_safety_net": "on",
  "new_items_this_run": 2,
  "new_item_ids": [
-  "live-afa4a6be86",
-  "live-1cd27639bb"
+  "live-cd6dd570a9",
+  "live-9f43416a1c"
  ],
- "items_in_feed": 3183,
- "polish_items_waiting_for_translation": 2502,
+ "items_in_feed": 3184,
+ "polish_items_waiting_for_translation": 2504,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -322,13 +321,8 @@
     "https://www.bestmag.co.uk/technology/corporate-news/"
    ],
    "items": 0,
-   "page_errors": [
-    "https://www.bestmag.co.uk/: HTTP Error 400: Bad Request",
-    "https://www.bestmag.co.uk/type/news/: HTTP Error 400: Bad Request",
-    "https://www.bestmag.co.uk/technology/corporate-news/: HTTP Error 400: Bad Request"
-   ],
-   "status": "error",
-   "error": "https://www.bestmag.co.uk/: HTTP Error 400: Bad Request; https://www.bestmag.co.uk/type/news/: HTTP Error 400: Bad Request; https://www.bestmag.co.uk/technology/corporate-news/: HTTP Error 400: Bad Re"
+   "links_on_page": 5,
+   "status": "ok"
   },
   {
    "source": "Better Energy",
@@ -949,7 +943,10 @@
     "https://www.gpw.pl/"
    ],
    "items": 0,
-   "links_on_page": 2,
+   "links_on_page": 1,
+   "page_errors": [
+    "https://www.gpw.pl/: The read operation timed out"
+   ],
    "status": "ok"
   },
   {
@@ -2135,7 +2132,7 @@
    "read": [
     "https://www.wnp.pl/rss/serwis_rss.xml"
    ],
-   "items": 77,
+   "items": 76,
    "status": "ok"
   },
   {
@@ -2160,7 +2157,7 @@
     "https://tech.yahoo.com/news/"
    ],
    "items": 0,
-   "links_on_page": 190,
+   "links_on_page": 192,
    "status": "ok"
   },
   {
@@ -3524,7 +3521,7 @@
   "2023": 167,
   "2024": 796,
   "2025": 973,
-  "2026": 1247
+  "2026": 1248
  },
  "not_monitored": [
   {
