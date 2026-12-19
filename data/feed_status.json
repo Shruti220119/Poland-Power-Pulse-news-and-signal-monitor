@@ -1,18 +1,19 @@
 {
- "run_started_utc": "2026-12-19T04:40:43+00:00",
- "run_finished_utc": "2026-12-19T05:02:05+00:00",
+ "run_started_utc": "2026-12-19T05:15:17+00:00",
+ "run_finished_utc": "2026-12-19T05:32:14+00:00",
  "translation": "free Google endpoint",
  "scope_filter": "v12.3 strict monitoring scope",
- "items_with_article_summary": 2755,
+ "items_with_article_summary": 2786,
  "registry_sources": 224,
  "websites_read_directly": 174,
- "websites_ok": 154,
+ "websites_ok": 153,
  "websites_failed": [
   "BGK — Modernisation / Energy Transformation Fund",
   "Bloomberg",
   "Dentons",
   "ISBnews",
   "NFOŚiGW — National Fund for Environmental Protection",
+  "ORLEN",
   "PGE",
   "PGE Dystrybucja",
   "R.Power",
@@ -32,61 +33,46 @@
  "read_by_site_feed": 40,
  "read_by_news_page": 104,
  "google_news_safety_net": "on",
- "new_items_this_run": 126,
+ "new_items_this_run": 35,
  "new_item_ids": [
-  "live-219e064bec",
-  "live-f6fb895244",
-  "live-f5d1c2795d",
-  "live-ee7dd09a9d",
-  "live-e82e453991",
-  "live-e7c17c39b6",
-  "live-e0d61f821b",
-  "live-ded04f6526",
-  "live-be6f57affc",
-  "live-af68643df9",
-  "live-a873649237",
-  "live-a2272fca65",
-  "live-9d902ac050",
-  "live-91ea2150ee",
-  "live-8b27a9ad3a",
-  "live-85dadd1e6a",
-  "live-7a2add9ddd",
-  "live-67ec3de5ee",
-  "live-5fb613a18c",
-  "live-577dec565a",
-  "live-4b4c0c4d85",
-  "live-34fc4c2f73",
-  "live-318b3f75af",
-  "live-24aa9b0140",
-  "live-23ffbde9e1",
-  "live-18f520dba1",
-  "live-15c94e5442",
-  "live-0e43126012",
-  "live-08abbeda46",
-  "live-01495d04f5",
-  "live-ff474d660c",
-  "live-f55ae41db0",
-  "live-f12ede35d4",
-  "live-dbe870d335",
-  "live-d72b1cf231",
-  "live-cdc9275312",
-  "live-cb13967ebd",
-  "live-c9cc0f6f59",
-  "live-c3bf46e126",
-  "live-c21946d666",
-  "live-b1c2cd6976",
-  "live-ac694c33ec",
-  "live-a3febdb148",
-  "live-a0e51f1edd",
-  "live-97599a8903",
-  "live-8e788ac936",
-  "live-7eef52807b",
-  "live-7c87a53430",
-  "live-694821c169",
-  "live-60c19f3103"
+  "live-c7d2b94eed",
+  "live-fee466acee",
+  "live-f9c45e376f",
+  "live-d0c050dd79",
+  "live-cfda799766",
+  "live-af499d4ac3",
+  "live-a0e3725c75",
+  "live-9f270911e5",
+  "live-6360d78d4b",
+  "live-5d53b23fa2",
+  "live-547219a481",
+  "live-2dab5feff9",
+  "live-1cd27639bb",
+  "live-ce2b8e5c37",
+  "live-b5d72a264c",
+  "live-7bf51ed4f3",
+  "live-5c3a01da58",
+  "live-3b16a9f7c9",
+  "live-27a38cb697",
+  "live-160eb7d72d",
+  "live-12527b2d04",
+  "live-f88c6e34e2",
+  "live-ed1cf83ba8",
+  "live-e1925f1bc6",
+  "live-33ae39183b",
+  "live-f6a90fc9e6",
+  "live-abbac41b88",
+  "live-ab72579473",
+  "live-a7ae6fbae4",
+  "live-81df117dcd",
+  "live-7643290885",
+  "live-216057f8e1",
+  "live-5d1320577a",
+  "live-b1a486fd60",
+  "live-0946afa617"
  ],
- "items_in_feed": 3285,
- "polish_items_waiting_for_translation": 2484,
+ "items_in_feed": 3257,
+ "polish_items_waiting_for_translation": 2464,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -356,7 +342,7 @@
     "https://www.bankier.pl/wiadomosc/"
    ],
    "items": 0,
-   "links_on_page": 142,
+   "links_on_page": 139,
    "status": "ok"
   },
   {
@@ -808,7 +794,10 @@
     "https://www.euronews.com/live"
    ],
    "items": 0,
-   "links_on_page": 115,
+   "page_errors": [
+    "https://www.euronews.com/: <urlopen error _ssl.c:1001: The handshake operation timed out>"
+   ],
+   "links_on_page": 20,
    "status": "ok"
   },
   {
@@ -992,7 +981,10 @@
     "https://www.gpw.pl/"
    ],
    "items": 0,
-   "links_on_page": 2,
+   "page_errors": [
+    "https://www.gpw.pl/komunikaty: <urlopen error timed out>"
+   ],
+   "links_on_page": 1,
    "status": "ok"
   },
   {
@@ -1340,8 +1332,12 @@
     "https://www.orlen.pl/pl"
    ],
    "items": 0,
-   "links_on_page": 58,
-   "status": "ok"
+   "page_errors": [
+    "https://www.orlen.pl/en/about-the-company/media/press-releases-categories/all: Remote end closed connection without response",
+    "https://www.orlen.pl/pl: Remote end closed connection without response"
+   ],
+   "status": "error",
+   "error": "https://www.orlen.pl/en/about-the-company/media/press-releases-categories/all: Remote end closed connection without response; https://www.orlen.pl/pl: Remote end closed connection without response"
   },
   {
    "source": "OSGE (ORLEN Synthos Green Energy)",
@@ -1996,7 +1992,7 @@
     "https://tradersunion.com/"
    ],
    "items": 0,
-   "links_on_page": 67,
+   "links_on_page": 68,
    "status": "ok"
   },
   {
@@ -3416,7 +3412,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 48,
+   "items": 49,
    "out_of_scope": 2
   },
   {
@@ -3424,7 +3420,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 14,
+   "items": 13,
    "out_of_scope": 19
   },
   {
@@ -3432,7 +3428,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 41,
+   "items": 42,
    "out_of_scope": 5
   },
   {
@@ -3464,8 +3460,8 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 42,
-   "out_of_scope": 7
+   "items": 44,
+   "out_of_scope": 8
   },
   {
    "source": "Scope search [pl] (PGE OR Tauron OR Enea OR Energa OR Orlen OR PGNiG",
@@ -3473,14 +3469,14 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 40,
-   "out_of_scope": 7
+   "out_of_scope": 6
   },
   {
    "source": "Scope search [en] Poland (PGE OR Tauron OR Enea OR Energa OR Orlen O",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 44,
+   "items": 45,
    "out_of_scope": 1
   },
   {
@@ -3496,15 +3492,15 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 23,
-   "out_of_scope": 33
+   "items": 22,
+   "out_of_scope": 34
   },
   {
    "source": "Scope search [pl] (\"centra danych\" OR \"liczniki zdalnego odczytu\" OR",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 39,
+   "items": 38,
    "out_of_scope": 9
   },
   {
@@ -3512,48 +3508,48 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 12,
-   "out_of_scope": 7
+   "items": 11,
+   "out_of_scope": 5
   },
   {
    "source": "Scope search [pl] (górnictwo OR kopalnia OR \"sprawiedliwa transforma",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 65,
-   "out_of_scope": 20
+   "items": 64,
+   "out_of_scope": 21
   },
   {
    "source": "Scope search [en] Poland (\"just transition\" OR \"coal mining\" OR mine",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "skipped",
-   "error": "time budget reached",
-   "items": 0
+   "status": "ok",
+   "items": 4,
+   "out_of_scope": 8
   },
   {
    "source": "Scope search [pl] (PSE OR TGE) (\"ceny energii\" OR rekord OR \"okres p",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "skipped",
-   "error": "time budget reached",
-   "items": 0
+   "status": "ok",
+   "items": 13,
+   "out_of_scope": 0
   },
   {
    "source": "Scope search [en] Poland (\"electricity prices\" OR \"power prices\" OR ",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "skipped",
-   "error": "time budget reached",
-   "items": 0
+   "status": "ok",
+   "items": 4,
+   "out_of_scope": 14
   },
   {
    "source": "Scope search [pl] (wodór OR \"pompy ciepła\" OR LNG OR \"rynek gazu\" OR",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "skipped",
-   "error": "time budget reached",
-   "items": 0
+   "status": "ok",
+   "items": 41,
+   "out_of_scope": 6
   },
   {
    "source": "Scope search [en] Poland (hydrogen OR \"heat pumps\" OR \"gas market\" O",
@@ -3569,7 +3565,7 @@
   "2023": 167,
   "2024": 796,
   "2025": 973,
-  "2026": 1349
+  "2026": 1321
  },
  "not_monitored": [
   {
@@ -4446,7 +4442,7 @@
      "time budget reached"
     ],
     "items_found_this_run": 0,
-    "items_in_feed_under_this_name": 56,
+    "items_in_feed_under_this_name": 55,
     "note": ""
    },
    {
@@ -4465,7 +4461,7 @@
      "time budget reached"
     ],
     "items_found_this_run": 1,
-    "items_in_feed_under_this_name": 61,
+    "items_in_feed_under_this_name": 62,
     "note": ""
    },
    {
@@ -4501,7 +4497,7 @@
      "time budget reached"
     ],
     "items_found_this_run": 0,
-    "items_in_feed_under_this_name": 26,
+    "items_in_feed_under_this_name": 27,
     "note": ""
    },
    {
@@ -4629,7 +4625,7 @@
      "time budget reached"
     ],
     "items_found_this_run": 2,
-    "items_in_feed_under_this_name": 6,
+    "items_in_feed_under_this_name": 5,
     "note": ""
    },
    {
@@ -4721,7 +4717,7 @@
      "time budget reached"
     ],
     "items_found_this_run": 0,
-    "items_in_feed_under_this_name": 0,
+    "items_in_feed_under_this_name": 1,
     "note": ""
    },
    {
