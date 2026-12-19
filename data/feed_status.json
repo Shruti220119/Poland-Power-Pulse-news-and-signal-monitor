@@ -1,12 +1,12 @@
 {
- "run_started_utc": "2026-12-19T10:20:05+00:00",
- "run_finished_utc": "2026-12-19T10:44:26+00:00",
+ "run_started_utc": "2026-12-19T10:57:20+00:00",
+ "run_finished_utc": "2026-12-19T11:20:43+00:00",
  "translation": "free Google endpoint",
  "scope_filter": "v12.3 strict monitoring scope",
  "items_with_article_summary": 2778,
  "registry_sources": 224,
  "websites_read_directly": 174,
- "websites_ok": 155,
+ "websites_ok": 153,
  "websites_failed": [
   "BGK — Modernisation / Energy Transformation Fund",
   "Bloomberg",
@@ -15,6 +15,8 @@
   "NFOŚiGW — National Fund for Environmental Protection",
   "PGE",
   "PGE Dystrybucja",
+  "PSE",
+  "PSE — capacity market portal",
   "R.Power",
   "RCL (Government Legislation Centre)",
   "Reuters",
@@ -31,13 +33,15 @@
  "read_by_site_feed": 40,
  "read_by_news_page": 104,
  "google_news_safety_net": "on",
- "new_items_this_run": 2,
+ "new_items_this_run": 4,
  "new_item_ids": [
-  "live-cd6dd570a9",
-  "live-9f43416a1c"
+  "live-a478ae4bbb",
+  "live-8a8efb6e2c",
+  "live-1cd27639bb",
+  "live-0ab35c399f"
  ],
- "items_in_feed": 3184,
- "polish_items_waiting_for_translation": 2504,
+ "items_in_feed": 3186,
+ "polish_items_waiting_for_translation": 2499,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -661,7 +665,10 @@
     "https://energa-operator.pl/aktualnosci"
    ],
    "items": 0,
-   "links_on_page": 36,
+   "page_errors": [
+    "https://energa-operator.pl/: Remote end closed connection without response"
+   ],
+   "links_on_page": 19,
    "status": "ok"
   },
   {
@@ -759,7 +766,7 @@
     "https://www.euronews.com/live"
    ],
    "items": 0,
-   "links_on_page": 112,
+   "links_on_page": 115,
    "status": "ok"
   },
   {
@@ -1531,8 +1538,9 @@
    "read": [
     "https://www.pse.pl/home/-/asset_publisher/sBY9fi0vULd2/rss?safeargs=705f705f63616368656162696c6974793d63616368654c6576656c46756c6c"
    ],
-   "items": 11,
-   "status": "ok"
+   "items": 0,
+   "status": "error",
+   "error": "The read operation timed out"
   },
   {
    "source": "PSE — capacity market portal",
@@ -1543,8 +1551,11 @@
     "https://www.pse.pl/aktualnosci-rynku-mocy"
    ],
    "items": 0,
-   "links_on_page": 85,
-   "status": "ok"
+   "page_errors": [
+    "https://www.pse.pl/aktualnosci-rynku-mocy: HTTP Error 503: Service Unavailable"
+   ],
+   "status": "error",
+   "error": "https://www.pse.pl/aktualnosci-rynku-mocy: HTTP Error 503: Service Unavailable"
   },
   {
    "source": "PSEW",
@@ -1751,7 +1762,7 @@
    "read": [
     "https://www.rp.pl/rss_main"
    ],
-   "items": 0,
+   "items": 1,
    "status": "ok"
   },
   {
@@ -1948,7 +1959,7 @@
     "https://tradersunion.com/"
    ],
    "items": 0,
-   "links_on_page": 69,
+   "links_on_page": 65,
    "status": "ok"
   },
   {
@@ -2157,7 +2168,7 @@
     "https://tech.yahoo.com/news/"
    ],
    "items": 0,
-   "links_on_page": 192,
+   "links_on_page": 191,
    "status": "ok"
   },
   {
@@ -3521,7 +3532,7 @@
   "2023": 167,
   "2024": 796,
   "2025": 973,
-  "2026": 1248
+  "2026": 1250
  },
  "not_monitored": [
   {
@@ -3540,7 +3551,7 @@
  "additional_sources": {
   "live_sources": 103,
   "checked_this_run": 101,
-  "with_at_least_one_ok_read": 50,
+  "with_at_least_one_ok_read": 48,
   "not_fetched": [
    {
     "source": "Sejm API — committees (Energy, Climate & State Assets)",
@@ -3875,9 +3886,11 @@
     "methods": [
      "news page"
     ],
-    "ok": 1,
-    "failed": 0,
-    "errors": [],
+    "ok": 0,
+    "failed": 1,
+    "errors": [
+     "https://www.pse.pl/aktualnosci-rynku-mocy: HTTP Error 503: Service Unavailable"
+    ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
     "note": ""
@@ -3892,12 +3905,13 @@
      "Google News search (additional source)",
      "site RSS/Atom feed"
     ],
-    "ok": 1,
-    "failed": 1,
+    "ok": 0,
+    "failed": 2,
     "errors": [
-     "time budget reached"
+     "time budget reached",
+     "The read operation timed out"
     ],
-    "items_found_this_run": 11,
+    "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
     "note": ""
    },
@@ -4489,7 +4503,7 @@
     "errors": [
      "time budget reached"
     ],
-    "items_found_this_run": 0,
+    "items_found_this_run": 1,
     "items_in_feed_under_this_name": 0,
     "note": ""
    },
