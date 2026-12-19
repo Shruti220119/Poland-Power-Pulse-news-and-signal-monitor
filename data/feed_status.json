@@ -1,13 +1,14 @@
 {
- "run_started_utc": "2026-12-19T11:33:43+00:00",
- "run_finished_utc": "2026-12-19T11:55:17+00:00",
+ "run_started_utc": "2026-12-19T12:08:31+00:00",
+ "run_finished_utc": "2026-12-19T12:29:41+00:00",
  "translation": "free Google endpoint",
  "scope_filter": "v12.3 strict monitoring scope",
- "items_with_article_summary": 2779,
+ "items_with_article_summary": 2812,
  "registry_sources": 224,
  "websites_read_directly": 174,
- "websites_ok": 155,
+ "websites_ok": 154,
  "websites_failed": [
+  "Best Magazine",
   "BGK — Modernisation / Energy Transformation Fund",
   "Bloomberg",
   "Dentons",
@@ -31,61 +32,61 @@
  "read_by_site_feed": 40,
  "read_by_news_page": 104,
  "google_news_safety_net": "on",
- "new_items_this_run": 111,
+ "new_items_this_run": 52,
  "new_item_ids": [
-  "live-c7d2b94eed",
-  "live-8e1b397178",
-  "live-61d9d89f7a",
-  "live-5ea869a05c",
-  "live-1c4d9efd63",
-  "live-fc443165f7",
-  "live-f5d1c2795d",
-  "live-ee7dd09a9d",
-  "live-e82e453991",
-  "live-e0d61f821b",
-  "live-ded04f6526",
-  "live-be6f57affc",
-  "live-b0dfe3c5bb",
-  "live-af68643df9",
-  "live-a873649237",
-  "live-85dadd1e6a",
-  "live-7a2add9ddd",
-  "live-6360d78d4b",
-  "live-5fb613a18c",
-  "live-577dec565a",
-  "live-4b4c0c4d85",
-  "live-4acf9f48c4",
-  "live-472382c2bd",
-  "live-35ef573c5d",
-  "live-34fc4c2f73",
-  "live-318b3f75af",
-  "live-24aa9b0140",
-  "live-23ffbde9e1",
-  "live-18f520dba1",
-  "live-11d220787c",
-  "live-06fe07b85d",
-  "live-01495d04f5",
-  "live-f55ae41db0",
-  "live-f12ede35d4",
-  "live-dbe870d335",
-  "live-d72b1cf231",
-  "live-cdc9275312",
-  "live-cb13967ebd",
-  "live-c9cc0f6f59",
-  "live-ac694c33ec",
-  "live-a0e51f1edd",
-  "live-9ea675045d",
-  "live-8fca786964",
-  "live-8e788ac936",
-  "live-82f82eccd4",
-  "live-7eef52807b",
-  "live-7c87a53430",
-  "live-5a70a9c551",
-  "live-4ff600d528",
-  "live-4e55a7db5e"
+  "live-af3bbc43fa",
+  "live-83ad786242",
+  "live-31a999b8c6",
+  "live-219e064bec",
+  "live-138c7efd12",
+  "live-d0c050dd79",
+  "live-cfda799766",
+  "live-a2272fca65",
+  "live-a0e3725c75",
+  "live-9f270911e5",
+  "live-91ea2150ee",
+  "live-7257b72d8d",
+  "live-547219a481",
+  "live-2dab5feff9",
+  "live-1cd27639bb",
+  "live-08abbeda46",
+  "live-eb4b07c569",
+  "live-ce2b8e5c37",
+  "live-c3bf46e126",
+  "live-b5d72a264c",
+  "live-b1c2cd6976",
+  "live-a3febdb148",
+  "live-94fcbdc8a7",
+  "live-7bf51ed4f3",
+  "live-694821c169",
+  "live-60c19f3103",
+  "live-5c3a01da58",
+  "live-27a38cb697",
+  "live-160eb7d72d",
+  "live-12527b2d04",
+  "live-f88c6e34e2",
+  "live-f71082667a",
+  "live-c6b544a21f",
+  "live-94b0bf2188",
+  "live-33ae39183b",
+  "live-fdc25a505d",
+  "live-f6a90fc9e6",
+  "live-abbac41b88",
+  "live-ab72579473",
+  "live-a7ae6fbae4",
+  "live-93a433eb47",
+  "live-81df117dcd",
+  "live-7643290885",
+  "live-12abe455ac",
+  "live-df7a6a0618",
+  "live-5d1320577a",
+  "live-576d2ee2ac",
+  "live-b1a486fd60",
+  "live-265c6b509d",
+  "live-a92929271c"
  ],
- "items_in_feed": 3285,
- "polish_items_waiting_for_translation": 2491,
+ "items_in_feed": 3279,
+ "polish_items_waiting_for_translation": 2478,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -369,8 +370,13 @@
     "https://www.bestmag.co.uk/technology/corporate-news/"
    ],
    "items": 0,
-   "links_on_page": 5,
-   "status": "ok"
+   "page_errors": [
+    "https://www.bestmag.co.uk/: HTTP Error 400: Bad Request",
+    "https://www.bestmag.co.uk/type/news/: HTTP Error 400: Bad Request",
+    "https://www.bestmag.co.uk/technology/corporate-news/: HTTP Error 400: Bad Request"
+   ],
+   "status": "error",
+   "error": "https://www.bestmag.co.uk/: HTTP Error 400: Bad Request; https://www.bestmag.co.uk/type/news/: HTTP Error 400: Bad Request; https://www.bestmag.co.uk/technology/corporate-news/: HTTP Error 400: Bad Re"
   },
   {
    "source": "Better Energy",
@@ -449,7 +455,7 @@
    "read": [
     "https://businessinsider.com.pl/.feed"
    ],
-   "items": 2,
+   "items": 3,
    "status": "ok"
   },
   {
@@ -782,7 +788,6 @@
    ],
    "items": 0,
    "links_on_page": 95,
-   "note": "first visit - links remembered; undated old links are not added",
    "status": "ok"
   },
   {
@@ -1363,7 +1368,7 @@
     "https://www.ox2.com/pl/polska/media/aktualnosci-i-informacje-prasowe/",
     "https://www.ox2.com/"
    ],
-   "items": 1,
+   "items": 0,
    "links_on_page": 17,
    "status": "ok"
   },
@@ -1868,7 +1873,7 @@
     "https://www.stockwatch.pl/w-mediach/",
     "https://www.stockwatch.pl/w-mediach/captortx"
    ],
-   "items": 0,
+   "items": 1,
    "links_on_page": 150,
    "status": "ok"
   },
@@ -1994,7 +1999,7 @@
     "https://tradersunion.com/"
    ],
    "items": 0,
-   "links_on_page": 64,
+   "links_on_page": 66,
    "status": "ok"
   },
   {
@@ -2178,7 +2183,7 @@
    "read": [
     "https://www.wnp.pl/rss/serwis_rss.xml"
    ],
-   "items": 76,
+   "items": 75,
    "status": "ok"
   },
   {
@@ -2203,7 +2208,7 @@
     "https://tech.yahoo.com/news/"
    ],
    "items": 0,
-   "links_on_page": 191,
+   "links_on_page": 193,
    "status": "ok"
   },
   {
@@ -2248,7 +2253,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 27,
-   "only_found_here": 12
+   "only_found_here": 3
   },
   {
    "source": "pl-official2",
@@ -3414,7 +3419,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 49,
+   "items": 47,
    "out_of_scope": 2
   },
   {
@@ -3430,7 +3435,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 40,
+   "items": 41,
    "out_of_scope": 5
   },
   {
@@ -3438,7 +3443,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 35,
+   "items": 34,
    "out_of_scope": 6
   },
   {
@@ -3446,8 +3451,8 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 23,
-   "out_of_scope": 31
+   "items": 24,
+   "out_of_scope": 33
   },
   {
    "source": "Scope search [pl] (\"magazyn energii\" OR \"magazyny energii\" OR fotowo",
@@ -3478,7 +3483,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 45,
+   "items": 44,
    "out_of_scope": 1
   },
   {
@@ -3486,7 +3491,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 41,
+   "items": 42,
    "out_of_scope": 2
   },
   {
@@ -3494,7 +3499,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 23,
+   "items": 22,
    "out_of_scope": 33
   },
   {
@@ -3509,49 +3514,49 @@
    "source": "Scope search [en] Poland (\"data centre\" OR \"data center\" OR \"smart m",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "skipped",
-   "error": "time budget reached",
-   "items": 0
+   "status": "ok",
+   "items": 9,
+   "out_of_scope": 6
   },
   {
    "source": "Scope search [pl] (górnictwo OR kopalnia OR \"sprawiedliwa transforma",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "skipped",
-   "error": "time budget reached",
-   "items": 0
+   "status": "ok",
+   "items": 66,
+   "out_of_scope": 22
   },
   {
    "source": "Scope search [en] Poland (\"just transition\" OR \"coal mining\" OR mine",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "skipped",
-   "error": "time budget reached",
-   "items": 0
+   "status": "ok",
+   "items": 4,
+   "out_of_scope": 8
   },
   {
    "source": "Scope search [pl] (PSE OR TGE) (\"ceny energii\" OR rekord OR \"okres p",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "skipped",
-   "error": "time budget reached",
-   "items": 0
+   "status": "ok",
+   "items": 13,
+   "out_of_scope": 0
   },
   {
    "source": "Scope search [en] Poland (\"electricity prices\" OR \"power prices\" OR ",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "skipped",
-   "error": "time budget reached",
-   "items": 0
+   "status": "ok",
+   "items": 5,
+   "out_of_scope": 13
   },
   {
    "source": "Scope search [pl] (wodór OR \"pompy ciepła\" OR LNG OR \"rynek gazu\" OR",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "skipped",
-   "error": "time budget reached",
-   "items": 0
+   "status": "ok",
+   "items": 42,
+   "out_of_scope": 5
   },
   {
    "source": "Scope search [en] Poland (hydrogen OR \"heat pumps\" OR \"gas market\" O",
@@ -3567,7 +3572,7 @@
   "2023": 167,
   "2024": 796,
   "2025": 973,
-  "2026": 1349
+  "2026": 1343
  },
  "not_monitored": [
   {
@@ -4462,8 +4467,8 @@
     "errors": [
      "time budget reached"
     ],
-    "items_found_this_run": 2,
-    "items_in_feed_under_this_name": 61,
+    "items_found_this_run": 3,
+    "items_in_feed_under_this_name": 63,
     "note": ""
    },
    {
@@ -4499,7 +4504,7 @@
      "time budget reached"
     ],
     "items_found_this_run": 0,
-    "items_in_feed_under_this_name": 27,
+    "items_in_feed_under_this_name": 26,
     "note": ""
    },
    {
@@ -4627,7 +4632,7 @@
      "time budget reached"
     ],
     "items_found_this_run": 2,
-    "items_in_feed_under_this_name": 6,
+    "items_in_feed_under_this_name": 5,
     "note": ""
    },
    {
@@ -5255,7 +5260,7 @@
     "ok": 1,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 1,
+    "items_found_this_run": 0,
     "items_in_feed_under_this_name": 4,
     "note": ""
    },
