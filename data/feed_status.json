@@ -1,9 +1,9 @@
 {
- "run_started_utc": "2026-12-20T01:08:35+00:00",
- "run_finished_utc": "2026-12-20T01:25:52+00:00",
+ "run_started_utc": "2026-12-20T02:09:13+00:00",
+ "run_finished_utc": "2026-12-20T02:27:00+00:00",
  "translation": "free Google endpoint",
  "scope_filter": "v12.3 strict monitoring scope",
- "items_with_article_summary": 2813,
+ "items_with_article_summary": 2828,
  "registry_sources": 224,
  "websites_read_directly": 174,
  "websites_ok": 155,
@@ -31,61 +31,43 @@
  "read_by_site_feed": 40,
  "read_by_news_page": 104,
  "google_news_safety_net": "on",
- "new_items_this_run": 69,
+ "new_items_this_run": 32,
  "new_item_ids": [
-  "live-c7d2b94eed",
-  "live-8e1b397178",
-  "live-61d9d89f7a",
-  "live-e82e453991",
-  "live-e0d61f821b",
-  "live-af68643df9",
-  "live-af499d4ac3",
-  "live-a873649237",
-  "live-a0e3725c75",
-  "live-9f270911e5",
-  "live-8fc41747cc",
-  "live-547219a481",
-  "live-4b4c0c4d85",
-  "live-23ffbde9e1",
-  "live-18f520dba1",
-  "live-15c94e5442",
-  "live-ff474d660c",
-  "live-d72b1cf231",
-  "live-ce2b8e5c37",
-  "live-cb13967ebd",
-  "live-c9cc0f6f59",
-  "live-c21946d666",
-  "live-b5d72a264c",
-  "live-ac694c33ec",
-  "live-ac27888ef8",
-  "live-a0e51f1edd",
-  "live-9ea675045d",
-  "live-97599a8903",
-  "live-8e788ac936",
-  "live-8db05a6c6c",
-  "live-7c87a53430",
-  "live-413f565220",
-  "live-219b2d2c84",
-  "live-160eb7d72d",
-  "live-12527b2d04",
-  "live-089e6d5d50",
-  "live-01ce537b68",
-  "live-fa440a6bcf",
-  "live-f88c6e34e2",
-  "live-e94797eeef",
-  "live-e1925f1bc6",
-  "live-b030b2d34a",
-  "live-33ae39183b",
-  "live-0a1fc4815c",
-  "live-f6a90fc9e6",
-  "live-f1d226120a",
-  "live-e9d8bd7f3a",
-  "live-de7ec3b32f",
-  "live-d1d7214409",
-  "live-a7ae6fbae4"
+  "live-8ebba2b0a3",
+  "live-5026d1cefc",
+  "live-1c4d9efd63",
+  "live-f5d1c2795d",
+  "live-e30774b5b2",
+  "live-c163f101de",
+  "live-be6f57affc",
+  "live-a2272fca65",
+  "live-8b27a9ad3a",
+  "live-6360d78d4b",
+  "live-577dec565a",
+  "live-47ab6e2966",
+  "live-1cd27639bb",
+  "live-cdc9275312",
+  "live-7bf51ed4f3",
+  "live-5c3a01da58",
+  "live-5a70a9c551",
+  "live-fd89328edb",
+  "live-ca8707dbaf",
+  "live-6fb663a560",
+  "live-33a32b5b95",
+  "live-e7727cc405",
+  "live-d03f7599d1",
+  "live-abbac41b88",
+  "live-5cf9c43546",
+  "live-52106e598f",
+  "live-12abe455ac",
+  "live-cf3abde7e8",
+  "live-03f078c13a",
+  "live-1c3df12a61",
+  "live-820ed93ac9",
+  "live-80a2187a14"
  ],
- "items_in_feed": 3305,
- "polish_items_waiting_for_translation": 2472,
+ "items_in_feed": 3279,
+ "polish_items_waiting_for_translation": 2469,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -1390,7 +1372,7 @@
     "https://biznes.pap.pl/"
    ],
    "items": 0,
-   "links_on_page": 105,
+   "links_on_page": 99,
    "status": "ok"
   },
   {
@@ -2202,7 +2184,7 @@
     "https://tech.yahoo.com/news/"
    ],
    "items": 0,
-   "links_on_page": 197,
+   "links_on_page": 196,
    "status": "ok"
   },
   {
@@ -3429,7 +3411,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 40,
+   "items": 41,
    "out_of_scope": 5
   },
   {
@@ -3445,24 +3427,24 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 23,
-   "out_of_scope": 31
+   "items": 25,
+   "out_of_scope": 30
   },
   {
    "source": "Scope search [pl] (\"magazyn energii\" OR \"magazyny energii\" OR fotowo",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 47,
-   "out_of_scope": 6
+   "items": 46,
+   "out_of_scope": 7
   },
   {
    "source": "Scope search [en] Poland (\"battery storage\" OR BESS OR \"offshore win",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "error",
-   "error": "HTTP Error 429: Too Many Requests",
-   "items": 0
+   "status": "ok",
+   "items": 44,
+   "out_of_scope": 6
   },
   {
    "source": "Scope search [pl] (PGE OR Tauron OR Enea OR Energa OR Orlen OR PGNiG",
@@ -3478,7 +3460,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 47,
-   "out_of_scope": 1
+   "out_of_scope": 2
   },
   {
    "source": "Scope search [pl] (\"przyłączenie do sieci\" OR \"sieć przesyłowa\" OR \"",
@@ -3486,15 +3468,15 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 42,
-   "out_of_scope": 1
+   "out_of_scope": 2
   },
   {
    "source": "Scope search [en] Poland (grid OR transmission OR interconnector OR ",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 20,
-   "out_of_scope": 36
+   "items": 19,
+   "out_of_scope": 37
   },
   {
    "source": "Scope search [pl] (\"centra danych\" OR \"liczniki zdalnego odczytu\" OR",
@@ -3542,7 +3524,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 5,
-   "out_of_scope": 17
+   "out_of_scope": 18
   },
   {
    "source": "Scope search [pl] (wodór OR \"pompy ciepła\" OR LNG OR \"rynek gazu\" OR",
@@ -3566,7 +3548,7 @@
   "2023": 167,
   "2024": 796,
   "2025": 973,
-  "2026": 1369
+  "2026": 1343
  },
  "not_monitored": [
   {
@@ -4443,7 +4425,7 @@
      "time budget reached"
     ],
     "items_found_this_run": 0,
-    "items_in_feed_under_this_name": 58,
+    "items_in_feed_under_this_name": 57,
     "note": ""
    },
    {
@@ -4480,7 +4462,7 @@
      "time budget reached"
     ],
     "items_found_this_run": 0,
-    "items_in_feed_under_this_name": 89,
+    "items_in_feed_under_this_name": 88,
     "note": ""
    },
    {
@@ -4498,7 +4480,7 @@
      "time budget reached"
     ],
     "items_found_this_run": 0,
-    "items_in_feed_under_this_name": 27,
+    "items_in_feed_under_this_name": 28,
     "note": ""
    },
    {
@@ -4589,7 +4571,7 @@
      "HTTP Error 429: Too Many Requests"
     ],
     "items_found_this_run": 0,
-    "items_in_feed_under_this_name": 9,
+    "items_in_feed_under_this_name": 10,
     "note": ""
    },
    {
@@ -5405,7 +5387,7 @@
      "time budget reached"
     ],
     "items_found_this_run": 0,
-    "items_in_feed_under_this_name": 1,
+    "items_in_feed_under_this_name": 0,
     "note": ""
    },
    {
