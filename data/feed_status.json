@@ -1,9 +1,9 @@
 {
- "run_started_utc": "2026-12-20T03:10:11+00:00",
- "run_finished_utc": "2026-12-20T03:32:58+00:00",
+ "run_started_utc": "2026-12-20T03:46:13+00:00",
+ "run_finished_utc": "2026-12-20T04:05:34+00:00",
  "translation": "free Google endpoint",
  "scope_filter": "v12.3 strict monitoring scope",
- "items_with_article_summary": 2823,
+ "items_with_article_summary": 2796,
  "registry_sources": 224,
  "websites_read_directly": 174,
  "websites_ok": 155,
@@ -31,56 +31,49 @@
  "read_by_site_feed": 40,
  "read_by_news_page": 104,
  "google_news_safety_net": "on",
- "new_items_this_run": 45,
+ "new_items_this_run": 38,
  "new_item_ids": [
-  "live-f80feb74d8",
-  "live-ff98da9a0d",
-  "live-fec0226acc",
-  "live-e38938dbbd",
-  "live-e0d61f821b",
-  "live-cd6dd570a9",
-  "live-b2697e51bb",
-  "live-7a2add9ddd",
-  "live-6e3f717f2f",
-  "live-472382c2bd",
-  "live-18f520dba1",
-  "live-0676ef9b2a",
-  "live-02995cbb38",
-  "live-ff474d660c",
-  "live-d72b1cf231",
-  "live-c21946d666",
-  "live-a0e51f1edd",
-  "live-9ea675045d",
-  "live-97599a8903",
-  "live-8db05a6c6c",
-  "live-82f82eccd4",
-  "live-7c87a53430",
-  "live-4e55a7db5e",
-  "live-270824e4dd",
-  "live-089e6d5d50",
-  "live-01ce537b68",
-  "live-e94797eeef",
-  "live-e1925f1bc6",
-  "live-bf0a333890",
-  "live-b030b2d34a",
-  "live-28e9da62d3",
-  "live-e9d8bd7f3a",
-  "live-de7ec3b32f",
-  "live-6e28ba83b2",
-  "live-4dc492c025",
-  "live-2d4f6eda02",
-  "live-ff04a45afd",
-  "live-eff6ce52f6",
-  "live-b62f03b483",
-  "live-bb45b54e3b",
-  "live-ab0800f184",
-  "live-faa9e12f2c",
-  "live-a92929271c",
-  "live-9f43416a1c",
-  "live-6dcffc24a2"
+  "live-8b27a9ad3a",
+  "live-1cd27639bb",
+  "live-0df287a180",
+  "live-0ab35c399f",
+  "live-f3199fa542",
+  "live-edd8e864eb",
+  "live-5cf9c43546",
+  "live-39c844ac88",
+  "live-dab495136c",
+  "live-bd4dafd28f",
+  "live-a8dfbbb8e3",
+  "live-8e626f6ce9",
+  "live-f8079ae473",
+  "live-9ec0b16463",
+  "live-98e4b08070",
+  "live-6d66821537",
+  "live-9c2d051daa",
+  "live-99f7de0725",
+  "live-ecdd86c201",
+  "live-c833642b56",
+  "live-581c259dc4",
+  "live-820ed93ac9",
+  "live-d266ded22f",
+  "live-4c5733beb8",
+  "live-b2b67f98f8",
+  "live-fe255ae3c8",
+  "live-d40e6c2110",
+  "live-80a2187a14",
+  "live-bc3e75fcf6",
+  "live-0ae52bcc02",
+  "live-6392556331",
+  "live-76c512d7f2",
+  "live-08e4a5f6f3",
+  "live-adcace7038",
+  "live-6c68a257ea",
+  "live-dbcd5830a7",
+  "live-931f4d5565",
+  "live-982705b6cd"
  ],
- "items_in_feed": 3275,
- "polish_items_waiting_for_translation": 2488,
+ "items_in_feed": 3223,
+ "polish_items_waiting_for_translation": 2493,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -1988,7 +1981,7 @@
     "https://tradersunion.com/"
    ],
    "items": 0,
-   "links_on_page": 68,
+   "links_on_page": 69,
    "status": "ok"
   },
   {
@@ -2197,7 +2190,7 @@
     "https://tech.yahoo.com/news/"
    ],
    "items": 0,
-   "links_on_page": 196,
+   "links_on_page": 195,
    "status": "ok"
   },
   {
@@ -2240,9 +2233,9 @@
    "source": "pl-official",
    "checked": true,
    "method": "Google News safety net",
-   "status": "ok",
-   "items": 29,
-   "only_found_here": 17
+   "status": "skipped",
+   "error": "time budget reached",
+   "items": 0
   },
   {
    "source": "pl-official2",
@@ -3399,33 +3392,33 @@
    "source": "Scope search [pl] (\"rynek mocy\" OR \"aukcja mocy\" OR \"Prawo energetyc",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "ok",
-   "items": 8,
-   "out_of_scope": 0
+   "status": "skipped",
+   "error": "time budget reached",
+   "items": 0
   },
   {
    "source": "Scope search [pl] (URE OR taryfa OR \"ceny energii\" OR \"zamrożenie ce",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "ok",
-   "items": 48,
-   "out_of_scope": 2
+   "status": "skipped",
+   "error": "time budget reached",
+   "items": 0
   },
   {
    "source": "Scope search [en] Poland (\"capacity market\" OR \"energy law\" OR \"RES ",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "ok",
-   "items": 13,
-   "out_of_scope": 21
+   "status": "skipped",
+   "error": "time budget reached",
+   "items": 0
   },
   {
    "source": "Scope search [pl] (elektrownia OR \"blok gazowo-parowy\" OR kogeneracj",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "ok",
-   "items": 41,
-   "out_of_scope": 4
+   "status": "skipped",
+   "error": "time budget reached",
+   "items": 0
   },
   {
    "source": "Scope search [pl] (\"elektrownia jądrowa\" OR SMR OR \"Polskie Elektrow",
@@ -3561,7 +3554,7 @@
   "2023": 167,
   "2024": 796,
   "2025": 973,
-  "2026": 1339
+  "2026": 1287
  },
  "not_monitored": [
   {
@@ -4475,7 +4468,7 @@
      "time budget reached"
     ],
     "items_found_this_run": 0,
-    "items_in_feed_under_this_name": 89,
+    "items_in_feed_under_this_name": 88,
     "note": ""
    },
    {
@@ -5234,7 +5227,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 0,
-    "items_in_feed_under_this_name": 4,
+    "items_in_feed_under_this_name": 3,
     "note": ""
    },
    {
