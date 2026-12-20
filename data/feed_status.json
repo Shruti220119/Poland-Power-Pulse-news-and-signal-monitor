@@ -1,16 +1,18 @@
 {
- "run_started_utc": "2026-12-20T20:54:34+00:00",
- "run_finished_utc": "2026-12-20T21:17:09+00:00",
+ "run_started_utc": "2026-12-20T21:30:19+00:00",
+ "run_finished_utc": "2026-12-20T21:50:22+00:00",
  "translation": "free Google endpoint",
  "scope_filter": "v12.3 strict monitoring scope",
- "items_with_article_summary": 2814,
+ "items_with_article_summary": 2864,
  "registry_sources": 224,
  "websites_read_directly": 174,
- "websites_ok": 155,
+ "websites_ok": 153,
  "websites_failed": [
+  "Actis",
   "BGK — Modernisation / Energy Transformation Fund",
   "Bloomberg",
   "Dentons",
+  "GOLDBECK SOLAR",
   "ISBnews",
   "NFOŚiGW — National Fund for Environmental Protection",
   "PGE",
@@ -31,61 +33,56 @@
  "read_by_site_feed": 39,
  "read_by_news_page": 105,
  "google_news_safety_net": "on",
- "new_items_this_run": 117,
+ "new_items_this_run": 45,
  "new_item_ids": [
-  "live-ec7df6b964",
-  "live-cf47d10def",
-  "live-c452c003c1",
-  "live-ac9448c255",
-  "live-a5959afac9",
-  "live-24021014ce",
-  "live-2201442198",
-  "live-a6907b8631",
-  "live-602e4a822f",
-  "live-5ea869a05c",
-  "live-219e064bec",
-  "live-17a4c0b932",
-  "live-1654eb1852",
-  "live-f5d1c2795d",
-  "live-d0c050dd79",
-  "live-c50ab69a60",
-  "live-a2272fca65",
-  "live-91ea2150ee",
-  "live-8fc41747cc",
-  "live-8659128206",
-  "live-70e4af1a37",
-  "live-5fb613a18c",
-  "live-4b4c0c4d85",
-  "live-2201bc4241",
-  "live-2194ffe688",
-  "live-15c94e5442",
-  "live-0df287a180",
-  "live-0ab35c399f",
-  "live-06fe07b85d",
-  "live-01495d04f5",
-  "live-f55ae41db0",
-  "live-edd8e864eb",
-  "live-cb13967ebd",
-  "live-c85f09140c",
-  "live-c3bf46e126",
-  "live-ac27888ef8",
-  "live-a0e51f1edd",
-  "live-a0800c613c",
-  "live-8fca786964",
-  "live-8db05a6c6c",
-  "live-8d3bf7d954",
-  "live-82687eba25",
-  "live-694821c169",
-  "live-60c19f3103",
-  "live-5c3a01da58",
-  "live-48267bedc3",
-  "live-39c844ac88",
-  "live-2aaa8cdee8",
-  "live-1aaae53539",
-  "live-08d410d152"
+  "live-2e8d1a6cdd",
+  "live-087cbae9f0",
+  "live-a18d7ce13f",
+  "live-8e1b397178",
+  "live-ff474d660c",
+  "live-e0d61f821b",
+  "live-a873649237",
+  "live-8b27a9ad3a",
+  "live-7a2add9ddd",
+  "live-577dec565a",
+  "live-305614cb96",
+  "live-23ffbde9e1",
+  "live-d72b1cf231",
+  "live-cdc9275312",
+  "live-c9cc0f6f59",
+  "live-c21946d666",
+  "live-b7d40feb5a",
+  "live-ac694c33ec",
+  "live-9ea675045d",
+  "live-97599a8903",
+  "live-7bf51ed4f3",
+  "live-219b2d2c84",
+  "live-089e6d5d50",
+  "live-01ce537b68",
+  "live-ed1cf83ba8",
+  "live-e94797eeef",
+  "live-e1925f1bc6",
+  "live-c669260e27",
+  "live-b030b2d34a",
+  "live-e9d8bd7f3a",
+  "live-de7ec3b32f",
+  "live-d1d7214409",
+  "live-c8e7b0ab33",
+  "live-782994c790",
+  "live-5cf9c43546",
+  "live-4dc492c025",
+  "live-1251017ead",
+  "live-11e274505a",
+  "live-ff04a45afd",
+  "live-524f7b0b90",
+  "live-03f078c13a",
+  "live-bb45b54e3b",
+  "live-ab0800f184",
+  "live-faa9e12f2c",
+  "live-a92929271c"
  ],
- "items_in_feed": 3326,
- "polish_items_waiting_for_translation": 2492,
+ "items_in_feed": 3341,
+ "polish_items_waiting_for_translation": 2488,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -287,8 +284,9 @@
    "read": [
     "https://www.act.is/feed/"
    ],
-   "items": 2,
-   "status": "ok"
+   "items": 0,
+   "status": "error",
+   "error": "not well-formed (invalid token): line 1, column 119"
   },
   {
    "source": "ARE",
@@ -355,7 +353,7 @@
     "https://www.bankier.pl/wiadomosc/"
    ],
    "items": 0,
-   "links_on_page": 144,
+   "links_on_page": 143,
    "status": "ok"
   },
   {
@@ -809,7 +807,7 @@
     "https://www.euronews.com/live"
    ],
    "items": 0,
-   "links_on_page": 113,
+   "links_on_page": 114,
    "status": "ok"
   },
   {
@@ -968,8 +966,11 @@
     "https://goldbecksolar.com/"
    ],
    "items": 0,
-   "links_on_page": 11,
-   "status": "ok"
+   "page_errors": [
+    "https://goldbecksolar.com/: <urlopen error timed out>"
+   ],
+   "status": "error",
+   "error": "https://goldbecksolar.com/: <urlopen error timed out>"
   },
   {
    "source": "GospodarkaMorska.pl",
@@ -1993,8 +1994,8 @@
    "read": [
     "https://tradersunion.com/"
    ],
-   "items": 1,
-   "links_on_page": 64,
+   "items": 0,
+   "links_on_page": 67,
    "status": "ok"
   },
   {
@@ -2203,7 +2204,7 @@
     "https://tech.yahoo.com/news/"
    ],
    "items": 0,
-   "links_on_page": 188,
+   "links_on_page": 190,
    "status": "ok"
   },
   {
@@ -3406,7 +3407,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 8,
+   "items": 7,
    "out_of_scope": 0
   },
   {
@@ -3414,7 +3415,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 50,
+   "items": 51,
    "out_of_scope": 1
   },
   {
@@ -3430,8 +3431,8 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 41,
-   "out_of_scope": 5
+   "items": 40,
+   "out_of_scope": 6
   },
   {
    "source": "Scope search [pl] (\"elektrownia jądrowa\" OR SMR OR \"Polskie Elektrow",
@@ -3439,22 +3440,22 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 32,
-   "out_of_scope": 5
+   "out_of_scope": 6
   },
   {
    "source": "Scope search [en] Poland (\"power plant\" OR CCGT OR \"coal plant\" OR l",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 24,
-   "out_of_scope": 35
+   "items": 23,
+   "out_of_scope": 36
   },
   {
    "source": "Scope search [pl] (\"magazyn energii\" OR \"magazyny energii\" OR fotowo",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 50,
+   "items": 49,
    "out_of_scope": 6
   },
   {
@@ -3494,15 +3495,15 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 21,
-   "out_of_scope": 32
+   "items": 20,
+   "out_of_scope": 33
   },
   {
    "source": "Scope search [pl] (\"centra danych\" OR \"liczniki zdalnego odczytu\" OR",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 33,
+   "items": 34,
    "out_of_scope": 10
   },
   {
@@ -3510,7 +3511,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 11,
+   "items": 12,
    "out_of_scope": 9
   },
   {
@@ -3518,8 +3519,8 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 63,
-   "out_of_scope": 18
+   "items": 60,
+   "out_of_scope": 20
   },
   {
    "source": "Scope search [en] Poland (\"just transition\" OR \"coal mining\" OR mine",
@@ -3567,7 +3568,7 @@
   "2023": 167,
   "2024": 796,
   "2025": 973,
-  "2026": 1390
+  "2026": 1405
  },
  "not_monitored": [
   {
@@ -3586,7 +3587,7 @@
  "additional_sources": {
   "live_sources": 103,
   "checked_this_run": 101,
-  "with_at_least_one_ok_read": 50,
+  "with_at_least_one_ok_read": 49,
   "not_fetched": [
    {
     "source": "Sejm API — committees (Energy, Climate & State Assets)",
@@ -4444,7 +4445,7 @@
      "time budget reached"
     ],
     "items_found_this_run": 0,
-    "items_in_feed_under_this_name": 59,
+    "items_in_feed_under_this_name": 58,
     "note": ""
    },
    {
@@ -4463,7 +4464,7 @@
      "time budget reached"
     ],
     "items_found_this_run": 2,
-    "items_in_feed_under_this_name": 67,
+    "items_in_feed_under_this_name": 68,
     "note": ""
    },
    {
@@ -4481,7 +4482,7 @@
      "time budget reached"
     ],
     "items_found_this_run": 0,
-    "items_in_feed_under_this_name": 91,
+    "items_in_feed_under_this_name": 92,
     "note": ""
    },
    {
@@ -4627,7 +4628,7 @@
      "time budget reached"
     ],
     "items_found_this_run": 2,
-    "items_in_feed_under_this_name": 7,
+    "items_in_feed_under_this_name": 6,
     "note": ""
    },
    {
@@ -5300,9 +5301,11 @@
     "methods": [
      "news page"
     ],
-    "ok": 1,
-    "failed": 0,
-    "errors": [],
+    "ok": 0,
+    "failed": 1,
+    "errors": [
+     "https://goldbecksolar.com/: <urlopen error timed out>"
+    ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
     "note": ""
@@ -5405,8 +5408,8 @@
     "errors": [
      "time budget reached"
     ],
-    "items_found_this_run": 1,
-    "items_in_feed_under_this_name": 2,
+    "items_found_this_run": 0,
+    "items_in_feed_under_this_name": 1,
     "note": ""
    },
    {
