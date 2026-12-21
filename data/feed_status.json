@@ -1,14 +1,13 @@
 {
- "run_started_utc": "2026-12-21T16:12:05+00:00",
- "run_finished_utc": "2026-12-21T16:31:56+00:00",
+ "run_started_utc": "2026-12-21T16:45:17+00:00",
+ "run_finished_utc": "2026-12-21T17:04:38+00:00",
  "translation": "free Google endpoint",
  "scope_filter": "v12.3 strict monitoring scope",
  "items_with_article_summary": 2959,
  "registry_sources": 224,
  "websites_read_directly": 174,
- "websites_ok": 152,
+ "websites_ok": 154,
  "websites_failed": [
-  "Best Magazine",
   "BGK — Modernisation / Energy Transformation Fund",
   "Bloomberg",
   "Dentons",
@@ -18,7 +17,6 @@
   "PGE Dystrybucja",
   "PSE",
   "PSE — capacity market portal",
-  "Qair",
   "R.Power",
   "Reuters",
   "SeeNews",
@@ -34,18 +32,17 @@
  "read_by_site_feed": 37,
  "read_by_news_page": 105,
  "google_news_safety_net": "on",
- "new_items_this_run": 7,
+ "new_items_this_run": 6,
  "new_item_ids": [
-  "live-f903e1c67c",
-  "live-eb4b07c569",
-  "live-44fa57f3a9",
-  "live-444fcd95f1",
-  "live-1d375f43f1",
-  "live-18f5a27d19",
-  "live-1cd27639bb"
+  "live-de3bc479df",
+  "live-a11f12c64c",
+  "live-495c32451f",
+  "live-23fa02afa3",
+  "live-23354aa396",
+  "live-208fd98998"
  ],
- "items_in_feed": 3400,
- "polish_items_waiting_for_translation": 2135,
+ "items_in_feed": 3402,
+ "polish_items_waiting_for_translation": 2137,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -122,7 +119,7 @@
    ],
    "status": "ok",
    "items": 1,
-   "out_of_scope": 51
+   "out_of_scope": 50
   },
   {
    "source": "offshoreWIND.biz",
@@ -209,7 +206,7 @@
     "https://energetyka24.com/_rss"
    ],
    "status": "ok",
-   "items": 32,
+   "items": 33,
    "out_of_scope": 10
   },
   {
@@ -315,7 +312,7 @@
     "https://www.bankier.pl/wiadomosc/"
    ],
    "items": 0,
-   "links_on_page": 143,
+   "links_on_page": 144,
    "status": "ok"
   },
   {
@@ -329,13 +326,8 @@
     "https://www.bestmag.co.uk/technology/corporate-news/"
    ],
    "items": 0,
-   "page_errors": [
-    "https://www.bestmag.co.uk/: HTTP Error 400: Bad Request",
-    "https://www.bestmag.co.uk/type/news/: HTTP Error 400: Bad Request",
-    "https://www.bestmag.co.uk/technology/corporate-news/: HTTP Error 400: Bad Request"
-   ],
-   "status": "error",
-   "error": "https://www.bestmag.co.uk/: HTTP Error 400: Bad Request; https://www.bestmag.co.uk/type/news/: HTTP Error 400: Bad Request; https://www.bestmag.co.uk/technology/corporate-news/: HTTP Error 400: Bad Re"
+   "links_on_page": 5,
+   "status": "ok"
   },
   {
    "source": "Better Energy",
@@ -546,7 +538,7 @@
     "https://edp.com/en/media/news"
    ],
    "items": 0,
-   "links_on_page": 39,
+   "links_on_page": 38,
    "status": "ok"
   },
   {
@@ -945,7 +937,7 @@
     "https://www.gospodarkamorska.pl/"
    ],
    "items": 0,
-   "links_on_page": 15,
+   "links_on_page": 14,
    "status": "ok"
   },
   {
@@ -1304,10 +1296,10 @@
     "https://www.orlen.pl/pl"
    ],
    "items": 0,
-   "links_on_page": 14,
    "page_errors": [
-    "https://www.orlen.pl/pl: Remote end closed connection without response"
+    "https://www.orlen.pl/en/about-the-company/media/press-releases-categories/all: Remote end closed connection without response"
    ],
+   "links_on_page": 44,
    "status": "ok"
   },
   {
@@ -1357,8 +1349,8 @@
     "https://polimex-mostostal.pl/aktualnosci/100?page=2",
     "https://biznes.pap.pl/"
    ],
-   "items": 2,
-   "links_on_page": 122,
+   "items": 0,
+   "links_on_page": 126,
    "status": "ok"
   },
   {
@@ -1627,13 +1619,9 @@
     "https://www.qair.energy/news/"
    ],
    "items": 0,
-   "page_errors": [
-    "https://www.qair.energy/: <urlopen error [Errno 101] Network is unreachable>",
-    "https://www.qair.energy/news: <urlopen error [Errno 101] Network is unreachable>",
-    "https://www.qair.energy/news/: <urlopen error [Errno 101] Network is unreachable>"
-   ],
-   "status": "error",
-   "error": "https://www.qair.energy/: <urlopen error [Errno 101] Network is unreachable>; https://www.qair.energy/news: <urlopen error [Errno 101] Network is unreachable>; https://www.qair.energy/news/: <urlopen "
+   "links_on_page": 0,
+   "note": "pages gave no article links (they may need JavaScript) - Google News safety net covers it",
+   "status": "ok"
   },
   {
    "source": "R.Power",
@@ -1837,7 +1825,7 @@
     "https://www.stockwatch.pl/w-mediach/",
     "https://www.stockwatch.pl/wiadomosci/najnowsze"
    ],
-   "items": 1,
+   "items": 0,
    "links_on_page": 176,
    "status": "ok"
   },
@@ -1962,8 +1950,8 @@
    "read": [
     "https://tradersunion.com/"
    ],
-   "items": 2,
-   "links_on_page": 70,
+   "items": 1,
+   "links_on_page": 71,
    "status": "ok"
   },
   {
@@ -1989,7 +1977,7 @@
     "https://ua.news/"
    ],
    "items": 0,
-   "links_on_page": 38,
+   "links_on_page": 36,
    "status": "ok"
   },
   {
@@ -2101,7 +2089,7 @@
    "read": [
     "https://wbj.pl/feed.xml"
    ],
-   "items": 4,
+   "items": 5,
    "status": "ok"
   },
   {
@@ -2217,7 +2205,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 31,
-   "only_found_here": 3
+   "only_found_here": 5
   },
   {
    "source": "pl-official2",
@@ -3536,7 +3524,7 @@
   "2023": 167,
   "2024": 796,
   "2025": 973,
-  "2026": 1464
+  "2026": 1466
  },
  "not_monitored": [
   {
@@ -4434,7 +4422,7 @@
      "time budget reached"
     ],
     "items_found_this_run": 2,
-    "items_in_feed_under_this_name": 72,
+    "items_in_feed_under_this_name": 73,
     "note": ""
    },
    {
@@ -5001,7 +4989,7 @@
     "ok": 3,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 2,
+    "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
     "note": ""
    },
@@ -5376,8 +5364,8 @@
     "errors": [
      "time budget reached"
     ],
-    "items_found_this_run": 2,
-    "items_in_feed_under_this_name": 3,
+    "items_found_this_run": 1,
+    "items_in_feed_under_this_name": 2,
     "note": ""
    },
    {
