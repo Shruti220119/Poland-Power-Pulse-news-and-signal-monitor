@@ -1,25 +1,26 @@
 {
- "run_started_utc": "2026-12-20T23:34:41+00:00",
- "run_finished_utc": "2026-12-20T23:56:43+00:00",
+ "run_started_utc": "2026-12-21T00:10:09+00:00",
+ "run_finished_utc": "2026-12-21T00:32:21+00:00",
  "translation": "free Google endpoint",
  "scope_filter": "v12.3 strict monitoring scope",
- "items_with_article_summary": 2866,
+ "items_with_article_summary": 2846,
  "registry_sources": 224,
  "websites_read_directly": 174,
- "websites_ok": 154,
+ "websites_ok": 153,
  "websites_failed": [
   "BGK — Modernisation / Energy Transformation Fund",
   "Bloomberg",
   "Dentons",
+  "Gramwzielone.pl",
   "ISBnews",
   "NFOŚiGW — National Fund for Environmental Protection",
   "PGE",
   "PGE Dystrybucja",
+  "Poland-24",
   "R.Power",
   "RCL (Government Legislation Centre)",
   "Reuters",
   "SeeNews",
-  "Stockwatch.pl",
   "TotalEnergies",
   "Traders Union — Companies (EN)",
   "Utility Dive",
@@ -32,53 +33,61 @@
  "read_by_site_feed": 39,
  "read_by_news_page": 105,
  "google_news_safety_net": "on",
- "new_items_this_run": 42,
+ "new_items_this_run": 82,
  "new_item_ids": [
-  "live-da629f323c",
-  "live-b92565456c",
-  "live-2201442198",
-  "live-86c3e4ae92",
-  "live-ff98da9a0d",
-  "live-f5d1c2795d",
-  "live-e82e453991",
-  "live-c50ab69a60",
-  "live-c163f101de",
-  "live-a2272fca65",
-  "live-8fc41747cc",
-  "live-6360d78d4b",
-  "live-472382c2bd",
-  "live-1cd27639bb",
-  "live-18f520dba1",
-  "live-15c94e5442",
-  "live-cb13967ebd",
-  "live-b2310de4c1",
-  "live-a0e51f1edd",
-  "live-82f82eccd4",
-  "live-82687eba25",
-  "live-5c3a01da58",
-  "live-4e55a7db5e",
-  "live-48a5816525",
-  "live-270824e4dd",
-  "live-ca8707dbaf",
-  "live-bf0a333890",
-  "live-8998fffc47",
-  "live-76db26c5fa",
-  "live-6fb663a560",
-  "live-28e9da62d3",
-  "live-e8a445d6ef",
-  "live-e7727cc405",
-  "live-ae976e4e2a",
-  "live-abbac41b88",
-  "live-2d4f6eda02",
-  "live-0b63b5033b",
-  "live-eff6ce52f6",
-  "live-1eff0f6b07",
-  "live-820ed93ac9",
-  "live-3281879c30",
-  "live-80a2187a14"
+  "live-cf47d10def",
+  "live-2e8d1a6cdd",
+  "live-087cbae9f0",
+  "live-a18d7ce13f",
+  "live-8e1b397178",
+  "live-5ea869a05c",
+  "live-1654eb1852",
+  "live-ff474d660c",
+  "live-e0d61f821b",
+  "live-a873649237",
+  "live-9fa8ae6988",
+  "live-9f270911e5",
+  "live-8b27a9ad3a",
+  "live-7a2add9ddd",
+  "live-70e4af1a37",
+  "live-577dec565a",
+  "live-4b4c0c4d85",
+  "live-23ffbde9e1",
+  "live-0df287a180",
+  "live-0ab35c399f",
+  "live-f55ae41db0",
+  "live-edd8e864eb",
+  "live-d72b1cf231",
+  "live-c9cc0f6f59",
+  "live-c21946d666",
+  "live-b7d40feb5a",
+  "live-ac694c33ec",
+  "live-9ea675045d",
+  "live-97599a8903",
+  "live-8e788ac936",
+  "live-7bf51ed4f3",
+  "live-60c19f3103",
+  "live-48267bedc3",
+  "live-39c844ac88",
+  "live-219b2d2c84",
+  "live-089e6d5d50",
+  "live-01ce537b68",
+  "live-ed1cf83ba8",
+  "live-e94797eeef",
+  "live-e4898b7226",
+  "live-e1925f1bc6",
+  "live-c669260e27",
+  "live-bd4dafd28f",
+  "live-b030b2d34a",
+  "live-a8dfbbb8e3",
+  "live-954bcdf0b4",
+  "live-935013b59c",
+  "live-55e2feb1a9",
+  "live-e9d8bd7f3a",
+  "live-de7ec3b32f"
  ],
- "items_in_feed": 3337,
- "polish_items_waiting_for_translation": 2488,
+ "items_in_feed": 3350,
+ "polish_items_waiting_for_translation": 2485,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -999,8 +1008,12 @@
     "https://www.gramwzielone.pl/aktualnosci"
    ],
    "items": 0,
-   "links_on_page": 162,
-   "status": "ok"
+   "page_errors": [
+    "https://www.gramwzielone.pl/: The read operation timed out",
+    "https://www.gramwzielone.pl/aktualnosci: The read operation timed out"
+   ],
+   "status": "error",
+   "error": "https://www.gramwzielone.pl/: The read operation timed out; https://www.gramwzielone.pl/aktualnosci: The read operation timed out"
   },
   {
    "source": "Greenvolt",
@@ -1468,7 +1481,8 @@
     "https://poland-24.com/feed/"
    ],
    "items": 0,
-   "status": "ok"
+   "status": "error",
+   "error": "The read operation timed out"
   },
   {
    "source": "Polenergia",
@@ -1862,13 +1876,8 @@
     "https://www.stockwatch.pl/w-mediach/captortx"
    ],
    "items": 0,
-   "page_errors": [
-    "https://www.stockwatch.pl/: <urlopen error timed out>",
-    "https://www.stockwatch.pl/w-mediach/: <urlopen error timed out>",
-    "https://www.stockwatch.pl/w-mediach/captortx: <urlopen error timed out>"
-   ],
-   "status": "error",
-   "error": "https://www.stockwatch.pl/: <urlopen error timed out>; https://www.stockwatch.pl/w-mediach/: <urlopen error timed out>; https://www.stockwatch.pl/w-mediach/captortx: <urlopen error timed out>"
+   "links_on_page": 152,
+   "status": "ok"
   },
   {
    "source": "StrefaInwestorow.pl (PAP Biznes)",
@@ -2201,7 +2210,7 @@
     "https://tech.yahoo.com/news/"
    ],
    "items": 0,
-   "links_on_page": 192,
+   "links_on_page": 193,
    "status": "ok"
   },
   {
@@ -2246,7 +2255,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 28,
-   "only_found_here": 16
+   "only_found_here": 6
   },
   {
    "source": "pl-official2",
@@ -3404,7 +3413,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 7,
+   "items": 8,
    "out_of_scope": 0
   },
   {
@@ -3436,23 +3445,23 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 31,
-   "out_of_scope": 6
+   "items": 32,
+   "out_of_scope": 4
   },
   {
    "source": "Scope search [en] Poland (\"power plant\" OR CCGT OR \"coal plant\" OR l",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 24,
-   "out_of_scope": 34
+   "items": 25,
+   "out_of_scope": 32
   },
   {
    "source": "Scope search [pl] (\"magazyn energii\" OR \"magazyny energii\" OR fotowo",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 49,
+   "items": 47,
    "out_of_scope": 6
   },
   {
@@ -3484,7 +3493,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 39,
+   "items": 38,
    "out_of_scope": 3
   },
   {
@@ -3492,8 +3501,8 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 20,
-   "out_of_scope": 32
+   "items": 22,
+   "out_of_scope": 30
   },
   {
    "source": "Scope search [pl] (\"centra danych\" OR \"liczniki zdalnego odczytu\" OR",
@@ -3516,24 +3525,24 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 59,
-   "out_of_scope": 22
+   "items": 60,
+   "out_of_scope": 20
   },
   {
    "source": "Scope search [en] Poland (\"just transition\" OR \"coal mining\" OR mine",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "skipped",
-   "error": "time budget reached",
-   "items": 0
+   "status": "ok",
+   "items": 3,
+   "out_of_scope": 7
   },
   {
    "source": "Scope search [pl] (PSE OR TGE) (\"ceny energii\" OR rekord OR \"okres p",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "skipped",
-   "error": "time budget reached",
-   "items": 0
+   "status": "ok",
+   "items": 12,
+   "out_of_scope": 0
   },
   {
    "source": "Scope search [en] Poland (\"electricity prices\" OR \"power prices\" OR ",
@@ -3565,7 +3574,7 @@
   "2023": 167,
   "2024": 796,
   "2025": 973,
-  "2026": 1401
+  "2026": 1414
  },
  "not_monitored": [
   {
@@ -3584,7 +3593,7 @@
  "additional_sources": {
   "live_sources": 103,
   "checked_this_run": 101,
-  "with_at_least_one_ok_read": 50,
+  "with_at_least_one_ok_read": 49,
   "not_fetched": [
    {
     "source": "Sejm API — committees (Energy, Climate & State Assets)",
@@ -4461,7 +4470,7 @@
      "time budget reached"
     ],
     "items_found_this_run": 2,
-    "items_in_feed_under_this_name": 67,
+    "items_in_feed_under_this_name": 68,
     "note": ""
    },
    {
@@ -4479,7 +4488,7 @@
      "time budget reached"
     ],
     "items_found_this_run": 0,
-    "items_in_feed_under_this_name": 91,
+    "items_in_feed_under_this_name": 92,
     "note": ""
    },
    {
@@ -4497,7 +4506,7 @@
      "time budget reached"
     ],
     "items_found_this_run": 0,
-    "items_in_feed_under_this_name": 27,
+    "items_in_feed_under_this_name": 26,
     "note": ""
    },
    {
@@ -5417,9 +5426,10 @@
      "Google News search (additional source)",
      "site RSS/Atom feed"
     ],
-    "ok": 1,
-    "failed": 1,
+    "ok": 0,
+    "failed": 2,
     "errors": [
+     "The read operation timed out",
      "time budget reached"
     ],
     "items_found_this_run": 0,
