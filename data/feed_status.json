@@ -1,16 +1,17 @@
 {
- "run_started_utc": "2026-12-21T02:47:44+00:00",
- "run_finished_utc": "2026-12-21T03:07:46+00:00",
+ "run_started_utc": "2026-12-21T03:20:42+00:00",
+ "run_finished_utc": "2026-12-21T03:43:30+00:00",
  "translation": "free Google endpoint",
  "scope_filter": "v12.3 strict monitoring scope",
- "items_with_article_summary": 2844,
+ "items_with_article_summary": 2794,
  "registry_sources": 224,
  "websites_read_directly": 174,
- "websites_ok": 154,
+ "websites_ok": 153,
  "websites_failed": [
   "BGK — Modernisation / Energy Transformation Fund",
   "Bloomberg",
   "Dentons",
+  "Forum Energii",
   "ISBnews",
   "NFOŚiGW — National Fund for Environmental Protection",
   "PEJ",
@@ -30,15 +31,63 @@
   "Offshore Energy"
  ],
  "read_by_site_feed": 39,
- "read_by_news_page": 105,
+ "read_by_news_page": 104,
  "google_news_safety_net": "on",
- "new_items_this_run": 2,
+ "new_items_this_run": 144,
  "new_item_ids": [
-  "live-1cd27639bb",
-  "live-0f4f9b5d65"
+  "live-cf47d10def",
+  "live-b92565456c",
+  "live-a5959afac9",
+  "live-2e8d1a6cdd",
+  "live-2201442198",
+  "live-087cbae9f0",
+  "live-86c3e4ae92",
+  "live-61d9d89f7a",
+  "live-5ea869a05c",
+  "live-219e064bec",
+  "live-17a4c0b932",
+  "live-1654eb1852",
+  "live-fc443165f7",
+  "live-f5d1c2795d",
+  "live-e82e453991",
+  "live-e0d61f821b",
+  "live-c50ab69a60",
+  "live-be6f57affc",
+  "live-a873649237",
+  "live-a2272fca65",
+  "live-9fa8ae6988",
+  "live-91ea2150ee",
+  "live-8fc41747cc",
+  "live-8659128206",
+  "live-85dadd1e6a",
+  "live-70e4af1a37",
+  "live-67febd6db9",
+  "live-5fb613a18c",
+  "live-4b4c0c4d85",
+  "live-34fc4c2f73",
+  "live-24aa9b0140",
+  "live-23ffbde9e1",
+  "live-2201bc4241",
+  "live-15c94e5442",
+  "live-0df287a180",
+  "live-0ab35c399f",
+  "live-09bcb5ae9d",
+  "live-06fe07b85d",
+  "live-01495d04f5",
+  "live-f55ae41db0",
+  "live-edd8e864eb",
+  "live-dbe870d335",
+  "live-d72b1cf231",
+  "live-cdc9275312",
+  "live-cb13967ebd",
+  "live-c9cc0f6f59",
+  "live-c3bf46e126",
+  "live-b7d40feb5a",
+  "live-b1c2cd6976",
+  "live-ac694c33ec"
  ],
- "items_in_feed": 3268,
- "polish_items_waiting_for_translation": 2077,
+ "items_in_feed": 3326,
+ "polish_items_waiting_for_translation": 2096,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -859,9 +908,13 @@
     "https://www.forum-energii.eu/publikacje?c%5B%5D=publikacje-zagadnienia-ceny-energii"
    ],
    "items": 0,
-   "links_on_page": 0,
-   "note": "pages gave no article links (they may need JavaScript) - Google News safety net covers it",
-   "status": "ok"
+   "page_errors": [
+    "https://www.forum-energii.eu/: The read operation timed out",
+    "https://www.forum-energii.eu/publikacje: The read operation timed out",
+    "https://www.forum-energii.eu/publikacje?c%5B%5D=publikacje-zagadnienia-ceny-energii: The read operation timed out"
+   ],
+   "status": "error",
+   "error": "https://www.forum-energii.eu/: The read operation timed out; https://www.forum-energii.eu/publikacje: The read operation timed out; https://www.forum-energii.eu/publikacje?c%5B%5D=publikacje-zagadnien"
   },
   {
    "source": "GAZ-SYSTEM",
@@ -1356,18 +1409,11 @@
    "source": "PEJ",
    "site": "pej.pl",
    "checked": true,
-   "method": "news page",
-   "read": [
-    "https://pej.pl/en/press-center/news/",
-    "https://pej.pl/"
-   ],
+   "method": "",
+   "read": [],
    "items": 0,
-   "page_errors": [
-    "https://pej.pl/en/press-center/news/: <urlopen error _ssl.c:1001: The handshake operation timed out>",
-    "https://pej.pl/: <urlopen error _ssl.c:1001: The handshake operation timed out>"
-   ],
    "status": "error",
-   "error": "https://pej.pl/en/press-center/news/: <urlopen error _ssl.c:1001: The handshake operation timed out>; https://pej.pl/: <urlopen error _ssl.c:1001: The handshake operation timed out>"
+   "error": "site could not be opened: https://pej.pl/en/press-center/news/: <urlopen error _ssl.c:1001: The handshake operation timed out>; https://www.pej.pl/: <urlopen error _ssl.c:1001: The handshake operation"
   },
   {
    "source": "PGE",
@@ -1956,7 +2002,7 @@
     "https://tradersunion.com/"
    ],
    "items": 0,
-   "links_on_page": 67,
+   "links_on_page": 68,
    "status": "ok"
   },
   {
@@ -2208,9 +2254,9 @@
    "source": "pl-official",
    "checked": true,
    "method": "Google News safety net",
-   "status": "ok",
-   "items": 29,
-   "only_found_here": 4
+   "status": "skipped",
+   "error": "time budget reached",
+   "items": 0
   },
   {
    "source": "pl-official2",
@@ -3367,121 +3413,121 @@
    "source": "Scope search [pl] (\"rynek mocy\" OR \"aukcja mocy\" OR \"Prawo energetyc",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "skipped",
-   "error": "time budget reached",
-   "items": 0
+   "status": "ok",
+   "items": 8,
+   "out_of_scope": 0
   },
   {
    "source": "Scope search [pl] (URE OR taryfa OR \"ceny energii\" OR \"zamrożenie ce",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "skipped",
-   "error": "time budget reached",
-   "items": 0
+   "status": "ok",
+   "items": 52,
+   "out_of_scope": 1
   },
   {
    "source": "Scope search [en] Poland (\"capacity market\" OR \"energy law\" OR \"RES ",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "skipped",
-   "error": "time budget reached",
-   "items": 0
+   "status": "ok",
+   "items": 14,
+   "out_of_scope": 18
   },
   {
    "source": "Scope search [pl] (elektrownia OR \"blok gazowo-parowy\" OR kogeneracj",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "skipped",
-   "error": "time budget reached",
-   "items": 0
+   "status": "ok",
+   "items": 43,
+   "out_of_scope": 5
   },
   {
    "source": "Scope search [pl] (\"elektrownia jądrowa\" OR SMR OR \"Polskie Elektrow",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "skipped",
-   "error": "time budget reached",
-   "items": 0
+   "status": "ok",
+   "items": 32,
+   "out_of_scope": 4
   },
   {
    "source": "Scope search [en] Poland (\"power plant\" OR CCGT OR \"coal plant\" OR l",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "skipped",
-   "error": "time budget reached",
-   "items": 0
+   "status": "ok",
+   "items": 23,
+   "out_of_scope": 33
   },
   {
    "source": "Scope search [pl] (\"magazyn energii\" OR \"magazyny energii\" OR fotowo",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "skipped",
-   "error": "time budget reached",
-   "items": 0
+   "status": "ok",
+   "items": 49,
+   "out_of_scope": 6
   },
   {
    "source": "Scope search [en] Poland (\"battery storage\" OR BESS OR \"offshore win",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "skipped",
-   "error": "time budget reached",
-   "items": 0
+   "status": "ok",
+   "items": 45,
+   "out_of_scope": 7
   },
   {
    "source": "Scope search [pl] (PGE OR Tauron OR Enea OR Energa OR Orlen OR PGNiG",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "skipped",
-   "error": "time budget reached",
-   "items": 0
+   "status": "ok",
+   "items": 42,
+   "out_of_scope": 7
   },
   {
    "source": "Scope search [en] Poland (PGE OR Tauron OR Enea OR Energa OR Orlen O",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "skipped",
-   "error": "time budget reached",
-   "items": 0
+   "status": "ok",
+   "items": 46,
+   "out_of_scope": 1
   },
   {
    "source": "Scope search [pl] (\"przyłączenie do sieci\" OR \"sieć przesyłowa\" OR \"",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "skipped",
-   "error": "time budget reached",
-   "items": 0
+   "status": "ok",
+   "items": 39,
+   "out_of_scope": 3
   },
   {
    "source": "Scope search [en] Poland (grid OR transmission OR interconnector OR ",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "skipped",
-   "error": "time budget reached",
-   "items": 0
+   "status": "ok",
+   "items": 21,
+   "out_of_scope": 32
   },
   {
    "source": "Scope search [pl] (\"centra danych\" OR \"liczniki zdalnego odczytu\" OR",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "skipped",
-   "error": "time budget reached",
-   "items": 0
+   "status": "ok",
+   "items": 33,
+   "out_of_scope": 8
   },
   {
    "source": "Scope search [en] Poland (\"data centre\" OR \"data center\" OR \"smart m",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "skipped",
-   "error": "time budget reached",
-   "items": 0
+   "status": "ok",
+   "items": 13,
+   "out_of_scope": 9
   },
   {
    "source": "Scope search [pl] (górnictwo OR kopalnia OR \"sprawiedliwa transforma",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "skipped",
-   "error": "time budget reached",
-   "items": 0
+   "status": "ok",
+   "items": 60,
+   "out_of_scope": 20
   },
   {
    "source": "Scope search [en] Poland (\"just transition\" OR \"coal mining\" OR mine",
@@ -3529,7 +3575,7 @@
   "2023": 167,
   "2024": 796,
   "2025": 973,
-  "2026": 1332
+  "2026": 1390
  },
  "not_monitored": [
   {
@@ -4406,7 +4452,7 @@
      "time budget reached"
     ],
     "items_found_this_run": 0,
-    "items_in_feed_under_this_name": 56,
+    "items_in_feed_under_this_name": 59,
     "note": ""
    },
    {
@@ -4425,7 +4471,7 @@
      "time budget reached"
     ],
     "items_found_this_run": 2,
-    "items_in_feed_under_this_name": 67,
+    "items_in_feed_under_this_name": 68,
     "note": ""
    },
    {
