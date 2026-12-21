@@ -1,18 +1,19 @@
 {
- "run_started_utc": "2026-12-21T02:14:58+00:00",
- "run_finished_utc": "2026-12-21T02:34:51+00:00",
+ "run_started_utc": "2026-12-21T02:47:44+00:00",
+ "run_finished_utc": "2026-12-21T03:07:46+00:00",
  "translation": "free Google endpoint",
  "scope_filter": "v12.3 strict monitoring scope",
  "items_with_article_summary": 2844,
  "registry_sources": 224,
  "websites_read_directly": 174,
- "websites_ok": 155,
+ "websites_ok": 154,
  "websites_failed": [
   "BGK — Modernisation / Energy Transformation Fund",
   "Bloomberg",
   "Dentons",
   "ISBnews",
   "NFOŚiGW — National Fund for Environmental Protection",
+  "PEJ",
   "PGE",
   "PGE Dystrybucja",
   "R.Power",
@@ -31,15 +32,13 @@
  "read_by_site_feed": 39,
  "read_by_news_page": 105,
  "google_news_safety_net": "on",
- "new_items_this_run": 4,
+ "new_items_this_run": 2,
  "new_item_ids": [
-  "live-c534aeae3d",
-  "live-cd6dd570a9",
-  "live-23354aa396",
-  "live-9f43416a1c"
+  "live-1cd27639bb",
+  "live-0f4f9b5d65"
  ],
- "items_in_feed": 3270,
- "polish_items_waiting_for_translation": 2080,
+ "items_in_feed": 3268,
+ "polish_items_waiting_for_translation": 2077,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -1296,7 +1295,10 @@
     "https://www.orlen.pl/pl"
    ],
    "items": 0,
-   "links_on_page": 58,
+   "links_on_page": 14,
+   "page_errors": [
+    "https://www.orlen.pl/pl: Remote end closed connection without response"
+   ],
    "status": "ok"
   },
   {
@@ -1360,8 +1362,12 @@
     "https://pej.pl/"
    ],
    "items": 0,
-   "links_on_page": 16,
-   "status": "ok"
+   "page_errors": [
+    "https://pej.pl/en/press-center/news/: <urlopen error _ssl.c:1001: The handshake operation timed out>",
+    "https://pej.pl/: <urlopen error _ssl.c:1001: The handshake operation timed out>"
+   ],
+   "status": "error",
+   "error": "https://pej.pl/en/press-center/news/: <urlopen error _ssl.c:1001: The handshake operation timed out>; https://pej.pl/: <urlopen error _ssl.c:1001: The handshake operation timed out>"
   },
   {
    "source": "PGE",
@@ -1949,8 +1955,8 @@
    "read": [
     "https://tradersunion.com/"
    ],
-   "items": 1,
-   "links_on_page": 70,
+   "items": 0,
+   "links_on_page": 67,
    "status": "ok"
   },
   {
@@ -2159,7 +2165,7 @@
     "https://tech.yahoo.com/news/"
    ],
    "items": 0,
-   "links_on_page": 192,
+   "links_on_page": 193,
    "status": "ok"
   },
   {
@@ -2203,7 +2209,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 30,
+   "items": 29,
    "only_found_here": 4
   },
   {
@@ -3523,7 +3529,7 @@
   "2023": 167,
   "2024": 796,
   "2025": 973,
-  "2026": 1334
+  "2026": 1332
  },
  "not_monitored": [
   {
@@ -5361,8 +5367,8 @@
     "errors": [
      "time budget reached"
     ],
-    "items_found_this_run": 1,
-    "items_in_feed_under_this_name": 2,
+    "items_found_this_run": 0,
+    "items_in_feed_under_this_name": 1,
     "note": ""
    },
    {
