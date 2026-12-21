@@ -1,28 +1,46 @@
 {
- "run_started_utc": "2026-12-21T17:17:40+00:00",
- "run_finished_utc": "2026-12-21T17:42:25+00:00",
+ "run_started_utc": "2026-12-21T17:55:44+00:00",
+ "run_finished_utc": "2026-12-21T18:12:40+00:00",
  "translation": "free Google endpoint",
  "scope_filter": "v12.3 strict monitoring scope",
- "items_with_article_summary": 2960,
+ "items_with_article_summary": 2977,
  "registry_sources": 224,
  "websites_read_directly": 174,
- "websites_ok": 154,
+ "websites_ok": 136,
  "websites_failed": [
+  "ACER",
+  "Actis",
+  "ARE",
+  "Best Magazine",
   "BGK — Modernisation / Energy Transformation Fund",
+  "Biznes24 (ISBnews)",
   "Bloomberg",
+  "Budimex",
   "Dentons",
   "ISBnews",
+  "LG Energy Solution Wrocław",
+  "MarketScreener",
+  "Montel",
   "NFOŚiGW — National Fund for Environmental Protection",
+  "Ocean Winds",
   "PGE",
   "PGE Dystrybucja",
+  "Poland Insight",
   "PSE",
   "PSE — capacity market portal",
+  "PSF (Polish PV Association)",
+  "Qair",
   "R.Power",
   "Reuters",
+  "Riviera",
   "SeeNews",
+  "Senate of Poland",
+  "Teraz Środowisko",
   "TotalEnergies",
   "Traders Union — Companies (EN)",
   "Utility Dive",
+  "Westinghouse",
+  "WiseEuropa",
   "Ørsted",
   "CEEnergyNews",
   "Renewables Now",
@@ -32,61 +50,17 @@
  "read_by_site_feed": 37,
  "read_by_news_page": 105,
  "google_news_safety_net": "on",
- "new_items_this_run": 104,
+ "new_items_this_run": 6,
  "new_item_ids": [
-  "live-fcd0a402e0",
-  "live-fc733c5109",
-  "live-f924d8d43c",
-  "live-e98c55c2ba",
-  "live-e6c5ea65b2",
-  "live-cee22be5b7",
-  "live-ce35977882",
-  "live-cc928a7a55",
-  "live-c58fe24fd1",
-  "live-bb73ab1e0b",
-  "live-b9ab2e4d5f",
-  "live-b27837e00d",
-  "live-a4cc0f29a2",
-  "live-9d8ab9a17c",
-  "live-97d96fec81",
-  "live-8df151dd36",
-  "live-7a1fed644f",
-  "live-7738a65aab",
-  "live-6975ed3ccc",
-  "live-67ceec6d91",
-  "live-66831f9905",
-  "live-61361ca868",
-  "live-53dca49db2",
-  "live-4cf19b534d",
-  "live-392d010d8c",
-  "live-2f8bae4ad2",
-  "live-2e569c434b",
-  "live-12ce591a58",
-  "live-0fbc3d7f59",
-  "live-08ede23373",
-  "live-b92565456c",
-  "live-2e8d1a6cdd",
-  "live-2201442198",
-  "live-087cbae9f0",
-  "live-b73f38d4b0",
-  "live-955094501a",
-  "live-86c3e4ae92",
-  "live-61d9d89f7a",
-  "live-5026d1cefc",
-  "live-37a990cab8",
-  "live-219e064bec",
-  "live-17a4c0b932",
-  "live-fc443165f7",
-  "live-ea2b922791",
-  "live-e82e453991",
-  "live-e0d61f821b",
-  "live-c50ab69a60",
-  "live-be6f57affc",
-  "live-a873649237",
-  "live-a2272fca65"
+  "live-9c516d9032",
+  "live-8db05a6c6c",
+  "live-5cf9c43546",
+  "live-ec8d90ed28",
+  "live-208fd98998",
+  "live-6dcffc24a2"
  ],
- "items_in_feed": 3488,
- "polish_items_waiting_for_translation": 2153,
+ "items_in_feed": 3395,
+ "polish_items_waiting_for_translation": 2120,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -277,8 +251,13 @@
     "https://acer.europa.eu/"
    ],
    "items": 0,
-   "links_on_page": 223,
-   "status": "ok"
+   "page_errors": [
+    "https://acer.europa.eu/electricity/security-of-supply/capacity-mechanisms: <urlopen error timed out>",
+    "https://www.acer.europa.eu/monitoring/security-of-eu-electricity-supply-2026: <urlopen error timed out>",
+    "https://acer.europa.eu/: <urlopen error timed out>"
+   ],
+   "status": "error",
+   "error": "https://acer.europa.eu/electricity/security-of-supply/capacity-mechanisms: <urlopen error timed out>; https://www.acer.europa.eu/monitoring/security-of-eu-electricity-supply-2026: <urlopen error timed"
   },
   {
    "source": "Actis",
@@ -288,8 +267,9 @@
    "read": [
     "https://www.act.is/feed/"
    ],
-   "items": 2,
-   "status": "ok"
+   "items": 0,
+   "status": "error",
+   "error": "not well-formed (invalid token): line 1, column 119"
   },
   {
    "source": "ARE",
@@ -300,8 +280,11 @@
     "https://www.are.waw.pl/"
    ],
    "items": 0,
-   "links_on_page": 16,
-   "status": "ok"
+   "page_errors": [
+    "https://www.are.waw.pl/: <urlopen error timed out>"
+   ],
+   "status": "error",
+   "error": "https://www.are.waw.pl/: <urlopen error timed out>"
   },
   {
    "source": "AtkinsRéalis",
@@ -355,8 +338,8 @@
     "https://media.bankier.pl",
     "https://www.bankier.pl/wiadomosc/"
    ],
-   "items": 1,
-   "links_on_page": 144,
+   "items": 0,
+   "links_on_page": 145,
    "status": "ok"
   },
   {
@@ -370,8 +353,13 @@
     "https://www.bestmag.co.uk/technology/corporate-news/"
    ],
    "items": 0,
-   "links_on_page": 5,
-   "status": "ok"
+   "page_errors": [
+    "https://www.bestmag.co.uk/: HTTP Error 400: Bad Request",
+    "https://www.bestmag.co.uk/type/news/: HTTP Error 400: Bad Request",
+    "https://www.bestmag.co.uk/technology/corporate-news/: HTTP Error 400: Bad Request"
+   ],
+   "status": "error",
+   "error": "https://www.bestmag.co.uk/: HTTP Error 400: Bad Request; https://www.bestmag.co.uk/type/news/: HTTP Error 400: Bad Request; https://www.bestmag.co.uk/technology/corporate-news/: HTTP Error 400: Bad Re"
   },
   {
    "source": "Better Energy",
@@ -405,7 +393,8 @@
     "https://biznes24.pl/feed/"
    ],
    "items": 0,
-   "status": "ok"
+   "status": "error",
+   "error": "HTTP Error 429: Too Many Requests"
   },
   {
    "source": "BiznesAlert.pl",
@@ -416,8 +405,7 @@
     "https://biznesalert.pl/"
    ],
    "items": 0,
-   "links_on_page": 0,
-   "note": "pages gave no article links (they may need JavaScript) - Google News safety net covers it",
+   "links_on_page": 4,
    "status": "ok"
   },
   {
@@ -441,8 +429,13 @@
     "https://budimex.pl/o-nas/aktualnosci/"
    ],
    "items": 0,
-   "links_on_page": 79,
-   "status": "ok"
+   "page_errors": [
+    "https://budimex.pl/: <urlopen error timed out>",
+    "https://budimex.pl/media/kalendarium/: <urlopen error timed out>",
+    "https://budimex.pl/o-nas/aktualnosci/: <urlopen error timed out>"
+   ],
+   "status": "error",
+   "error": "https://budimex.pl/: <urlopen error timed out>; https://budimex.pl/media/kalendarium/: <urlopen error timed out>; https://budimex.pl/o-nas/aktualnosci/: <urlopen error timed out>"
   },
   {
    "source": "Business Insider Polska",
@@ -582,7 +575,7 @@
     "https://edp.com/en/media/news"
    ],
    "items": 0,
-   "links_on_page": 38,
+   "links_on_page": 39,
    "status": "ok"
   },
   {
@@ -920,7 +913,8 @@
     "https://www.gaz-system.pl/pl"
    ],
    "items": 0,
-   "links_on_page": 58,
+   "links_on_page": 0,
+   "note": "pages gave no article links (they may need JavaScript) - Google News safety net covers it",
    "status": "ok"
   },
   {
@@ -1006,7 +1000,7 @@
     "https://www.gramwzielone.pl/",
     "https://www.gramwzielone.pl/aktualnosci"
    ],
-   "items": 0,
+   "items": 2,
    "links_on_page": 170,
    "status": "ok"
   },
@@ -1163,8 +1157,13 @@
     "https://lgensol.pl/agenda-spotkania-z-mediami-open-media-day-2026/"
    ],
    "items": 0,
-   "links_on_page": 3,
-   "status": "ok"
+   "page_errors": [
+    "https://lgensol.pl/: HTTP Error 429: Too Many Requests",
+    "https://lgensol.pl/aktualnosci/: HTTP Error 429: Too Many Requests",
+    "https://lgensol.pl/agenda-spotkania-z-mediami-open-media-day-2026/: HTTP Error 429: Too Many Requests"
+   ],
+   "status": "error",
+   "error": "https://lgensol.pl/: HTTP Error 429: Too Many Requests; https://lgensol.pl/aktualnosci/: HTTP Error 429: Too Many Requests; https://lgensol.pl/agenda-spotkania-z-mediami-open-media-day-2026/: HTTP Err"
   },
   {
    "source": "Lightsource bp",
@@ -1202,9 +1201,11 @@
     "https://www.marketscreener.com/"
    ],
    "items": 0,
-   "links_on_page": 0,
-   "note": "pages gave no article links (they may need JavaScript) - Google News safety net covers it",
-   "status": "ok"
+   "page_errors": [
+    "https://www.marketscreener.com/: HTTP Error 403: Forbidden"
+   ],
+   "status": "error",
+   "error": "https://www.marketscreener.com/: HTTP Error 403: Forbidden"
   },
   {
    "source": "Mid-size RES/BESS developers (Respect Energy, Columbus, Photon, Greenvolt, Qair, R.Power, Lightsource bp, Statkraft)",
@@ -1251,8 +1252,11 @@
     "https://www.montelnews.com/"
    ],
    "items": 0,
-   "links_on_page": 16,
-   "status": "ok"
+   "page_errors": [
+    "https://www.montelnews.com/: HTTP Error 403: Forbidden"
+   ],
+   "status": "error",
+   "error": "https://www.montelnews.com/: HTTP Error 403: Forbidden"
   },
   {
    "source": "NFOŚiGW",
@@ -1327,8 +1331,9 @@
    "read": [
     "https://www.oceanwinds.com/feed/"
    ],
-   "items": 1,
-   "status": "ok"
+   "items": 0,
+   "status": "error",
+   "error": "<urlopen error timed out>"
   },
   {
    "source": "ORLEN",
@@ -1391,7 +1396,7 @@
     "https://biznes.pap.pl/"
    ],
    "items": 0,
-   "links_on_page": 125,
+   "links_on_page": 100,
    "status": "ok"
   },
   {
@@ -1463,8 +1468,9 @@
    "read": [
     "https://polandinsight.com/feed/"
    ],
-   "items": 1,
-   "status": "ok"
+   "items": 0,
+   "status": "error",
+   "error": "HTTP Error 429: Too Many Requests"
   },
   {
    "source": "Poland-24",
@@ -1608,8 +1614,9 @@
    "read": [
     "https://stowarzyszeniepv.pl/kategoria/aktualnosci/feed/"
    ],
-   "items": 20,
-   "status": "ok"
+   "items": 0,
+   "status": "error",
+   "error": "mismatched tag: line 93, column 2"
   },
   {
    "source": "PSME",
@@ -1660,9 +1667,13 @@
     "https://www.qair.energy/news/"
    ],
    "items": 0,
-   "links_on_page": 0,
-   "note": "pages gave no article links (they may need JavaScript) - Google News safety net covers it",
-   "status": "ok"
+   "page_errors": [
+    "https://www.qair.energy/: <urlopen error [Errno 101] Network is unreachable>",
+    "https://www.qair.energy/news: <urlopen error [Errno 101] Network is unreachable>",
+    "https://www.qair.energy/news/: <urlopen error [Errno 101] Network is unreachable>"
+   ],
+   "status": "error",
+   "error": "https://www.qair.energy/: <urlopen error [Errno 101] Network is unreachable>; https://www.qair.energy/news: <urlopen error [Errno 101] Network is unreachable>; https://www.qair.energy/news/: <urlopen "
   },
   {
    "source": "R.Power",
@@ -1770,8 +1781,13 @@
     "https://www.rivieramm.com/enewsletters"
    ],
    "items": 0,
-   "links_on_page": 193,
-   "status": "ok"
+   "page_errors": [
+    "https://www.rivieramm.com/: HTTP Error 429: ",
+    "https://www.rivieramm.com/event-news: HTTP Error 429: ",
+    "https://www.rivieramm.com/enewsletters: HTTP Error 429: "
+   ],
+   "status": "error",
+   "error": "https://www.rivieramm.com/: HTTP Error 429: ; https://www.rivieramm.com/event-news: HTTP Error 429: ; https://www.rivieramm.com/enewsletters: HTTP Error 429: "
   },
   {
    "source": "RWE",
@@ -1828,8 +1844,11 @@
     "https://www.senat.gov.pl/"
    ],
    "items": 0,
-   "links_on_page": 34,
-   "status": "ok"
+   "page_errors": [
+    "https://www.senat.gov.pl/: HTTP Error 403: Forbidden"
+   ],
+   "status": "error",
+   "error": "https://www.senat.gov.pl/: HTTP Error 403: Forbidden"
   },
   {
    "source": "SSW",
@@ -1867,7 +1886,11 @@
     "https://www.stockwatch.pl/wiadomosci/najnowsze"
    ],
    "items": 0,
-   "links_on_page": 177,
+   "page_errors": [
+    "https://www.stockwatch.pl/: HTTP Error 403: Forbidden",
+    "https://www.stockwatch.pl/w-mediach/: HTTP Error 403: Forbidden"
+   ],
+   "links_on_page": 56,
    "status": "ok"
   },
   {
@@ -1895,7 +1918,8 @@
     "https://www.synthosgroup.com/ogloszenia-sprzedazy/"
    ],
    "items": 0,
-   "links_on_page": 42,
+   "links_on_page": 0,
+   "note": "pages gave no article links (they may need JavaScript) - Google News safety net covers it",
    "status": "ok"
   },
   {
@@ -1946,8 +1970,9 @@
    "read": [
     "https://www.teraz-srodowisko.pl/rss.php"
    ],
-   "items": 1,
-   "status": "ok"
+   "items": 0,
+   "status": "error",
+   "error": "<urlopen error timed out>"
   },
   {
    "source": "TGE",
@@ -1991,7 +2016,7 @@
    "read": [
     "https://tradersunion.com/"
    ],
-   "items": 1,
+   "items": 0,
    "links_on_page": 71,
    "status": "ok"
   },
@@ -2141,8 +2166,9 @@
    "read": [
     "https://info.westinghousenuclear.com/news/rss.xml"
    ],
-   "items": 2,
-   "status": "ok"
+   "items": 0,
+   "status": "error",
+   "error": "HTTP Error 403: Forbidden"
   },
   {
    "source": "Windpower Monthly",
@@ -2166,7 +2192,8 @@
     "https://wise-europa.eu/feed/"
    ],
    "items": 0,
-   "status": "ok"
+   "status": "error",
+   "error": "mismatched tag: line 93, column 2"
   },
   {
    "source": "wnp.pl",
@@ -2176,7 +2203,7 @@
    "read": [
     "https://www.wnp.pl/rss/serwis_rss.xml"
    ],
-   "items": 74,
+   "items": 73,
    "status": "ok"
   },
   {
@@ -2201,7 +2228,7 @@
     "https://tech.yahoo.com/news/"
    ],
    "items": 0,
-   "links_on_page": 181,
+   "links_on_page": 183,
    "status": "ok"
   },
   {
@@ -2244,144 +2271,144 @@
    "source": "pl-official",
    "checked": true,
    "method": "Google News safety net",
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0
   },
   {
    "source": "pl-official2",
    "checked": true,
    "method": "Google News safety net",
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0
   },
   {
    "source": "pl-gov",
    "checked": true,
    "method": "Google News safety net",
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0
   },
   {
    "source": "int-official",
    "checked": true,
    "method": "Google News safety net",
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0
   },
   {
    "source": "int-official2",
    "checked": true,
    "method": "Google News safety net",
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0
   },
   {
    "source": "int-official3",
    "checked": true,
    "method": "Google News safety net",
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 429: Too Many Requests",
    "items": 0
   },
   {
    "source": "pl-press",
    "checked": true,
    "method": "Google News safety net",
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0
   },
   {
    "source": "pl-press2",
    "checked": true,
    "method": "Google News safety net",
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0
   },
   {
    "source": "int-press",
    "checked": true,
    "method": "Google News safety net",
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0
   },
   {
    "source": "int-press2",
    "checked": true,
    "method": "Google News safety net",
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 429: Too Many Requests",
    "items": 0
   },
   {
    "source": "int-law",
    "checked": true,
    "method": "Google News safety net",
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0
   },
   {
    "source": "pl-official3",
    "checked": true,
    "method": "Google News safety net",
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 429: Too Many Requests",
    "items": 0
   },
   {
    "source": "pl-gov2",
    "checked": true,
    "method": "Google News safety net",
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0
   },
   {
    "source": "pl-gov3",
    "checked": true,
    "method": "Google News safety net",
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0
   },
   {
    "source": "pl-assoc",
    "checked": true,
    "method": "Google News safety net",
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0
   },
   {
    "source": "pl-press3",
    "checked": true,
    "method": "Google News safety net",
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0
   },
   {
    "source": "int-official4",
    "checked": true,
    "method": "Google News safety net",
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0
   },
   {
    "source": "int-press3",
    "checked": true,
    "method": "Google News safety net",
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0
   },
   {
@@ -2409,8 +2436,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:legislacja.gov.pl+(energ+OR+OZE+OR+jądrow)&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2421,8 +2448,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:prezydent.pl+(energ+OR+ustawa+OR+weto+OR+wiatrak)&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2433,8 +2460,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:senat.gov.pl+(energ+OR+OZE+OR+jądrow)&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2445,8 +2472,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:gov.pl/web/premier+(Rada+Ministrów+energ+OR+energii+OR+jądrow)&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2457,8 +2484,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:gov.pl/web/finanse+(energ+OR+jądrow+OR+gwarancj)&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2469,8 +2496,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:gov.pl/web/przemysl+(energ+OR+węgiel+OR+jądrow)&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2481,8 +2508,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:gov.pl/web/infrastruktura+(offshore+OR+morska+OR+energ)&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2493,8 +2520,8 @@
    "read": [
     "https://news.google.com/rss/search?q=NABE+Narodowa+Agencja+Bezpieczeństwa+Energetycznego+węgiel&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2505,8 +2532,8 @@
    "read": [
     "https://news.google.com/rss/search?q=pełnomocnik+rządu+strategiczna+infrastruktura+energetyczna&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2517,8 +2544,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:umgdy.gov.pl+(sztuczne+wyspy+OR+farma+wiatrowa+OR+pozwolenie)&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2529,8 +2556,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:acer.europa.eu+(Poland+OR+capacity+mechanism)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2541,8 +2568,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:energy.ec.europa.eu+(Poland)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2553,8 +2580,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:knf.gov.pl+(energ+OR+obligacje+OR+prospekt)&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2565,8 +2592,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:pse.pl+(plan+rozwoju+OR+adekwatność+OR+przyłączenie)&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2577,8 +2604,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:gaz-system.pl+(przyłączenie+OR+elektrownia)&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2589,8 +2616,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:nfosigw.gov.pl+(magazyn+OR+kogeneracja+OR+ciepłownictwo+OR+energii)&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2601,8 +2628,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:bgk.pl+(energ+OR+fundusz+transformacji+OR+modernizacyjny)&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2613,8 +2640,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:ebrd.com+(Poland+energy+OR+wind+OR+solar)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2625,8 +2652,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:cinea.ec.europa.eu+(Poland)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2637,8 +2664,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:ekf.dk+(Poland+offshore)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2649,8 +2676,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:gov.uk+(UKEF+Poland+energy)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2661,8 +2688,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:dfc.gov+(Poland)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2673,8 +2700,8 @@
    "read": [
     "https://news.google.com/rss/search?q=(Fitch+OR+Moody%27s+OR+%22S%26P%22)+(PGE+OR+Enea+OR+Tauron+OR+Orlen+OR+Energa)+rating&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2685,8 +2712,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:psew.pl&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2697,8 +2724,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:tgpe.pl&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2709,8 +2736,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:ptpiree.pl&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2721,8 +2748,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:pkee.pl&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2733,8 +2760,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:stowarzyszeniepv.pl&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2745,8 +2772,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:polsie.pl&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2757,8 +2784,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:cieplownictwo.pl&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2769,8 +2796,8 @@
    "read": [
     "https://news.google.com/rss/search?q=Polskie+Stowarzyszenie+Magazynowania+Energii&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2781,8 +2808,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:instrat.pl&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2793,8 +2820,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:wise-europa.eu+(energ)&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2805,8 +2832,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:pie.net.pl+(energ)&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2817,8 +2844,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:ij.org.pl+(energ+OR+jądrow)&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2829,8 +2856,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:windeurope.org+(Poland)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2841,8 +2868,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:solarpowereurope.org+(Poland)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2853,8 +2880,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:foratom.org+(Poland)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2865,8 +2892,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:papmediaroom.pl+(energ+OR+PGE+OR+Tauron+OR+Enea+OR+Orlen)&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2877,8 +2904,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:biznes.newseria.pl+(energ+OR+magazyn+OR+jądrow)&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2889,8 +2916,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:gazetaprawna.pl+(energ+OR+jądrow+OR+OZE)&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2901,8 +2928,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:businessinsider.com.pl+(energ+OR+PGE+OR+Tauron+OR+Orlen)&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2913,8 +2940,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:money.pl+(energ+OR+PGE+OR+Tauron+OR+Enea)&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2925,8 +2952,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:biznes.interia.pl+(energ+OR+prąd+OR+PGE)&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2937,8 +2964,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:tvn24.pl+(energ+OR+jądrow+OR+PGE)&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2949,8 +2976,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:rp.pl+(energ+OR+jądrow+OR+PGE)&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2961,8 +2988,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:parkiet.com+(PGE+OR+Tauron+OR+Enea+OR+Orlen+OR+energ)&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2973,8 +3000,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:nowa-energia.com.pl&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2985,8 +3012,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:renews.biz+(Poland)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -2997,8 +3024,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:nucnet.org+(Poland)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -3009,8 +3036,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:neimagazine.com+(Poland)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -3021,8 +3048,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:ans.org+(Poland)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -3033,8 +3060,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:power-technology.com+(Poland)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -3045,8 +3072,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:powermag.com+(Poland)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -3057,8 +3084,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:euractiv.com+(Poland+energy)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -3069,8 +3096,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:energymonitor.ai+(Poland)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -3081,8 +3108,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:intellinews.com+(Poland+energy)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -3093,8 +3120,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:tvpworld.com+(energy+OR+nuclear)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -3105,8 +3132,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:polandin.com+(energy+OR+nuclear)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -3117,8 +3144,8 @@
    "read": [
     "https://news.google.com/rss/search?q=(Poland+OR+Polish)+(BESS+OR+offshore+OR+nuclear+OR+CCGT)+(%22Business+Wire%22+OR+GlobeNewswire+OR+%22PR+Newswire%22)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -3129,8 +3156,8 @@
    "read": [
     "https://news.google.com/rss/search?q=(Argus+OR+Montel)+Poland+power+OR+capacity+OR+nuclear&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -3141,8 +3168,8 @@
    "read": [
     "https://news.google.com/rss/search?q=Equinor+Poland+Bałtyk+offshore&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -3153,8 +3180,8 @@
    "read": [
     "https://news.google.com/rss/search?q=Baltic+Power+Northland+offshore+Poland&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -3165,8 +3192,8 @@
    "read": [
     "https://news.google.com/rss/search?q=KGHM+SMR+NuScale&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -3177,8 +3204,8 @@
    "read": [
     "https://news.google.com/rss/search?q=Orlen+Synthos+Green+Energy+BWRX-300&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -3189,8 +3216,8 @@
    "read": [
     "https://news.google.com/rss/search?q=Westinghouse+Bechtel+Poland+nuclear&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -3201,8 +3228,8 @@
    "read": [
     "https://news.google.com/rss/search?q=KHNP+Poland+Patnow&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -3213,8 +3240,8 @@
    "read": [
     "https://news.google.com/rss/search?q=(Siemens+Energy+OR+%22GE+Vernova%22+OR+%22Mitsubishi+Power%22+OR+Wärtsilä+OR+INNIO)+Poland+(CCGT+OR+gas+OR+turbine+OR+engine)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -3225,8 +3252,8 @@
    "read": [
     "https://news.google.com/rss/search?q=(Vestas+OR+Nordex+OR+%22Siemens+Gamesa%22+OR+Enercon)+Poland+(order+OR+repowering+OR+offshore)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -3237,8 +3264,8 @@
    "read": [
     "https://news.google.com/rss/search?q=(Fluence+OR+Tesla+OR+Sungrow+OR+BYD+OR+Hithium+OR+CATL)+Poland+BESS&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -3249,8 +3276,8 @@
    "read": [
     "https://news.google.com/rss/search?q=Bogdanka+OR+PGG+węgiel+elektrownie+zamknięcie&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -3261,8 +3288,8 @@
    "read": [
     "https://news.google.com/rss/search?q=(%22Respect+Energy%22+OR+%22Columbus+Energy%22+OR+%22Photon+Energy%22+OR+Greenvolt+OR+Qair+OR+%22R.Power%22+OR+%22Lightsource+bp%22+OR+Statkraft)+Polska+magazyn+OR+PPA+OR+farma&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -3273,8 +3300,8 @@
    "read": [
     "https://news.google.com/rss/search?q=port+Gdańsk+OR+Świnoujście+offshore+wind+terminal&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -3285,8 +3312,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:kobize.pl&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -3297,8 +3324,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:are.waw.pl&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -3309,8 +3336,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:ncbj.gov.pl+(jądrow+OR+HTGR+OR+SMR)&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -3321,8 +3348,8 @@
    "read": [
     "https://news.google.com/rss/search?q=(Wardyński+OR+%22Rymarz+Zdort%22+OR+%22Domański+Zakrzewski%22+OR+%22Bird+%26+Bird%22)+energetyka+OR+energy+Poland+OR+Polska&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -3333,8 +3360,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:energydrink.today+(Poland+OR+Polish)+(energy+OR+power+OR+nuclear+OR+offshore+OR+gas+OR+coal+OR+storage)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -3345,8 +3372,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:tradersunion.com+(Polska+OR+Poland)+(energia+OR+prąd+OR+energy+OR+electricity+OR+PGE+OR+Tauron+OR+Enea+OR+Orlen)&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -3357,8 +3384,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:poland-24.com+(energy+OR+power+OR+electricity+OR+nuclear+OR+wind+OR+solar+OR+storage+OR+grid+OR+coal+OR+gas)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -3369,8 +3396,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:energydrink.today+(PSE+OR+Tauron+OR+PGE+OR+Enea+OR+Orlen+OR+energetyka+OR+atom+OR+OZE+OR+%22rynek+mocy%22)&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   },
@@ -3381,8 +3408,8 @@
    "read": [
     "https://news.google.com/rss/search?q=site:tradersunion.com+(ENEA+OR+PGE+OR+Tauron+OR+Orlen+OR+Energa+OR+Polenergia)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0,
    "new_items": 0
   }
@@ -3403,160 +3430,160 @@
    "source": "Scope search [pl] (\"rynek mocy\" OR \"aukcja mocy\" OR \"Prawo energetyc",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "ok",
-   "items": 5,
-   "out_of_scope": 0
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
+   "items": 0
   },
   {
    "source": "Scope search [pl] (URE OR taryfa OR \"ceny energii\" OR \"zamrożenie ce",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "ok",
-   "items": 52,
-   "out_of_scope": 1
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
+   "items": 0
   },
   {
    "source": "Scope search [en] Poland (\"capacity market\" OR \"energy law\" OR \"RES ",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "ok",
-   "items": 13,
-   "out_of_scope": 17
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
+   "items": 0
   },
   {
    "source": "Scope search [pl] (elektrownia OR \"blok gazowo-parowy\" OR kogeneracj",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "ok",
-   "items": 42,
-   "out_of_scope": 5
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
+   "items": 0
   },
   {
    "source": "Scope search [pl] (\"elektrownia jądrowa\" OR SMR OR \"Polskie Elektrow",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "ok",
-   "items": 37,
-   "out_of_scope": 5
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
+   "items": 0
   },
   {
    "source": "Scope search [en] Poland (\"power plant\" OR CCGT OR \"coal plant\" OR l",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "ok",
-   "items": 22,
-   "out_of_scope": 38
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
+   "items": 0
   },
   {
    "source": "Scope search [pl] (\"magazyn energii\" OR \"magazyny energii\" OR fotowo",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "ok",
-   "items": 50,
-   "out_of_scope": 5
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
+   "items": 0
   },
   {
    "source": "Scope search [en] Poland (\"battery storage\" OR BESS OR \"offshore win",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "ok",
-   "items": 44,
-   "out_of_scope": 7
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
+   "items": 0
   },
   {
    "source": "Scope search [pl] (PGE OR Tauron OR Enea OR Energa OR Orlen OR PGNiG",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "ok",
-   "items": 44,
-   "out_of_scope": 7
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
+   "items": 0
   },
   {
    "source": "Scope search [en] Poland (PGE OR Tauron OR Enea OR Energa OR Orlen O",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "ok",
-   "items": 45,
-   "out_of_scope": 1
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
+   "items": 0
   },
   {
    "source": "Scope search [pl] (\"przyłączenie do sieci\" OR \"sieć przesyłowa\" OR \"",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "ok",
-   "items": 48,
-   "out_of_scope": 2
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
+   "items": 0
   },
   {
    "source": "Scope search [en] Poland (grid OR transmission OR interconnector OR ",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "ok",
-   "items": 26,
-   "out_of_scope": 27
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
+   "items": 0
   },
   {
    "source": "Scope search [pl] (\"centra danych\" OR \"liczniki zdalnego odczytu\" OR",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "ok",
-   "items": 35,
-   "out_of_scope": 10
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
+   "items": 0
   },
   {
    "source": "Scope search [en] Poland (\"data centre\" OR \"data center\" OR \"smart m",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "ok",
-   "items": 14,
-   "out_of_scope": 7
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
+   "items": 0
   },
   {
    "source": "Scope search [pl] (górnictwo OR kopalnia OR \"sprawiedliwa transforma",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "ok",
-   "items": 66,
-   "out_of_scope": 18
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
+   "items": 0
   },
   {
    "source": "Scope search [en] Poland (\"just transition\" OR \"coal mining\" OR mine",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0
   },
   {
    "source": "Scope search [pl] (PSE OR TGE) (\"ceny energii\" OR rekord OR \"okres p",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0
   },
   {
    "source": "Scope search [en] Poland (\"electricity prices\" OR \"power prices\" OR ",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0
   },
   {
    "source": "Scope search [pl] (wodór OR \"pompy ciepła\" OR LNG OR \"rynek gazu\" OR",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0
   },
   {
    "source": "Scope search [en] Poland (hydrogen OR \"heat pumps\" OR \"gas market\" O",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "skipped",
-   "error": "time budget reached",
+   "status": "error",
+   "error": "HTTP Error 503: Service Unavailable",
    "items": 0
   }
  ],
@@ -3565,7 +3592,7 @@
   "2023": 167,
   "2024": 796,
   "2025": 973,
-  "2026": 1552
+  "2026": 1459
  },
  "not_monitored": [
   {
@@ -3584,7 +3611,7 @@
  "additional_sources": {
   "live_sources": 103,
   "checked_this_run": 101,
-  "with_at_least_one_ok_read": 49,
+  "with_at_least_one_ok_read": 42,
   "not_fetched": [
    {
     "source": "Sejm API — committees (Energy, Climate & State Assets)",
@@ -3623,7 +3650,7 @@
     "ok": 1,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -3641,7 +3668,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 2,
@@ -3657,10 +3684,11 @@
      "Google News search (additional source)",
      "news page"
     ],
-    "ok": 1,
-    "failed": 1,
+    "ok": 0,
+    "failed": 2,
     "errors": [
-     "time budget reached"
+     "https://www.senat.gov.pl/: HTTP Error 403: Forbidden",
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -3707,7 +3735,7 @@
     "ok": 1,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -3725,7 +3753,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -3743,7 +3771,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -3761,7 +3789,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -3779,7 +3807,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -3797,7 +3825,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -3816,7 +3844,7 @@
     "ok": 1,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 5,
     "items_in_feed_under_this_name": 0,
@@ -3848,10 +3876,11 @@
      "Google News search (additional source)",
      "news page"
     ],
-    "ok": 1,
-    "failed": 1,
+    "ok": 0,
+    "failed": 2,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable",
+     "https://acer.europa.eu/electricity/security-of-supply/capacity-mechanisms: <urlopen error timed out>; https://www.acer.europa.eu/monitoring/security-of-eu-electricity-supply-2026: <urlopen error timed"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -3885,7 +3914,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 1,
@@ -3903,7 +3932,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -3940,7 +3969,7 @@
     "ok": 0,
     "failed": 2,
     "errors": [
-     "time budget reached",
+     "HTTP Error 503: Service Unavailable",
      "site could not be opened: https://www.pse.pl/aktualnosci: HTTP Error 504: Gateway Timeout; https://www.pse.pl/aktualnosci-rynku-mocy: HTTP Error 504: Gateway Timeout; https://www.pse.pl/: HTTP Error 5"
     ],
     "items_found_this_run": 0,
@@ -3960,7 +3989,7 @@
     "ok": 1,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 1,
@@ -3981,7 +4010,7 @@
     "failed": 2,
     "errors": [
      "site could not be opened: https://nfosigw.gov.pl/: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unabl; https://www.nfosigw.gov.pl/: <urlopen error [SSL: CERTIFICATE_VERIF",
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -4001,7 +4030,7 @@
     "failed": 2,
     "errors": [
      "site could not be opened: https://www.bgk.pl/: HTTP Error 403: Forbidden; https://www.bgk.pl/: HTTP Error 403: Forbidden; https://bgk.pl/: HTTP Error 403: Forbidden",
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 1,
@@ -4020,7 +4049,7 @@
     "ok": 1,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 1,
@@ -4038,7 +4067,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 1,
@@ -4056,7 +4085,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -4074,7 +4103,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -4092,7 +4121,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -4110,7 +4139,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 1,
@@ -4129,7 +4158,7 @@
     "ok": 1,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 6,
     "items_in_feed_under_this_name": 0,
@@ -4147,7 +4176,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -4165,7 +4194,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 2,
@@ -4183,7 +4212,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -4199,12 +4228,13 @@
      "Google News search (additional source)",
      "site RSS/Atom feed"
     ],
-    "ok": 1,
-    "failed": 1,
+    "ok": 0,
+    "failed": 2,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable",
+     "mismatched tag: line 93, column 2"
     ],
-    "items_found_this_run": 20,
+    "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
     "note": ""
    },
@@ -4220,7 +4250,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -4240,7 +4270,7 @@
     "ok": 2,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -4259,7 +4289,7 @@
     "ok": 1,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -4278,7 +4308,7 @@
     "ok": 1,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 4,
     "items_in_feed_under_this_name": 0,
@@ -4294,10 +4324,11 @@
      "Google News search (additional source)",
      "site RSS/Atom feed"
     ],
-    "ok": 1,
-    "failed": 1,
+    "ok": 0,
+    "failed": 2,
     "errors": [
-     "time budget reached"
+     "mismatched tag: line 93, column 2",
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -4315,7 +4346,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -4333,7 +4364,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -4351,7 +4382,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -4369,7 +4400,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -4387,7 +4418,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -4405,7 +4436,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -4423,7 +4454,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 8,
@@ -4441,10 +4472,10 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
-    "items_in_feed_under_this_name": 59,
+    "items_in_feed_under_this_name": 57,
     "note": ""
    },
    {
@@ -4460,10 +4491,10 @@
     "ok": 1,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 2,
-    "items_in_feed_under_this_name": 75,
+    "items_in_feed_under_this_name": 73,
     "note": ""
    },
    {
@@ -4478,7 +4509,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 95,
@@ -4496,10 +4527,10 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
-    "items_in_feed_under_this_name": 28,
+    "items_in_feed_under_this_name": 27,
     "note": ""
    },
    {
@@ -4514,7 +4545,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -4533,7 +4564,7 @@
     "ok": 1,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -4551,7 +4582,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 10,
@@ -4569,7 +4600,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -4590,7 +4621,7 @@
      "HTTP Error 429: Too Many Requests"
     ],
     "items_found_this_run": 0,
-    "items_in_feed_under_this_name": 11,
+    "items_in_feed_under_this_name": 10,
     "note": ""
    },
    {
@@ -4624,7 +4655,7 @@
     "ok": 1,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 4,
     "items_in_feed_under_this_name": 9,
@@ -4643,7 +4674,7 @@
     "ok": 1,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 1,
     "items_in_feed_under_this_name": 3,
@@ -4662,7 +4693,7 @@
     "ok": 1,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -4680,7 +4711,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -4698,10 +4729,10 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
-    "items_in_feed_under_this_name": 3,
+    "items_in_feed_under_this_name": 2,
     "note": ""
    },
    {
@@ -4716,7 +4747,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -4734,7 +4765,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -4752,7 +4783,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -4770,7 +4801,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 6,
@@ -4789,7 +4820,7 @@
     "ok": 1,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 4,
@@ -4807,7 +4838,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -4825,7 +4856,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 1,
@@ -4841,10 +4872,11 @@
      "Google News search (additional source)",
      "news page"
     ],
-    "ok": 1,
-    "failed": 1,
+    "ok": 0,
+    "failed": 2,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable",
+     "https://www.montelnews.com/: HTTP Error 403: Forbidden"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -4863,7 +4895,7 @@
     "ok": 1,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -4882,7 +4914,7 @@
     "ok": 2,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -4901,7 +4933,7 @@
     "ok": 1,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -4920,7 +4952,7 @@
     "ok": 1,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 8,
     "items_in_feed_under_this_name": 0,
@@ -4936,12 +4968,13 @@
      "Google News search (additional source)",
      "site RSS/Atom feed"
     ],
-    "ok": 1,
-    "failed": 1,
+    "ok": 0,
+    "failed": 2,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable",
+     "HTTP Error 403: Forbidden"
     ],
-    "items_found_this_run": 2,
+    "items_found_this_run": 0,
     "items_in_feed_under_this_name": 5,
     "note": ""
    },
@@ -4957,7 +4990,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -4976,7 +5009,7 @@
     "ok": 1,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -4994,7 +5027,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -5012,7 +5045,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -5046,7 +5079,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 1,
@@ -5066,7 +5099,7 @@
     "ok": 2,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 6,
     "items_in_feed_under_this_name": 10,
@@ -5084,7 +5117,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 1,
@@ -5102,7 +5135,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -5118,10 +5151,11 @@
      "Google News search (additional source)",
      "news page"
     ],
-    "ok": 1,
-    "failed": 1,
+    "ok": 0,
+    "failed": 2,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable",
+     "https://www.are.waw.pl/: <urlopen error timed out>"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -5139,7 +5173,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -5157,7 +5191,7 @@
     "ok": 0,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
@@ -5384,7 +5418,7 @@
     "ok": 1,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 6,
     "items_in_feed_under_this_name": 0,
@@ -5403,9 +5437,9 @@
     "ok": 1,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
-    "items_found_this_run": 1,
+    "items_found_this_run": 0,
     "items_in_feed_under_this_name": 2,
     "note": ""
    },
@@ -5422,7 +5456,7 @@
     "ok": 1,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 1,
     "items_in_feed_under_this_name": 3,
@@ -5441,7 +5475,7 @@
     "ok": 1,
     "failed": 1,
     "errors": [
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 8,
     "items_in_feed_under_this_name": 10,
@@ -5461,7 +5495,7 @@
     "failed": 2,
     "errors": [
      "site could not be opened: https://tradersunion.com/news/companies/: HTTP Error 403: Forbidden; https://www.tradersunion.com/news: HTTP Error 403: Forbidden; https://tradersunion.com/news: HTTP Error 4",
-     "time budget reached"
+     "HTTP Error 503: Service Unavailable"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
