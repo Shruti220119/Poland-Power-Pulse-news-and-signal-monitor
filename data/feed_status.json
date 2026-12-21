@@ -1,13 +1,14 @@
 {
- "run_started_utc": "2026-12-21T01:10:12+00:00",
- "run_finished_utc": "2026-12-21T01:29:30+00:00",
+ "run_started_utc": "2026-12-21T01:42:48+00:00",
+ "run_finished_utc": "2026-12-21T02:02:14+00:00",
  "translation": "free Google endpoint",
  "scope_filter": "v12.3 strict monitoring scope",
- "items_with_article_summary": 2833,
+ "items_with_article_summary": 2844,
  "registry_sources": 224,
  "websites_read_directly": 174,
- "websites_ok": 155,
+ "websites_ok": 154,
  "websites_failed": [
+  "Actis",
   "BGK — Modernisation / Energy Transformation Fund",
   "Bloomberg",
   "Dentons",
@@ -31,45 +32,15 @@
  "read_by_site_feed": 39,
  "read_by_news_page": 105,
  "google_news_safety_net": "on",
- "new_items_this_run": 34,
+ "new_items_this_run": 4,
  "new_item_ids": [
-  "live-b184205c7e",
-  "live-f29cebbd1a",
-  "live-ff474d660c",
-  "live-fec0226acc",
-  "live-cd6dd570a9",
-  "live-8b27a9ad3a",
-  "live-472382c2bd",
-  "live-fe342bb56a",
-  "live-c21946d666",
-  "live-97599a8903",
-  "live-91e69e126a",
-  "live-82f82eccd4",
-  "live-5cf9c43546",
-  "live-4e55a7db5e",
-  "live-270824e4dd",
-  "live-23354aa396",
-  "live-089e6d5d50",
-  "live-e94797eeef",
-  "live-e1925f1bc6",
-  "live-28e9da62d3",
-  "live-e9d8bd7f3a",
-  "live-4dc492c025",
-  "live-2d4f6eda02",
-  "live-05aa40bb1f",
-  "live-ff04a45afd",
-  "live-eff6ce52f6",
-  "live-0f4f9b5d65",
-  "live-bb45b54e3b",
-  "live-ab0800f184",
-  "live-faa9e12f2c",
-  "live-a92929271c",
-  "live-9f43416a1c",
-  "live-d40e6c2110",
-  "live-6dcffc24a2"
+  "live-1cd27639bb",
+  "live-820ed93ac9",
+  "live-3281879c30",
+  "live-80a2187a14"
  ],
- "items_in_feed": 3270,
- "polish_items_waiting_for_translation": 2079,
+ "items_in_feed": 3268,
+ "polish_items_waiting_for_translation": 2077,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -271,8 +242,9 @@
    "read": [
     "https://www.act.is/feed/"
    ],
-   "items": 2,
-   "status": "ok"
+   "items": 0,
+   "status": "error",
+   "error": "not well-formed (invalid token): line 1, column 119"
   },
   {
    "source": "ARE",
@@ -1979,8 +1951,8 @@
    "read": [
     "https://tradersunion.com/"
    ],
-   "items": 1,
-   "links_on_page": 66,
+   "items": 0,
+   "links_on_page": 70,
    "status": "ok"
   },
   {
@@ -2189,7 +2161,7 @@
     "https://tech.yahoo.com/news/"
    ],
    "items": 0,
-   "links_on_page": 195,
+   "links_on_page": 196,
    "status": "ok"
   },
   {
@@ -2233,8 +2205,8 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 29,
-   "only_found_here": 15
+   "items": 28,
+   "only_found_here": 3
   },
   {
    "source": "pl-official2",
@@ -3553,7 +3525,7 @@
   "2023": 167,
   "2024": 796,
   "2025": 973,
-  "2026": 1334
+  "2026": 1332
  },
  "not_monitored": [
   {
@@ -5391,8 +5363,8 @@
     "errors": [
      "time budget reached"
     ],
-    "items_found_this_run": 1,
-    "items_in_feed_under_this_name": 2,
+    "items_found_this_run": 0,
+    "items_in_feed_under_this_name": 1,
     "note": ""
    },
    {
