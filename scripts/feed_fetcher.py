@@ -1381,7 +1381,8 @@ def translate_pending(store):
         print("WARN No translation provider available - Polish items stay hidden until one works")
         return 0
     t0 = time.time()
-    deadline = min(t0 + TRANSLATE_BUDGET, RUN_T0 + STEP_LIMIT)
+    deadline = min(t0 + TRANSLATE_BUDGET, RUN_T0 + STEP_LIMIT - 120)
+    TRN.set_deadline(deadline)                                  # v13.1: a throttled provider can no longer stall the step
     todo = [s for s in store.values() if s.get("lang") == "pl" and not s.get("translated")]
     todo.sort(key=lambda s: s.get("date", ""), reverse=True)            # newest first
     todo = todo[:TRANSLATE_PER_RUN]
@@ -1423,6 +1424,7 @@ def main():
     store, found = dict(old), {}
     status = {"rss": [], "websites": [], "google_news": []}
     print("Fetcher v13.0 · mode:", MODE)
+    TRN.set_deadline(RUN_T0 + RUN_BUDGET + 120)               # v13.1: translation during the fetch is capped too
     print("Fetcher v13.0 · translation:", translator_name() or "NONE AVAILABLE")
 
     def take(items, translate_now=True):

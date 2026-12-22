@@ -205,6 +205,7 @@ def main():
         print("No data/signals.json - run feed_fetcher.py first"); return
     doc = json.loads(DATA.read_text(encoding="utf-8"))
     sigs = doc.get("signals", [])
+    tr.set_deadline(T0 + BUDGET + 60)                   # a throttled translator can never stall the step
     mark_statuses(sigs)
     now = datetime.now(timezone.utc)
     todo = [s for s in sigs if needs_work(s, now)]

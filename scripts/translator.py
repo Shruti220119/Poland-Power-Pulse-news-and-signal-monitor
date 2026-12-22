@@ -26,6 +26,15 @@ KEY = os.environ.get("AZURE_TRANSLATOR_KEY", "")
 REGION = os.environ.get("AZURE_TRANSLATOR_REGION", "")
 ORDER = [p.strip() for p in (os.environ.get("PPP_TRANSLATORS") or "azure,google,mymemory,lingva").split(",") if p.strip()]
 _DEAD = set()                                      # providers that failed hard in this run
+DEADLINE = [None]                                  # absolute time after which NO translation call is made (set by the caller)
+
+
+def set_deadline(ts):
+    DEADLINE[0] = ts
+
+
+def _late():
+    return DEADLINE[0] is not None and time.time() > DEADLINE[0]
 _STATS = {}
 
 
@@ -35,18 +44,21 @@ def _http(url, data=None, headers=None, timeout=25):
         return r.read().decode("utf-8", errors="replace")
 
 
-def _retry(fn, tries=3):
+def _retry(fn, tries=2):
+    """One retry with a short pause. A throttled provider (HTTP 429) is NOT waited for: the next provider is tried at once."""
     for i in range(tries):
+        if _late():
+            raise TimeoutError("translation time budget used up")
         try:
             return fn()
         except urllib.error.HTTPError as e:
-            if e.code in (400, 401, 403, 404) or i == tries - 1:
+            if e.code in (400, 401, 403, 404, 429) or i == tries - 1:
                 raise
-            time.sleep(2 * (i + 1) * (3 if e.code == 429 else 1))
+            time.sleep(2)
         except Exception:
             if i == tries - 1:
                 raise
-            time.sleep(2 * (i + 1))
+            time.sleep(2)
 
 
 # ── providers: each takes ONE text and returns the English text (or raises) ──
@@ -137,6 +149,8 @@ def _one(text):
     """Translate one text; providers are tried in order and every answer is verified."""
     last = None
     for p in usable_providers():
+        if _late():
+            return None
         try:
             out = " ".join(PROVIDERS[p](c) for c in _chunks(text)).strip() if len(text) > 1400 else PROVIDERS[p](text).strip()
         except ValueError:
@@ -144,9 +158,11 @@ def _one(text):
         except Exception as e:
             last = f"{p}: {str(e)[:60]}"
             _STATS[p + "_errors"] = _STATS.get(p + "_errors", 0) + 1
-            if _STATS[p + "_errors"] >= 4 and not _STATS.get(p + "_ok"):
+            _STATS[p + "_streak"] = _STATS.get(p + "_streak", 0) + 1
+            if _STATS[p + "_streak"] >= 3:                 # 3 failures in a row: stop using it for this run
                 _DEAD.add(p); print(f"  TRANSLATE: {p} switched off for this run ({last})")
             continue
+        _STATS[p + "_streak"] = 0
         if good(text, out):
             _STATS[p + "_ok"] = _STATS.get(p + "_ok", 0) + 1
             return out
@@ -156,7 +172,7 @@ def _one(text):
 
 def _batch_google(texts):
     """Many short headlines in ONE Google request (joined by newlines); falls back to one-by-one on a count mismatch."""
-    if "google" in _DEAD or "google" not in ORDER:
+    if "google" in _DEAD or "google" not in ORDER or _late():
         return None
     try:
         res = _google("\n".join(re.sub(r"\s+", " ", t).strip() for t in texts)).split("\n")
@@ -192,6 +208,8 @@ def translate(texts, batch=True):
                         out[i] = r; _STATS["google_ok"] = _STATS.get("google_ok", 0) + 1
             time.sleep(0.3)
     for i in idx:
+        if _late() or not usable_providers():
+            break
         if out[i] is None:
             out[i] = _one(texts[i])
     return out
