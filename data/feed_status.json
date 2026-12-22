@@ -1,30 +1,28 @@
 {
- "run_started_utc": "2026-12-22T01:01:45+00:00",
- "run_finished_utc": "2026-12-22T01:22:34+00:00",
+ "run_started_utc": "2026-12-22T01:35:24+00:00",
+ "run_finished_utc": "2026-12-22T01:55:58+00:00",
  "translation": "free Google endpoint",
  "scope_filter": "v12.3 strict monitoring scope",
- "items_with_article_summary": 3001,
+ "items_with_article_summary": 3004,
  "registry_sources": 224,
  "websites_read_directly": 174,
- "websites_ok": 154,
+ "websites_ok": 156,
  "websites_failed": [
   "BGK — Modernisation / Energy Transformation Fund",
   "Bloomberg",
   "Dentons",
   "ISBnews",
   "NFOŚiGW — National Fund for Environmental Protection",
-  "ORLEN",
   "PGE",
   "PGE Dystrybucja",
   "R.Power",
   "Reuters",
   "SeeNews",
-  "Stockwatch.pl",
   "TotalEnergies",
+  "Traders Union — Companies (EN)",
   "Utility Dive",
   "Ørsted",
   "CEEnergyNews",
-  "Baltic Wind",
   "Renewables Now",
   "offshoreWIND.biz",
   "Offshore Energy"
@@ -32,15 +30,13 @@
  "read_by_site_feed": 38,
  "read_by_news_page": 107,
  "google_news_safety_net": "on",
- "new_items_this_run": 4,
+ "new_items_this_run": 2,
  "new_item_ids": [
-  "live-678828b8ad",
-  "live-23354aa396",
-  "live-e9d8bd7f3a",
-  "live-208fd98998"
+  "live-1cd27639bb",
+  "live-9f43416a1c"
  ],
  "items_in_feed": 3431,
- "polish_items_waiting_for_translation": 2158,
+ "polish_items_waiting_for_translation": 2157,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -93,9 +89,9 @@
    "read": [
     "https://balticwind.eu/feed/"
    ],
-   "status": "error",
-   "error": "<urlopen error timed out>",
-   "items": 0
+   "status": "ok",
+   "items": 15,
+   "out_of_scope": 85
   },
   {
    "source": "Renewables Now",
@@ -268,7 +264,7 @@
     "https://www.atkinsrealis.com/en/media/events"
    ],
    "items": 0,
-   "links_on_page": 1876,
+   "links_on_page": 1878,
    "status": "ok"
   },
   {
@@ -664,10 +660,7 @@
     "https://energa-operator.pl/aktualnosci"
    ],
    "items": 0,
-   "links_on_page": 31,
-   "page_errors": [
-    "https://energa-operator.pl/komunikaty: Remote end closed connection without response"
-   ],
+   "links_on_page": 36,
    "status": "ok"
   },
   {
@@ -1295,11 +1288,8 @@
     "https://www.orlen.pl/pl"
    ],
    "items": 0,
-   "page_errors": [
-    "https://www.orlen.pl/pl: Remote end closed connection without response"
-   ],
-   "status": "error",
-   "error": "https://www.orlen.pl/pl: Remote end closed connection without response"
+   "links_on_page": 44,
+   "status": "ok"
   },
   {
    "source": "OSGE (ORLEN Synthos Green Energy)",
@@ -1825,16 +1815,11 @@
    "read": [
     "https://www.stockwatch.pl/",
     "https://www.stockwatch.pl/w-mediach/",
-    "https://www.stockwatch.pl/wiadomosci/najnowsze"
+    "https://www.stockwatch.pl/w-mediach/atende"
    ],
    "items": 0,
-   "page_errors": [
-    "https://www.stockwatch.pl/: <urlopen error timed out>",
-    "https://www.stockwatch.pl/w-mediach/: <urlopen error timed out>",
-    "https://www.stockwatch.pl/wiadomosci/najnowsze: <urlopen error timed out>"
-   ],
-   "status": "error",
-   "error": "https://www.stockwatch.pl/: <urlopen error timed out>; https://www.stockwatch.pl/w-mediach/: <urlopen error timed out>; https://www.stockwatch.pl/wiadomosci/najnowsze: <urlopen error timed out>"
+   "links_on_page": 155,
+   "status": "ok"
   },
   {
    "source": "StrefaInwestorow.pl (PAP Biznes)",
@@ -1949,8 +1934,12 @@
     "https://tradersunion.com/news/"
    ],
    "items": 0,
-   "links_on_page": 144,
-   "status": "ok"
+   "page_errors": [
+    "https://tradersunion.com/news/business-wealth/companies/: HTTP Error 403: Forbidden",
+    "https://tradersunion.com/news/: HTTP Error 403: Forbidden"
+   ],
+   "status": "error",
+   "error": "https://tradersunion.com/news/business-wealth/companies/: HTTP Error 403: Forbidden; https://tradersunion.com/news/: HTTP Error 403: Forbidden"
   },
   {
    "source": "Traders Union — Energy",
@@ -1961,7 +1950,7 @@
     "https://tradersunion.com/"
    ],
    "items": 0,
-   "links_on_page": 73,
+   "links_on_page": 72,
    "status": "ok"
   },
   {
@@ -2170,7 +2159,7 @@
     "https://tech.yahoo.com/news/"
    ],
    "items": 0,
-   "links_on_page": 184,
+   "links_on_page": 185,
    "status": "ok"
   },
   {
@@ -2215,7 +2204,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 32,
-   "only_found_here": 7
+   "only_found_here": 5
   },
   {
    "source": "pl-official2",
@@ -3553,7 +3542,7 @@
  "additional_sources": {
   "live_sources": 103,
   "checked_this_run": 101,
-  "with_at_least_one_ok_read": 52,
+  "with_at_least_one_ok_read": 51,
   "not_fetched": [
    {
     "source": "Sejm API — committees (Energy, Climate & State Assets)",
@@ -5423,9 +5412,10 @@
      "Google News search (additional source)",
      "news page"
     ],
-    "ok": 1,
-    "failed": 1,
+    "ok": 0,
+    "failed": 2,
     "errors": [
+     "https://tradersunion.com/news/business-wealth/companies/: HTTP Error 403: Forbidden; https://tradersunion.com/news/: HTTP Error 403: Forbidden",
      "time budget reached"
     ],
     "items_found_this_run": 0,
