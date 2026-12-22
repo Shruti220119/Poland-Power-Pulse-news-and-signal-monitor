@@ -1,9 +1,9 @@
 {
- "run_started_utc": "2026-12-22T03:14:41+00:00",
- "run_finished_utc": "2026-12-22T03:35:00+00:00",
+ "run_started_utc": "2026-12-22T03:48:22+00:00",
+ "run_finished_utc": "2026-12-22T04:09:47+00:00",
  "translation": "free Google endpoint",
  "scope_filter": "v12.3 strict monitoring scope",
- "items_with_article_summary": 2994,
+ "items_with_article_summary": 2996,
  "registry_sources": 224,
  "websites_read_directly": 174,
  "websites_ok": 156,
@@ -30,48 +30,23 @@
  "read_by_site_feed": 38,
  "read_by_news_page": 106,
  "google_news_safety_net": "on",
- "new_items_this_run": 37,
+ "new_items_this_run": 12,
  "new_item_ids": [
-  "live-ebb9d7a69b",
-  "live-a11f12c64c",
-  "live-b73f38d4b0",
-  "live-61d9d89f7a",
-  "live-ff98da9a0d",
-  "live-ff474d660c",
-  "live-e38938dbbd",
-  "live-da3f2c8f53",
-  "live-c50ab69a60",
-  "live-b2697e51bb",
-  "live-9e09f4dbd6",
-  "live-472382c2bd",
-  "live-18f520dba1",
-  "live-0676ef9b2a",
-  "live-d72b1cf231",
-  "live-9ea675045d",
-  "live-8db05a6c6c",
-  "live-82f82eccd4",
-  "live-437dceff88",
-  "live-270824e4dd",
-  "live-23354aa396",
-  "live-089e6d5d50",
-  "live-01ce537b68",
-  "live-e94797eeef",
-  "live-e1925f1bc6",
-  "live-b030b2d34a",
-  "live-e9d8bd7f3a",
-  "live-2fbc29660e",
-  "live-2d4f6eda02",
-  "live-ff04a45afd",
-  "live-208fd98998",
-  "live-bb45b54e3b",
-  "live-ab0800f184",
-  "live-a92929271c",
-  "live-9f43416a1c",
-  "live-80a2187a14",
-  "live-6dcffc24a2"
+  "live-fcbdbd8cc5",
+  "live-f51f9c64a3",
+  "live-444fcd95f1",
+  "live-0d9d41f577",
+  "live-8b27a9ad3a",
+  "live-7a2add9ddd",
+  "live-6e3f717f2f",
+  "live-1cd27639bb",
+  "live-c21946d666",
+  "live-97599a8903",
+  "live-820ed93ac9",
+  "live-d40e6c2110"
  ],
- "items_in_feed": 3442,
- "polish_items_waiting_for_translation": 2150,
+ "items_in_feed": 3423,
+ "polish_items_waiting_for_translation": 2141,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -1572,7 +1547,7 @@
     "https://www.pse.pl/aktualnosci-rynku-mocy"
    ],
    "items": 0,
-   "links_on_page": 88,
+   "links_on_page": 72,
    "status": "ok"
   },
   {
@@ -1781,7 +1756,7 @@
    "read": [
     "https://www.rp.pl/rss_main"
    ],
-   "items": 1,
+   "items": 0,
    "status": "ok"
   },
   {
@@ -1978,7 +1953,7 @@
     "https://tradersunion.com/"
    ],
    "items": 0,
-   "links_on_page": 73,
+   "links_on_page": 71,
    "status": "ok"
   },
   {
@@ -2230,9 +2205,9 @@
    "source": "pl-official",
    "checked": true,
    "method": "Google News safety net",
-   "status": "ok",
-   "items": 33,
-   "only_found_here": 14
+   "status": "skipped",
+   "error": "time budget reached",
+   "items": 0
   },
   {
    "source": "pl-official2",
@@ -3389,9 +3364,9 @@
    "source": "Scope search [pl] (\"rynek mocy\" OR \"aukcja mocy\" OR \"Prawo energetyc",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "ok",
-   "items": 5,
-   "out_of_scope": 0
+   "status": "error",
+   "error": "HTTP Error 429: Too Many Requests",
+   "items": 0
   },
   {
    "source": "Scope search [pl] (URE OR taryfa OR \"ceny energii\" OR \"zamrożenie ce",
@@ -3551,7 +3526,7 @@
   "2023": 167,
   "2024": 796,
   "2025": 973,
-  "2026": 1506
+  "2026": 1487
  },
  "not_monitored": [
   {
@@ -4427,7 +4402,7 @@
      "time budget reached"
     ],
     "items_found_this_run": 0,
-    "items_in_feed_under_this_name": 58,
+    "items_in_feed_under_this_name": 57,
     "note": ""
    },
    {
@@ -4464,7 +4439,7 @@
      "time budget reached"
     ],
     "items_found_this_run": 0,
-    "items_in_feed_under_this_name": 95,
+    "items_in_feed_under_this_name": 94,
     "note": ""
    },
    {
@@ -4518,7 +4493,7 @@
     "errors": [
      "time budget reached"
     ],
-    "items_found_this_run": 1,
+    "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
     "note": ""
    },
