@@ -108,10 +108,19 @@ def _json_items(txt):
     return json.loads(txt[a:b + 1]).get("items", []) if a >= 0 and b > a else []
 
 
+class Empty(Exception):
+    """The server answered, but not with JSON (empty body, HTML page, proxy message)."""
+
+
 def _post(url, headers, body, timeout=120):
     req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers)
     with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.loads(r.read().decode("utf-8", "replace"))
+        raw = r.read().decode("utf-8", "replace")
+        status = r.status
+    try:
+        return json.loads(raw)
+    except json.JSONDecodeError:
+        raise Empty(f"HTTP {status}, body {len(raw)} chars: {raw[:160]!r}")
 
 
 def _anthropic(system, payload):
@@ -130,23 +139,51 @@ def _anthropic(system, payload):
                 raise Stop(f"Anthropic API: {info}")
             wait = min(int(e.headers.get("retry-after") or 10 * (attempt + 1)), 60) if e.code in (429, 529, 503, 500) else 10
             print(f"  anthropic HTTP {e.code} - retry in {wait}s"); time.sleep(wait)
-        except (json.JSONDecodeError, KeyError) as e:
+        except (json.JSONDecodeError, KeyError, Empty) as e:
             print(f"  anthropic: unreadable answer ({str(e)[:50]}) - batch skipped"); return ANTHROPIC_MODEL, []
         except Exception as e:
             print(f"  anthropic: network error {str(e)[:60]} - retry"); time.sleep(10)
     return ANTHROPIC_MODEL, []
 
 
+GH_ENDPOINTS = [GH_ENDPOINT] + [e for e in ("https://models.github.ai/inference/chat/completions",
+                                              "https://models.inference.ai.azure.com/chat/completions") if e != GH_ENDPOINT]
+_GH = {"ep": 0, "json_mode": True, "empty": 0}
+
+
+def _gh_headers():
+    return {"Authorization": f"Bearer {GH_TOKEN}", "Content-Type": "application/json",
+            "Accept": "application/vnd.github+json, application/json", "X-GitHub-Api-Version": "2022-11-28"}
+
+
 def _github(system, payload):
     while GH_MODELS:
         model = GH_MODELS[0]
-        body = {"model": model, "temperature": 0.2, "max_tokens": 3500, "response_format": {"type": "json_object"},
+        body = {"model": model, "temperature": 0.2, "max_tokens": 3500,
                 "messages": [{"role": "system", "content": system},
                              {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}]}
+        if _GH["json_mode"]:
+            body["response_format"] = {"type": "json_object"}
         try:
-            out = _post(GH_ENDPOINT, {"Authorization": f"Bearer {GH_TOKEN}", "Content-Type": "application/json",
-                                      "Accept": "application/json"}, body, 90)
-            return model, _json_items(out["choices"][0]["message"]["content"])
+            out = _post(GH_ENDPOINTS[_GH["ep"]], _gh_headers(), body, 90)
+            txt = (out.get("choices") or [{}])[0].get("message", {}).get("content") or ""
+            if not txt.strip():
+                raise Empty(f"JSON answer without text: {json.dumps(out)[:160]}")
+            _GH["empty"] = 0
+            return model, _json_items(txt)
+        except Empty as e:
+            _GH["empty"] += 1
+            print(f"  {model}: empty/unreadable reply ({e})")
+            # change one thing at a time: first drop JSON mode, then try the other endpoint
+            if _GH["empty"] == 2 and _GH["json_mode"]:
+                _GH["json_mode"] = False; print("  -> retrying without JSON mode")
+            elif _GH["empty"] == 4 and _GH["ep"] + 1 < len(GH_ENDPOINTS):
+                _GH["ep"] += 1; print(f"  -> switching endpoint to {GH_ENDPOINTS[_GH['ep']]}")
+            elif _GH["empty"] >= 6:
+                raise Stop("GitHub Models keeps returning empty answers - stopping instead of wasting the run. "
+                           "Check the lines above, or add ANTHROPIC_API_KEY.")
+            time.sleep(3)
+            return model, []
         except urllib.error.HTTPError as e:
             info = e.read().decode("utf-8", "replace")[:200]
             if e.code in (401, 403) and "rate" not in info.lower():
@@ -157,7 +194,10 @@ def _github(system, payload):
                     print(f"  {model}: daily limit reached - switching model"); GH_MODELS.pop(0); continue
                 print(f"  {model}: busy, waiting {wait}s"); time.sleep(min(wait, 90)); continue
             if e.code in (400, 404, 422):
-                print(f"  {model}: not usable ({e.code}) - switching model"); GH_MODELS.pop(0); continue
+                print(f"  {model}: HTTP {e.code} {info[:120]!r}")
+                if e.code == 400 and _GH["json_mode"]:
+                    _GH["json_mode"] = False; print("  -> retrying without JSON mode"); continue
+                print(f"  {model}: not usable - switching model"); GH_MODELS.pop(0); continue
             print(f"  {model}: HTTP {e.code} - retry in 20s"); time.sleep(20)
         except (json.JSONDecodeError, KeyError) as e:
             print(f"  {model}: unreadable answer ({str(e)[:50]}) - batch skipped"); return model, []
