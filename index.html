@@ -1854,7 +1854,21 @@ document.addEventListener('keydown', e=>{ if(e.key==='Escape') nl('srcOverlay').
         if (source === 'live') lsSet(sj);
         SEED.forEach(x => { delete x._k; }); window.__resetDF && window.__resetDF();   /* v87: a refresh must give the same result as a fresh page load */
         const ids = new Set(SEED.map(x => x.id));
-        const live = (sj.signals || []).filter(x => x && x.id && !ids.has(x.id)).map(x => (x.lang === 'pl' && !x.translated) ? Object.assign(x, {tr_pending: true}) : x).map(x => (window.groundItem || (y => y))(normalise({...x, auto: true})));
+        /* v13: STRICT GATE. A live item is shown only when it is (1) inside the monitoring scope - verified by the rules or the AI
+           judge (scope_status "keep"; "unsure" waits for the AI, "out" is never shown), (2) in English - Polish items without a verified
+           translation are held back instead of being shown in Polish, and (3) has a real summary (summary_status "ready"/"thin"); items
+           that are still waiting for their summary are shown for 14 days only, then held back until the summary exists. */
+        const hid = {scope: 0, translation: 0, summary: 0};
+        const liveGate = x => {
+          if (x.scope_status !== 'keep') { hid.scope++; return false; }
+          if (x.lang === 'pl' && !x.translated) { hid.translation++; return false; }
+          const st = x.summary_status;
+          if (st === 'ready' || st === 'thin') return true;
+          if (st === 'pending' && (Date.now() - Date.parse(x.date)) < 14 * 864e5) return true;
+          hid.summary++; return false;
+        };
+        const live = (sj.signals || []).filter(x => x && x.id && !ids.has(x.id)).filter(liveGate).map(x => (window.groundItem || (y => y))(normalise({...x, auto: true})));
+        window.__feedHidden = hid;
         SIGNALS = SEED.concat(live);
         const ts = sj.updated || sj.generated;
         lastUpdate = ts ? new Date(ts) : new Date();
@@ -5012,6 +5026,7 @@ a.nx-hl:hover{text-decoration:underline;color:var(--purple)}
 .nx-panel{border-left:3px solid var(--purple);padding:10px 14px 4px;margin-left:16px;max-width:980px}
 .nx-lab{display:block;font-size:9px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--mute);margin:0 0 3px}
 .nx-sum{font-size:12.5px;line-height:1.6;color:#2f2836;margin:0 0 10px}
+.nx-note{font-size:11px;line-height:1.45;color:var(--dim);margin:-4px 0 8px;font-style:italic}.nx-note a{color:var(--purple)}
 .nx-orig{font-size:12px;line-height:1.45;color:var(--ink);margin:0 0 8px}
 .nx-orig i{font-style:normal;color:var(--dim)}
 .nx-flag{display:inline-block;font-size:10px;font-weight:700;color:#9a5b00;background:#fff6e5;border:1px solid #f2d9a6;border-radius:10px;padding:1px 8px;margin:0 0 8px}
@@ -5269,7 +5284,9 @@ a.nx-hl:hover{text-decoration:underline;color:var(--purple)}
   function summaryOf(s){
     let txt = cleanTxt(s.summary || ''), flag = s.summary_status === 'needs_review' || s.summary_method === 'excerpt';
     if (s.auto && !s.summary_method) flag = true;                                  /* live item not yet summarised by the enrichment step */
-    if (wc(txt) < 25) { const ex = cleanTxt(s.summary_rss || s.source_text || ''); if (wc(ex) > wc(txt)) txt = ex; flag = true; }
+    const plLike = x => ((String(x).match(/[ąćęłńóśźż]/gi) || []).length / Math.max(1, String(x).length)) > 0.012;   /* v13: Polish text is never shown as an English summary */
+    if (s.auto && plLike(txt)) txt = '';
+    if (wc(txt) < 25 && !(s.auto && s.summary_status)) { const ex = cleanTxt(s.summary_rss || s.source_text || ''); if (wc(ex) > wc(txt) && !(s.auto && plLike(ex))) txt = ex; flag = true; }
     const ss = splitS(txt);
     if (ss.length > 1 && jac(ss[0], s.src_title || s.title) > 0.75) { const rest = ss.slice(1).join(' '); if (wc(rest) >= 25) txt = rest; }
     if (wc(txt) > 120) { let out = [], n = 0; for (const x of splitS(txt)) { if (n + wc(x) > 110 && n >= 60) break; out.push(x); n += wc(x); } txt = out.join(' '); }
@@ -5496,14 +5513,16 @@ a.nx-hl:hover{text-decoration:underline;color:var(--purple)}
         <td class="ns">${esc(s.publisher)}</td></tr>
         <tr class="nx-row nx-inline" id="${id}-p"><td colspan="3"><div class="nx-panel" role="region" aria-labelledby="${id}-b">
           <p class="nx-sum">${sm.text ? acrHtml(sm.text, seen) : 'Summary is being prepared from the original article and will appear after the next update.'}</p>
-          <span class="nx-lab">Original headline</span><p class="nx-orig" lang="${pl ? 'pl' : 'en'}">${acrHtml(s.src_title || s.title, seen)} <i>— ${esc(s.publisher)}, ${fmtDate(s.date)}</i></p>
-          ${pl ? `<span class="nx-lab">English translation</span><p class="nx-orig" lang="en">${acrHtml(s.src_en, seen)}</p>` : ''}
-          <div class="nx-acts"><a class="nx-open" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Open original source ↗</a>
+          ${s.summary_status === 'thin' ? `<p class="nx-note">Based on the publisher’s preview text (full article behind a subscription or not readable automatically) — open the source for the complete story.</p>` : ''}
+          ${s.source_via === 'alternate-source' && s.alt_url ? `<p class="nx-note">Summarised from another publisher’s report of the same story: <a href="${esc(s.alt_url)}" target="_blank" rel="noopener noreferrer">${esc(host(s.alt_url))} ↗</a></p>` : ''}
+          <span class="nx-lab">Original headline${pl ? ' (Polish)' : ''}</span><p class="nx-orig" lang="${pl ? 'pl' : 'en'}">${acrHtml(s.src_title || s.title, seen)} <i>— ${esc(s.publisher)}, ${fmtDate(s.date)}</i></p>
+          ${pl ? `<span class="nx-lab">English translation of the original headline</span><p class="nx-orig" lang="en">${acrHtml(s.src_en, seen)}</p>` : ''}
+          <div class="nx-acts"><a class="nx-open" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Source: ${esc(s.publisher)} — open original ↗</a>
             ${pids.length ? `<span class="nx-pj">Project timeline: ${pids.map(p => `<button type="button" class="pj-link" data-pj="${esc(p)}">${esc(PROJ[p].name)} →</button>`).join('')}</span>` : ''}
             ${more.length ? `<span class="nx-also">Also: ${more.slice(0, 5).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)} ↗</a>`).join('')}</span>` : ''}</div>
         </div></td></tr>`;
     }).join('');
-    $('#view').innerHTML = `<div class="ntable panel"><p class="nx-disc">${window.__POLMODE ? '<b>Policies &amp; Regulation</b> — laws, acts, regulations, consultations, tariffs, auctions/support schemes and regulator decisions. ' : ''}${window.__POLMODE ? '' : 'Policy and regulatory news is listed separately under <b>Policies &amp; Regulation</b>. '}Each headline is shown with its summary. Click a headline to open the original source. Headlines and summaries are written for clarity; the original source remains authoritative.</p>
+    $('#view').innerHTML = `<div class="ntable panel"><p class="nx-disc">${window.__POLMODE ? '<b>Policies &amp; Regulation</b> — laws, acts, regulations, consultations, tariffs, auctions/support schemes and regulator decisions. ' : ''}${window.__POLMODE ? '' : 'Policy and regulatory news is listed separately under <b>Policies &amp; Regulation</b>. '}Each headline is shown with its summary, the original headline and a link to the source. Headlines and summaries are written for clarity; the original source remains authoritative.${(() => { const h = window.__feedHidden; if (!h || !(h.scope + h.translation + h.summary)) return ''; return ' <i>Held back until verified: ' + [h.scope && h.scope.toLocaleString('en-GB') + ' awaiting the Poland / monitoring-scope check', h.translation && h.translation.toLocaleString('en-GB') + ' awaiting translation', h.summary && h.summary.toLocaleString('en-GB') + ' awaiting a summary'].filter(Boolean).join(' · ') + '.</i>'; })()}</p>
       <table class="nx-table"><thead><tr><th style="width:120px">Date</th><th>Headline</th><th style="width:200px">Source</th></tr></thead><tbody>${rows}</tbody></table>${more ? `<div class="nx-more"><button type="button" data-nxmore>Show ${Math.min(300, more)} more</button><span>${list.length.toLocaleString('en-GB')} items · showing ${LIM.toLocaleString('en-GB')}</span></div>` : ''}</div>`;
   };
   function setNews(btn, open){
