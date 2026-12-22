@@ -48,19 +48,19 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
-      - name: Check repository layout and fetcher version
+      - name: Check repository layout and run the offline self-test
         run: |
           missing=0
-          for f in scripts/feed_fetcher.py scripts/enrich_signals.py config/additional_feed_sources.json index.html; do
-            if [ ! -f "$f" ]; then echo "::error::Missing $f — upload it to this exact folder"; missing=1; fi
+          for f in scripts/feed_fetcher.py scripts/enrich_signals.py scripts/ai_rewrite.py scripts/scope.py scripts/translator.py scripts/article_reader.py config/additional_feed_sources.json index.html; do
+            if [ ! -f "$f" ]; then echo "::error::Missing $f - upload it to this exact folder"; missing=1; fi
           done
           mkdir -p data
-          head -1 scripts/feed_fetcher.py
-          if ! grep -q "NOT_POWER" scripts/feed_fetcher.py; then
-            echo "::error::scripts/feed_fetcher.py is an OLD version (no strict scope / translation) - upload fetcher v12.3."; missing=1
+          if ! grep -q "v13" scripts/feed_fetcher.py; then
+            echo "::error::scripts/feed_fetcher.py is an OLD version - upload fetcher v13.0."; missing=1
           fi
-          if ! grep -q "make_summary" scripts/enrich_signals.py; then
-            echo "::warning::scripts/enrich_signals.py is an OLD version - summaries will not be written. Upload enrich_signals v2.0."
+          if [ "$missing" = "0" ] && [ -d tests ]; then
+            # 28 offline checks: scope rules, translation fallbacks, paywall ladder, AI validation. A damaged upload fails here, not in production.
+            python -m unittest discover -s tests > "$RUNNER_TEMP/selftest.log" 2>&1 || { tail -40 "$RUNNER_TEMP/selftest.log"; echo "::error::Self-test failed - a script was damaged or is an old version"; missing=1; }
           fi
           exit $missing
       - name: Fetch sources (existing + additional)
@@ -105,7 +105,9 @@ jobs:
           print("History: next month to collect", b.get("next_month"), "· complete:", b.get("complete"), "· months this run:", b.get("windows_this_run"), "· items this run:", b.get("items"))
           print("Items by year:", s.get("items_by_year"))
           sg = sig.get("signals", [])
-          print("Items with an article summary:", sum(1 for x in sg if x.get("summary_method") == "article"), "/", len(sg), "· Polish items still untranslated:", sum(1 for x in sg if x.get("lang") == "pl" and not x.get("translated")))
+          cnt = lambda k, v: sum(1 for x in sg if x.get(k) == v)
+          print("Scope status:", {v: cnt("scope_status", v) for v in ("keep", "unsure")}, "· summary status:", {v: cnt("summary_status", v) for v in ("ready", "thin", "pending", "unavailable")})
+          print("Polish items still untranslated:", sum(1 for x in sg if x.get("lang") == "pl" and not x.get("translated")), "· article text found via:", {v: cnt("source_via", v) for v in ("publisher", "amp", "archive", "alternate-source", "teaser")})
           PY
       - name: Commit updated data
         id: commit

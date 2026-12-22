@@ -31,7 +31,9 @@ jobs:
           python-version: "3.11"
       - name: Write AI headlines and summaries from the original articles
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # recommended: Claude writes the headlines/summaries (no daily cap)
+          PPP_ANTHROPIC_MODEL: ${{ vars.PPP_ANTHROPIC_MODEL }}  # optional, default claude-haiku-5-5
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}             # fallback: GitHub Models (free tier, small daily quota)
           PPP_AI_MINUTES: ${{ github.event.inputs.minutes || '25' }}
         run: python scripts/ai_rewrite.py
       - name: Save
