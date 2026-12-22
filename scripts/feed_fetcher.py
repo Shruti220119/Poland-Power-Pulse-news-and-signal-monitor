@@ -1,4 +1,12 @@
 """Poland Power Pulse feed fetcher
+v13.0 (18 Dec 2026): ONE SCOPE DEFINITION + VERIFIED TRANSLATION + NO FILLER SUMMARIES
+  - Scope: scripts/scope.py is the single test (Poland AND a concrete power-sector topic). It is applied to every new
+    item and to EVERY stored item on every run, and items the AI step judged irrelevant (data/ai_rewrites.json ->
+    _excluded) are never re-added. Items the rules cannot decide are kept as scope_status = "unsure" and stay hidden
+    in the dashboard until the AI step confirms them.
+  - Translation: scripts/translator.py (Azure -> Google -> MyMemory -> Lingva); an item is marked translated only when
+    the result is verified English. Polish text is never left in the English fields.
+  - Summaries: enrich_signals.py v3 / ai_rewrite.py v2 own them; the fetcher only carries their results over.
 v12.3 (18 Dec 2026): STRICT MONITORING SCOPE + FAST TRANSLATION
   - Scope: a headline is kept only if it is about the power sector (CORE) and is not CSR / sponsorship / sport /
     tourism / culture / salt mines / consumer advice / opinion & interviews / job ads / transport / non-power
@@ -73,7 +81,7 @@ Guardrails
   4. Coverage - the log and feed_status.json list every source and what it returned.
   5. Enrichment - fields written by scripts/enrich_signals.py are carried over between runs.
 Optional translation of Polish items: GitHub secrets AZURE_TRANSLATOR_KEY / AZURE_TRANSLATOR_REGION."""
-import json, os, re, time, hashlib, html, urllib.request, xml.etree.ElementTree as ET
+import json, os, re, sys, time, hashlib, html, urllib.request, xml.etree.ElementTree as ET
 from datetime import datetime, timezone, date
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -83,6 +91,10 @@ OUT = Path(__file__).resolve().parent.parent / "data" / "signals.json"
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) PolandPowerPulse/10.0 (news monitor)",   # v9
       "Accept": "text/html,application/xhtml+xml,application/rss+xml,application/atom+xml,application/xml;q=0.9,*/*;q=0.8",
       "Accept-Language": "pl,en;q=0.8"}
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import scope as SC                                   # v13: the one shared scope test
+import translator as TRN                             # v13: verified Polish -> English
+EXCLUDED_FILE = OUT.parent / "ai_rewrites.json"      # v13: items the AI judged irrelevant (never re-added)
 STATUS = OUT.parent / "feed_status.json"        # v9: per-run proof of what was checked
 WATCH = OUT.parent / "site_watch.json"          # v9: discovered feeds/news pages + links already seen
 USE_GOOGLE_NEWS = True                          # v9: safety net only - every site is read directly first
@@ -105,7 +117,10 @@ REDISCOVER_HOURS = 24                           # v9: how often a site's feed / 
 # so without this list the enrichment was thrown away and had to be redone on every run.
 ENRICH_KEYS = ("source_text", "change_src", "capacity_text", "capacity_src",
                "delay_text", "delay_src", "enriched_at", "history",
-               "summary_method", "summary_src", "sum_tries", "article_url")       # v12.2
+               "summary_method", "summary_src", "sum_tries", "article_url",       # v12.2
+               "source_basis", "source_via", "source_text_full", "alt_url", "paywalled", "facts_done",       # v13
+               "summary_status", "summary_ai", "display_title", "scope_status", "scope_by", "scope_why",
+               "scope_sections_ai")
 
 # ── A. DIRECT RSS FEEDS ─────────────────────────────────────────────────────
 FEEDS = {
@@ -681,105 +696,13 @@ def source_rank(item):
 TR_KEY, TR_REGION = os.environ.get("AZURE_TRANSLATOR_KEY", ""), os.environ.get("AZURE_TRANSLATOR_REGION", "")
 
 
-FREE_TR = (os.environ.get("PPP_FREE_TRANSLATE") or "on").lower() not in ("off", "0", "no", "false")   # v12.2
-_AZURE_OK = [bool(TR_KEY)]
-
-
 def translator_name():
-    return "Azure AI Translator" if _AZURE_OK[0] else ("free Google endpoint" if FREE_TR else "")
-
-
-def _azure(texts):
-    if not _AZURE_OK[0]:
-        return None
-    try:
-        req = urllib.request.Request(
-            "https://api.cognitive.microsofttranslator.com/translate?api-version=3.0&from=pl&to=en",
-            data=json.dumps([{"Text": t} for t in texts]).encode(),
-            headers={"Ocp-Apim-Subscription-Key": TR_KEY, "Ocp-Apim-Subscription-Region": TR_REGION,
-                     "Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=25) as r:
-            return [x["translations"][0]["text"] for x in json.loads(r.read())]
-    except Exception as e:
-        print(f"  AZURE TRANSLATE failed ({str(e)[:60]}) - using the free translator for the rest of this run")
-        _AZURE_OK[0] = False
-        return None
-
-
-def _free_one(text):
-    """v12.2: free Google Translate web endpoint (no key). Long text is sent in sentence chunks."""
-    parts, cur = [], ""
-    for sent in re.split(r"(?<=[.!?])\s+", text) or [text]:
-        if cur and len(cur) + len(sent) > 1400:
-            parts.append(cur); cur = sent
-        else:
-            cur = (cur + " " + sent).strip()
-    if cur:
-        parts.append(cur)
-    out = []
-    for chunk in parts:
-        req = urllib.request.Request("https://translate.googleapis.com/translate_a/single?client=gtx&sl=pl&tl=en&dt=t&q="
-                                     + quote(chunk), headers=UA)
-        with urllib.request.urlopen(req, timeout=20) as r:
-            data = json.loads(r.read().decode("utf-8", errors="replace"))
-        out.append("".join(seg[0] for seg in (data[0] or []) if seg and seg[0]))
-        time.sleep(0.15)
-    return " ".join(out).strip()
-
-
-def _free_post(text):
-    """v12.3: one POST call (no URL-length limit); retries on HTTP 429 / network errors."""
-    body = urlencode({"q": text}).encode()
-    for attempt in range(4):
-        try:
-            req = urllib.request.Request("https://translate.googleapis.com/translate_a/single?client=gtx&sl=pl&tl=en&dt=t",
-                                         data=body, headers={**UA, "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"})
-            with urllib.request.urlopen(req, timeout=25) as r:
-                data = json.loads(r.read().decode("utf-8", errors="replace"))
-            return "".join(seg[0] for seg in (data[0] or []) if seg and seg[0])
-        except Exception as e:
-            if attempt == 3:
-                raise
-            time.sleep(2 * (attempt + 1))
-    return ""
-
-
-def _free_batch(texts):
-    """v12.3: many short texts in ONE request (joined by new lines) - ~20x faster than one call per text.
-       Falls back to one call per text when the line count does not come back unchanged."""
-    out = [""] * len(texts)
-    idx = [i for i, t in enumerate(texts) if (t or "").strip() and t != "-"]
-    i = 0
-    while i < len(idx):
-        group, size = [], 0
-        while i < len(idx) and (not group or size + len(texts[idx[i]]) < 3500):
-            group.append(idx[i]); size += len(texts[idx[i]]) + 1; i += 1
-        clean_lines = [re.sub(r"\s+", " ", texts[k]).strip() for k in group]
-        res = _free_post("\n".join(clean_lines)).split("\n")
-        if len(res) == len(group):
-            for k, r in zip(group, res):
-                out[k] = r.strip()
-        else:
-            for k in group:
-                out[k] = _free_one(texts[k])
-        time.sleep(0.3)
-    return out
+    return TRN.name()
 
 
 def translate(texts):
-    if not texts:
-        return None
-    res = _azure(texts)
-    if res:
-        return res
-    if not FREE_TR:
-        return None
-    try:
-        res = _free_batch(texts)
-        return [r or (t if t == "-" else "") for r, t in zip(res, texts)]
-    except Exception as e:
-        print(f"  FREE TRANSLATE failed: {str(e)[:80]}")
-        return None
+    """v13: verified Polish -> English (see translator.py). A text that could not be translated reliably comes back as None."""
+    return TRN.translate(texts)
 
 
 # ── 4. DUPLICATE DETECTION ──────────────────────────────────────────────────
@@ -1006,15 +929,10 @@ def fetch(name, url, google=False, polish_feed=False, min_date=COVERAGE_START, a
         if not (title and link and date_) or date_ < min_date:
             continue
         hay = f"{title} {desc}"
-        if not is_poland(title, desc, lang):              # v11.1: Poland-only guard (Polish sources included)
+        verdict, why = SC.judge(title, "", desc, lang, publisher)      # v13: Poland AND a power-sector topic
+        if verdict == "drop":
             dropped += 1
-            print(f"  NOT-POLAND ({publisher}): {title[:90]}")
-            continue
-        if not (POWER.search(hay) or IN_SCOPE.search(title)):
-            continue
-        if not in_scope(title):
-            dropped += 1
-            print(f"  OUT-OF-SCOPE ({publisher}): {title[:90]}")
+            print(f"  OUT-OF-SCOPE ({publisher}): {title[:80]} [{why}]")
             continue
         cos = [k for k, rx in COS.items() if re.search(rx, hay, re.I)] or ["ALL"]
         item = {
@@ -1029,12 +947,14 @@ def fetch(name, url, google=False, polish_feed=False, min_date=COVERAGE_START, a
         if is_paid(item):
             item["links"][0]["label"] += " · subscription required"
         item["priority"], item["scope_sections"] = scope_tags(title, item["summary"])   # v11
+        item["scope_status"], item["scope_by"], item["scope_why"] = verdict, "rule", why      # v13
         out.append(item)
     return out, dropped
 
 
 def add_translation(item, old, now=True):
-    """now=False (v12.1, history items): no translator call here - translate_pending() does it in batches."""
+    """now=False (history items): no translator call here - translate_pending() does it in batches.
+       v13: a Polish item is marked translated only when the translation is verified English."""
     if item["lang"] != "pl":
         item["change"] = change_line(item["title"], item["summary"])
         return item
@@ -1044,18 +964,20 @@ def add_translation(item, old, now=True):
             if k in prev:
                 item[k] = prev[k]
         return item
-    res = translate([item["title"], item["summary"]] if item["summary"] else [item["title"]]) if now else None
-    if res:
-        item["title_pl"], item["title"] = item["title"], res[0]   # Polish headline kept in title_pl
-        if item["summary"]:
-            item["summary_pl"], item["summary"] = item["summary"], res[1]
+    if item["summary"]:
+        item["summary_pl"], item["summary"] = item["summary"], ""      # Polish snippet never sits in the English field
+    res = translate([item["title"]] + ([item["summary_pl"]] if item.get("summary_pl") else [])) if now else None
+    if res and res[0]:
+        item["title_pl"], item["title"] = item["title"], res[0]       # Polish headline kept in title_pl
         item["translated"] = True
-    item["change"] = change_line(item["title"], item["summary"])
+        if item.get("summary_pl") and len(res) > 1 and res[1]:
+            item["summary"] = res[1]
+    item["change"] = change_line(item["title"], item["summary"]) if item.get("translated") else item["title"]
     return item
 
 
 def keep_enrichment(item, old):
-    """v7: carry over everything enrich_signals.py wrote for this item on an earlier run."""
+    """v7/v13: carry over everything enrich_signals.py and ai_rewrite.py wrote for this item on an earlier run."""
     prev = old.get(item["id"])
     if not prev:
         return item
@@ -1064,11 +986,11 @@ def keep_enrichment(item, old):
             item[k] = prev[k]
     if prev.get("change_src") and prev.get("change"):       # article-based "what changed" wins over the RSS line
         item["change"] = prev["change"]
-    if prev.get("summary_method") == "article":             # v12.2: article summary + translation survive the refresh
-        for k in ("summary", "summary_pl", "title", "title_pl", "translated"):
+    if prev.get("summary_method") in ("article", "ai", "extract", "alternate-source") or prev.get("translated"):
+        for k in ("summary", "summary_pl", "title", "title_pl", "translated"):   # summary + translation survive the refresh
             if k in prev:
                 item[k] = prev[k]
-    if prev.get("article_url") and item.get("links"):       # v12.2: publisher link instead of the Google redirect
+    if prev.get("article_url") and item.get("links"):       # publisher link instead of the Google redirect
         item["links"][0]["url"] = prev["article_url"]
     return item
 
@@ -1173,9 +1095,7 @@ def home_url(site):
 
 def keep_headline(t, lang):
     """Same relevance test the feeds use: about Poland, power-sector, in scope."""
-    if not (is_poland(t, "", lang) and (POWER.search(t) or IN_SCOPE.search(t))):   # v11.1
-        return False
-    return in_scope(t)
+    return SC.judge(t, "", "", lang)[0] != "drop"        # v13: shared scope test
 
 
 def read_site(src, state, now):
@@ -1456,8 +1376,9 @@ def scope_searches(take, status):
 
 
 def translate_pending(store):
-    """v12.2: Polish items saved without a translation are translated here (end of every run, own time budget)."""
+    """Polish items without a verified translation are translated here (end of every run, own time budget)."""
     if not translator_name():
+        print("WARN No translation provider available - Polish items stay hidden until one works")
         return 0
     t0 = time.time()
     deadline = min(t0 + TRANSLATE_BUDGET, RUN_T0 + STEP_LIMIT)
@@ -1472,18 +1393,16 @@ def translate_pending(store):
         heads = translate([x["title"] for x in chunk])
         if not heads:
             break
-        sums = translate([x.get("summary") or "-" for x in chunk]) or [None] * len(chunk)
-        for x, h, sm in zip(chunk, heads, sums):
+        for x, h in zip(chunk, heads):
             if not h:
                 continue
             x["title_pl"], x["title"], x["translated"] = x["title"], h, True
-            if sm and x.get("summary") and sm != "-":
-                x["summary_pl"], x["summary"] = x["summary"], sm
+            x.pop("tr_pending", None)
             if not x.get("change_src"):
                 x["change"] = change_line(x["title"], x.get("summary", ""))
             done += 1
     left = sum(1 for s in store.values() if s.get("lang") == "pl" and not s.get("translated"))
-    print(f"OK   Translated {done} waiting Polish items ({translator_name()}) · {left} still waiting")
+    print(f"OK   Translated {done} waiting Polish items ({translator_name()}) · {left} still waiting · stats {TRN.stats()}")
     return done
 
 
@@ -1503,8 +1422,8 @@ def main():
     state.setdefault("sites", {}); state.setdefault("pages", {})
     store, found = dict(old), {}
     status = {"rss": [], "websites": [], "google_news": []}
-    print("Fetcher v12.3 · mode:", MODE)
-    print("Fetcher v12.3 · translation:", translator_name() or "OFF (no AZURE_TRANSLATOR_KEY and PPP_FREE_TRANSLATE=off)")
+    print("Fetcher v13.0 · mode:", MODE)
+    print("Fetcher v13.0 · translation:", translator_name() or "NONE AVAILABLE")
 
     def take(items, translate_now=True):
         for s in items:
@@ -1590,13 +1509,25 @@ def main():
     # v12.2: translate Polish items still waiting (history items + earlier failures) - every run, own time budget
     translate_pending(store)
 
-    kept = [s for s in store.values() if in_scope(s.get("title_pl") or s.get("title", ""))
-            and not (s.get("title_pl") and NOT_POWER.search(s.get("title", "")))      # v12.3: English headline too
-            and is_poland(s.get("title_pl") or s.get("title", ""), s.get("summary", ""), s.get("lang", "en"))
-            and (not s.get("title_pl") or is_poland(s.get("title", ""), s.get("summary", ""), "pl"))]   # v11.1
+    excluded = set()                                           # v13: ids the AI step judged irrelevant
+    try:
+        excluded = set((json.loads(EXCLUDED_FILE.read_text(encoding="utf-8")).get("_excluded") or {}).keys())
+    except Exception:
+        pass
+    kept = []
+    for s in store.values():
+        if s["id"] in excluded:
+            continue
+        if s.get("scope_by") == "ai" and s.get("scope_status") == "keep":      # the AI already confirmed this one
+            kept.append(s); continue
+        v, why = SC.judge_item(s)                                              # v13: same test on every stored item
+        if v == "drop":
+            continue
+        s["scope_status"], s["scope_by"], s["scope_why"] = v, "rule", why
+        kept.append(s)
     for s in kept:
-        if s.get("summary_method") != "article":                # v12.2: article summaries are kept whole
-            s["summary"] = tidy(s.get("summary", "")) if s.get("summary") else ""
+        if s.get("summary_method") not in ("article", "ai", "extract") and s.get("summary") and not s.get("summary_pl"):
+            s["summary"] = tidy(s.get("summary", ""))
         if not s.get("change_src") and (not s.get("change") or s["change"].endswith("…")):   # v7: never touch an enriched line
             s["change"] = change_line(s["title"], s["summary"])
     print(f"Scope clean-up: removed {len(store) - len(kept)} off-scope items")
@@ -1618,7 +1549,7 @@ def main():
         tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
         tmp.replace(path)
 
-    write(OUT, {"updated": stamp, "fetcher": "v12.3", "sources_monitored": len(names),
+    write(OUT, {"updated": stamp, "fetcher": "v13.0", "sources_monitored": len(names),
                 "coverage_start": COVERAGE_START, "signals": sigs})
     write(WATCH, state)
     web = status["websites"]
@@ -1626,7 +1557,7 @@ def main():
     write(STATUS, {
         "run_started_utc": now.isoformat(timespec="seconds"), "run_finished_utc": stamp,
         "translation": translator_name() or "OFF",
-        "scope_filter": "v12.3 strict monitoring scope",
+        "scope_filter": "v13 scope.py (Poland AND power-sector topic) + AI judge",
         "items_with_article_summary": sum(1 for s in sigs if s.get("summary_method") == "article"),
         "registry_sources": len(names),
         "websites_read_directly": len(web) + len(status["rss"]),

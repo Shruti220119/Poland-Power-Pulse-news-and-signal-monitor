@@ -1,163 +1,86 @@
-"""Poland Power Pulse - ai_rewrite.py v1.1 (18 Dec 2026, stdlib only)
-v1.1: STRICT RELEVANCE - an item stays only if it concerns POLAND and a concrete monitoring-scope development.
-  Step 1 (rules, every item, no AI): removes generic/global energy wording, AI/tech trends, "X versus Y" pieces,
-  CSR, sport, lifestyle, opinion, and articles whose text never mentions Poland or a Polish entity/place.
-  Step 2 (AI): each remaining item is judged relevant / not relevant from the original article.
-  Removed items are remembered (data/ai_rewrites.json -> _excluded) and removed again after every feed refresh.
-For every item in data/signals.json it writes, FROM THE ORIGINAL ARTICLE:
-  - display_title : a clear English headline focused on the monitoring-scope angle
-                    (the dashboard already shows display_title first; the publisher headline is kept in
-                    title / title_pl and is still shown under "Original source")
-  - summary       : a 5-6 line (70-100 word) English summary written only from the article text
-  - title         : English translation of Polish headlines (Polish kept in title_pl)
-AI model: GitHub Models, called with the workflow's own GITHUB_TOKEN (permission `models: read`).
-No Azure account, no API key and no secret are needed.
-Results are cached in data/ai_rewrites.json, so each article is processed once and re-applied after every
-feed refresh. Items whose article cannot be opened are retried on 3 runs; after that only the headline is
-rephrased and the existing summary is kept (nothing is invented).
-Usage: python scripts/ai_rewrite.py            (apply cache + process new items)
-       python scripts/ai_rewrite.py --apply-only  (only re-apply the cache, no AI calls)"""
-import json, os, re, sys, time, urllib.request, urllib.error
+"""Poland Power Pulse - ai_rewrite.py v2.0 (18 Dec 2026, stdlib only)
+
+For every item in data/signals.json, from the ORIGINAL ARTICLE text (read by article_reader.py, including paywalled
+items via archive / alternate publisher), ONE AI request does all of this:
+  1. SCOPE JUDGE     - relevant = about POLAND and a concrete development inside the monitoring scope. Items judged
+                       not relevant are removed and remembered (data/ai_rewrites.json -> _excluded); the fetcher
+                       never re-adds them.
+  2. HEADLINE        - a clear, rephrased English headline (the publisher headline stays in title / title_pl and is
+                       shown under "Original headline" in the dashboard).
+  3. TRANSLATION     - faithful English translation of a Polish headline.
+  4. SUMMARY         - 4-5 sentence English summary written ONLY from the article text.
+Providers (first one configured wins):
+  ANTHROPIC_API_KEY  - Claude (model: PPP_ANTHROPIC_MODEL, default claude-haiku-5-5). Recommended: no daily cap, fast.
+  GITHUB_TOKEN       - GitHub Models (free tier, ~150 requests a day per model: only a few hundred items per day).
+Without any provider the rule-based scope test, extractive summaries and the translator chain still run, but
+headlines are NOT rephrased and "unsure" items stay hidden.
+Safety: numbers in a headline / summary must occur in the source text; summaries that are Polish, too short or too
+long are rejected and retried; nothing is invented. Results are cached (data/ai_rewrites.json) and re-applied after
+every feed refresh. Usage:  python scripts/ai_rewrite.py   |   python scripts/ai_rewrite.py --apply-only
+"""
+import json, os, re, sys, threading, time, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from enrich_signals import get, resolve, article, gn_id, words, clean   # same article reader as the enrichment
+import article_reader as ar
+import scope
+from article_reader import words, clean
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "signals.json"
 CACHE = ROOT / "data" / "ai_rewrites.json"
-TOKEN = os.environ.get("GITHUB_TOKEN", "")
-ENDPOINT = os.environ.get("PPP_AI_ENDPOINT") or "https://models.github.ai/inference/chat/completions"
-MODELS = [m.strip() for m in (os.environ.get("PPP_AI_MODELS") or
-          "openai/gpt-4.1-mini,openai/gpt-4o-mini,openai/gpt-4.1-nano").split(",") if m.strip()]
+OVERRIDES = ROOT / "data" / "scope_overrides.json"        # optional analyst list: {"keep": [ids], "drop": [ids]}
+ANTHROPIC_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
+GH_TOKEN = os.environ.get("GITHUB_TOKEN", "")
+ANTHROPIC_MODEL = os.environ.get("PPP_ANTHROPIC_MODEL") or "claude-haiku-5-5"
+GH_ENDPOINT = os.environ.get("PPP_AI_ENDPOINT") or "https://models.github.ai/inference/chat/completions"
+GH_MODELS = [m.strip() for m in (os.environ.get("PPP_AI_MODELS") or
+             "openai/gpt-4.1-mini,openai/gpt-4o-mini,openai/gpt-4.1-nano").split(",") if m.strip()]
 BUDGET = float(os.environ.get("PPP_AI_MINUTES") or "25") * 60
-MAX_CALLS = int(os.environ.get("PPP_AI_MAX_CALLS") or "140")
-BATCH = int(os.environ.get("PPP_AI_BATCH") or "6")          # items per AI request
-PAUSE = float(os.environ.get("PPP_AI_PAUSE") or "4.5")      # seconds between requests (free tier: ~15 per minute)
-ART_CHARS = 1800                                            # article text sent per item
+MAX_CALLS = int(os.environ.get("PPP_AI_MAX_CALLS") or ("600" if ANTHROPIC_KEY else "140"))
+BATCH = int(os.environ.get("PPP_AI_BATCH") or "4")        # items per request
+THREADS = int(os.environ.get("PPP_AI_THREADS") or ("4" if ANTHROPIC_KEY else "1"))
+PAUSE = float(os.environ.get("PPP_AI_PAUSE") or ("0.3" if ANTHROPIC_KEY else "4.5"))
+ART_CHARS = 2400                                          # article text sent per item
 MAX_TRIES = 3
 T0 = time.time()
+LOCK = threading.Lock()
 
 SCOPE = """MONITORING SCOPE (Poland power sector):
 A Policy & market design (energy law, RES/offshore acts, capacity market, CfDs, tariffs, price caps, ETS/CBAM, NECP)
 B Thermal generation & nuclear (coal/lignite units, CCGT/OCGT, CHP, phase-outs, nuclear & SMR programmes)
 C Storage & renewables (offshore/onshore wind, solar PV, BESS, pumped hydro, biomethane, hydrogen projects)
-D Company & transaction signals (strategy, results, investments, M&A, financing, contracts awarded, leadership)
+D Company & transaction signals (strategy, results, investments, M&A, financing, contracts awarded, leadership of power companies)
 E Infrastructure & system development (transmission/distribution grids, grid connections, interconnectors, district heating)
 F Demand & flexibility (data centres, electrification, EVs/charging, DSR, prosumers, smart meters)
 G Competitiveness & just transition (coal mining, energy-intensive industry, energy poverty, coal regions)
 H Market data & system operations (power prices, records, outages, balancing, security of supply, cyber)
 I Adjacent sectors affecting power (gas/LNG, heat pumps, industry decarbonisation, green finance)"""
 
-RULES = """You are an energy-market analyst editing a Poland power-sector news monitor.
-For EACH item first decide "relevant" (true/false). TRUE only if BOTH:
-  (a) it concerns POLAND - Polish power/gas/heat market, Polish companies, assets, regulators, government policy,
-      or a foreign/EU development whose impact on Poland is explicitly stated in the text; and
-  (b) it reports a concrete development inside the monitoring scope below.
-  FALSE for: general or global commentary (e.g. "AI versus green energy"), technology trends, opinion, interviews,
-  lifestyle, CSR/sponsorship, sport, culture, consumer advice, job ads, non-power industries, and news about other
-  countries with no stated Polish impact. Give "reason" (max 12 words) and "scope" (letter A-I, or "" if false).
-Then for relevant items return:
-- "headline": English, 8-14 words, factual, specific. Lead with the actor (company/institution), then the concrete
-  action, then the asset/project and key figure (MW, PLN/EUR, date) when stated. Frame it around the most relevant
-  monitoring-scope angle. No clickbait, questions, quotes, opinions, or words like High/Medium/Low.
-- "title_en": a faithful English translation of the original headline (copy it if already English).
-- "summary": English, 4-5 sentences, 70-100 words, written ONLY from the ARTICLE TEXT: what happened, who is
-  involved, key numbers/dates, and the stated next step or context. Neutral tone. Do not add facts, figures,
-  forecasts or implications that are not in the text. If the text is thin, write fewer sentences rather than guess.
+RULES = """You are the editor of a Poland power-sector news monitor. Work ONLY from the supplied text.
+For EACH item decide "relevant":
+  TRUE only if BOTH (a) the story is about POLAND - the Polish power/gas/heat sector, Polish companies, assets, regulators,
+  government policy - or a foreign/EU development whose effect on Poland is stated in the text; AND (b) it reports a concrete
+  development inside the monitoring scope.
+  FALSE for: generic or global commentary, technology trends, other countries without a stated Polish impact, opinion without news,
+  CSR/sponsorship, sport, culture, consumer how-to or product advice, job ads, retail fuel/refining/petrochemicals, transport, and
+  anything where Poland or the power sector is incidental.
+Give "reason" (max 12 words) and "scope" (letter A-I, or "" if not relevant).
+For relevant items also return:
+- "headline": rephrased ENGLISH headline, 8-14 words, factual and specific: actor first, then the concrete action, then asset/project and the key figure
+  (MW, PLN/EUR, date) when stated. No clickbait, no questions, no quotation marks, no opinion. It must not simply repeat the original.
+- "title_en": faithful English translation of the ORIGINAL headline (copy it if already English).
+- "summary": ENGLISH, 4-5 sentences (60-100 words): what happened, who is involved, key numbers/dates, the stated next step or context.
+  Neutral tone. Use ONLY facts in the text; never add figures, forecasts or implications that are not there. If "basis" is "teaser" the text is only
+  the publisher's preview: write 2-3 sentences and nothing beyond it. If "basis" is "headline" return no summary.
 Return JSON only: {"items":[{"id":"...","relevant":true,"scope":"C","reason":"...","headline":"...","title_en":"...","summary":"..."}]}"""
 
-HEAD_ONLY = """You are an energy-market analyst editing a Poland power-sector news monitor. The article text is NOT
-available. For EACH item first decide "relevant" (true only if the headline clearly concerns POLAND and a concrete
-development inside the monitoring scope; false for generic/global commentary, technology trends, opinion, lifestyle,
-CSR, sport, consumer advice, non-power topics) with "reason" (max 12 words). For relevant items return "headline" (English, 8-14 words, factual, actor + action + asset, framed on the
-monitoring-scope angle, using ONLY facts in the original headline) and "title_en" (faithful English translation).
-Return JSON only: {"items":[{"id":"...","relevant":true,"reason":"...","headline":"...","title_en":"..."}]}"""
+OVERRIDE_NOTE = "If an item has 'rule_verdict': 'keep', the rules already found it plausible - only mark it irrelevant when the text clearly fails (a) or (b)."
 
 
-
-# ── STRICT SCOPE + POLAND GATE (v1.1) ──────────────────────────────────────
-# An item stays in the dashboard only if (1) it is about POLAND and (2) it reports a concrete development
-# inside the monitoring scope. Generic words such as "energy", "green energy", "energetyka" do NOT count.
-POLAND = re.compile(
-    r"\bpoland\b|\bpolish\b|\bpols(ka|ki|kie|kiej|kim|kich|ce|ka)\b|\bpolsk\w*|\bw polsce\b|warsaw|warszaw|\bkse\b|"
-    r"\b(pge|tauron|enea|energa|orlen|pgnig|pse|ure|tge|gaz-system|ze pak|zepak|polenergia|pej|pgg|bogdanka|jsw|"
-    r"węglokoks|weglokoks|nabe|nfoś\w*|nfos\w*|bgk|pfr|kghm|azoty|synthos|osge|pck|columbus|respect energy)\b|"
-    r"bałtyk|baltyk|baltica|baltic power|baltic pipe|bełchat|belchat|turów|turow|kozienic|opol[eu]|jaworzn|ostrołęk|"
-    r"ostrolek|połaniec|polaniec|rybnik|dolna odra|lubiatow|kopalino|choczew|żarnowc|zarnowc|włocławek|stalowa wola|"
-    r"świnouj|swinouj|gdańsk|gdansk|gdyni|szczecin|kraków|krakow|katowic|wrocław|wroclaw|poznań|poznan|łódź|lodz|"
-    r"lublin|białystok|rzeszów|śląsk|slask|silesia|pomorz|pomerania|mazow|wielkopol|małopol|podkarpac|"
-    r"\bsejm\w*|\bsenat\w*|\brząd\w*|\brzad\w*|ministerstw\w*|minister\w* (klimatu|energii|aktywów)|"
-    r"\btusk\b|nawrock|hennig-kloska|motyka|domański|prezes ure|dziennik ustaw|"
-    r"\bzł\b|\bpln\b|\bmld zł|\bmln zł", re.I)
-
-SCOPE_TERMS = re.compile(
-    r"electricity|power (plant|station|market|grid|price|generation|purchase|demand|supply|system|unit|project|sector)|"
-    r"\bgrid\b|wind (farm|power|turbine|project|auction)|offshore wind|onshore wind|solar (farm|park|pv|plant)|\bpv\b|"
-    r"photovolt|battery (storage|project)|energy storage|\bbess\b|pumped|hydropower|nuclear|\bsmr\b|reactor|"
-    r"ccgt|ocgt|gas[- ]fired|gas turbine|coal (plant|unit|phase|mine|mining|exit|power)|lignite|\bchp\b|cogenerat|"
-    r"district heating|heat pump|hydrogen|electroly|biomethane|biogas|biomass|capacity (market|auction)|\bcfd\b|"
-    r"contract for difference|renewable|\bppa\b|tariff|price (cap|freeze)|interconnect|transmission|distribution grid|"
-    r"substation|repower|curtail|blackout|redispatch|balancing|\bets\b|emission allowance|\bco2 price|cbam|necp|"
-    r"pep ?2040|\blng\b|\bfsru\b|gas (market|price|supply|import|pipeline|storage)|data cent(er|re)|smart meter|"
-    r"prosumer|net-billing|demand response|\bdsr\b|ev charging|charging (station|point)|energy (law|act|regulat|"
-    r"security|price|bill|tariff|transition|cluster|communit|poverty|mix|auction|market|storage|company|group)|"
-    r"utilit(y|ies)|just transition|"
-    r"prąd\w*|energi[aię] elektryczn|energii elektrycznej|elektrown\w*|elektrociepł\w*|ciepłown\w*|cieplown\w*|"
-    r"farm\w* wiatrow\w*|wiatrak\w*|energetyk\w* wiatrow|morsk\w* farm|offshore|lądow\w* farm|fotowolt\w*|"
-    r"magazyn\w* energii|magazyn\w* ciepła|jądrow\w*|atomow\w*|\bsmr\b|reaktor\w*|\bwęgl\w*|\bwegl\w*|"
-    r"kopal(ni|ń)\w* węgl|górnictw\w*|gornictw\w*|kogenera\w*|blok\w* (gazow|węglow|energetyczn)|gazow\w*|"
-    r"wodór|wodor\w*|biometan\w*|biogaz\w*|biomas\w*|sieci? (elektro|energ|przesył|dystryb|ciepł|gaz)\w*|"
-    r"przesył\w*|dystrybuc\w*|operator\w* system\w*|rynek mocy|rynku mocy|aukcj\w* (oze|mocy|offshore)|"
-    r"kontrakt\w* różnicow\w*|taryf\w*|\boze\b|odnawialn\w* źród|cen\w* (energii|prądu|gazu|ciepła)|"
-    r"centr\w* danych|licznik\w* (zdaln|inteligent)|prosument\w*|net-billing|klaster\w* energ|spółdziel\w* energ|"
-    r"bilansow\w*|ubóstw\w* energ|uprawnie\w* do emisji|transformacj\w* energetyczn|bezpieczeństw\w* energetyczn|"
-    r"pomp\w* ciepła|ciepłownict\w*|ogrzewan\w* systemow|przyłącz\w*|"
-    r"\b(pge|tauron|enea|energa|pgnig|pse|ure|tge|gaz-system|ze pak|zepak|polenergia|pej|pgg|bogdanka|"
-    r"węglokoks|weglokoks|nabe|baltic power|bałtyk|baltyk|baltica|osge|orlen|synthos green|bwrx\S*|small modular)\b", re.I)
-
-NOT_SCOPE = re.compile(
-    r"sztuczn\w* inteligencj|artificial intelligence|\bai\b(?! data cent)|chatgpt|"
-    r"sponsor|\bklub\w*|drużyn|mecz\w*|\bliga\b|esport|siatk|piłk|koszyk|hokej|żużel|kibic|\bsport|football|"
-    r"turyst|tourism|wakac|kultur|koncert|teatr|muzeum|museum|wystaw|exhibition|\bfilm|serial|"
-    r"uczni|szkoł|school|dzieci|children|młodzież|charit|wolontar|darowizn|konkurs|plebiscyt|piknik|festiwal|"
-    r"jak wybrać|poradnik|krok po kroku|czy warto|ile kosztuje|how to choose|"
-    r"opinion|op-ed|felieton|komentarz|wywiad|interview|podcast|webinar|szkoleni|"
-    r"kryptowalut|crypto|nieruchomoś|real estate|kopalni\w* soli|salt mine|wielick|bochni|"
-    r"oferta pracy|\bjob\b|horoskop|pogoda na|samolot|aircraft|airbus|toyota|autobus|tramwaj|pociąg|"
-    r"\bkontra\b|\bversus\b|\bvs\.?\b|na świecie|world'?s (largest|fastest|first)|w europie i na świecie", re.I)
-
-OVERRIDES = ROOT / "data" / "scope_overrides.json"     # optional analyst list: {"keep": [ids], "drop": [ids]}
-
-
-def scope_check(s):
-    """True = keep · False = remove · None = undecided (the AI decides)."""
-    head = f"{s.get('title', '')} {s.get('title_pl', '')} {s.get('display_title', '')}"
-    body = "" if s.get("summary_src") == "headline" else f"{s.get('summary', '')} {s.get('summary_pl', '')}"
-    text = f"{head} {body} {s.get('source_text', '')}"
-    if NOT_SCOPE.search(head):
-        return False, "off-scope topic in headline"
-    if not SCOPE_TERMS.search(head) and not SCOPE_TERMS.search(body):
-        return False, "no monitoring-scope topic (generic energy wording only)"
-    if POLAND.search(text):
-        return True, ""
-    if s.get("source_text") or s.get("summary_method") == "article":
-        return False, "article does not concern Poland"
-    return None, "Poland link not visible in the headline - AI checks the article"
-
-
-def apply_exclusions(doc, excluded, overrides):
-    keep_ids = set(overrides.get("keep", []))
-    for i in overrides.get("drop", []):
-        excluded.setdefault(i, {"reason": "analyst override"})
-    before = len(doc["signals"])
-    doc["signals"] = [s for s in doc["signals"] if s["id"] in keep_ids or s["id"] not in excluded]
-    return before - len(doc["signals"])
-
-
-# ── cache ──────────────────────────────────────────────────────────────────
+# ── cache / io ───────────────────────────────────────────────────────────────
 def load(path, default):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -170,8 +93,115 @@ def save(path, obj):
     tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8"); tmp.replace(path)
 
 
+# ── providers ────────────────────────────────────────────────────────────────
+class Stop(Exception):
+    pass
+
+
+def provider():
+    return "anthropic" if ANTHROPIC_KEY else ("github" if GH_TOKEN and GH_MODELS else "")
+
+
+def _json_items(txt):
+    txt = re.sub(r"^```(?:json)?|```$", "", (txt or "").strip(), flags=re.M).strip()
+    a, b = txt.find("{"), txt.rfind("}")
+    return json.loads(txt[a:b + 1]).get("items", []) if a >= 0 and b > a else []
+
+
+def _post(url, headers, body, timeout=120):
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read().decode("utf-8", "replace"))
+
+
+def _anthropic(system, payload):
+    body = {"model": ANTHROPIC_MODEL, "max_tokens": 3500, "temperature": 0.2, "system": system,
+            "messages": [{"role": "user", "content": json.dumps(payload, ensure_ascii=False)}]}
+    hdr = {"x-api-key": ANTHROPIC_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json"}
+    for attempt in range(4):
+        try:
+            out = _post("https://api.anthropic.com/v1/messages", hdr, body)
+            return ANTHROPIC_MODEL, _json_items("".join(c.get("text", "") for c in out.get("content", [])))
+        except urllib.error.HTTPError as e:
+            info = e.read().decode("utf-8", "replace")[:200]
+            if e.code in (401, 403):
+                raise Stop(f"Anthropic API refused the key ({e.code}): {info}")
+            if e.code == 400 and "credit" in info.lower():
+                raise Stop(f"Anthropic API: {info}")
+            wait = min(int(e.headers.get("retry-after") or 10 * (attempt + 1)), 60) if e.code in (429, 529, 503, 500) else 10
+            print(f"  anthropic HTTP {e.code} - retry in {wait}s"); time.sleep(wait)
+        except (json.JSONDecodeError, KeyError) as e:
+            print(f"  anthropic: unreadable answer ({str(e)[:50]}) - batch skipped"); return ANTHROPIC_MODEL, []
+        except Exception as e:
+            print(f"  anthropic: network error {str(e)[:60]} - retry"); time.sleep(10)
+    return ANTHROPIC_MODEL, []
+
+
+def _github(system, payload):
+    while GH_MODELS:
+        model = GH_MODELS[0]
+        body = {"model": model, "temperature": 0.2, "max_tokens": 3500, "response_format": {"type": "json_object"},
+                "messages": [{"role": "system", "content": system},
+                             {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}]}
+        try:
+            out = _post(GH_ENDPOINT, {"Authorization": f"Bearer {GH_TOKEN}", "Content-Type": "application/json",
+                                      "Accept": "application/json"}, body, 90)
+            return model, _json_items(out["choices"][0]["message"]["content"])
+        except urllib.error.HTTPError as e:
+            info = e.read().decode("utf-8", "replace")[:200]
+            if e.code in (401, 403) and "rate" not in info.lower():
+                raise Stop(f"GitHub Models refused access ({e.code}): check 'permissions: models: read'. {info}")
+            if e.code == 429:
+                wait = int(e.headers.get("retry-after") or "60")
+                if "Day" in (e.headers.get("x-ratelimit-type") or "") or wait > 120:
+                    print(f"  {model}: daily limit reached - switching model"); GH_MODELS.pop(0); continue
+                print(f"  {model}: busy, waiting {wait}s"); time.sleep(min(wait, 90)); continue
+            if e.code in (400, 404, 422):
+                print(f"  {model}: not usable ({e.code}) - switching model"); GH_MODELS.pop(0); continue
+            print(f"  {model}: HTTP {e.code} - retry in 20s"); time.sleep(20)
+        except (json.JSONDecodeError, KeyError) as e:
+            print(f"  {model}: unreadable answer ({str(e)[:50]}) - batch skipped"); return model, []
+        except Exception as e:
+            print(f"  {model}: network error {str(e)[:60]} - retry in 15s"); time.sleep(15)
+    raise Stop("All GitHub Models reached their daily limit - the rest continues on the next run.")
+
+
+def call_ai(system, payload):
+    return (_anthropic if ANTHROPIC_KEY else _github)(system, payload)
+
+
+# ── validation: never accept invented numbers or malformed text ──────────────
+NUMS = re.compile(r"\d+(?:[.,]\d+)?")
+
+
+def _norm(n):
+    n = n.replace(",", ".")
+    return n.rstrip("0").rstrip(".") if "." in n else n
+
+
+def nums(t):
+    return {_norm(n) for n in NUMS.findall(t or "")}
+
+
+def invented(t, src):
+    """Figures that matter (decimals and numbers of 3+ digits, e.g. 1.2, 200, 2028) that do not occur in the source text."""
+    have = nums(src)
+    return {n for n in nums(t) if n not in have and ("." in n or len(n) >= 3)}
+
+
+def good_head(h, src):
+    return bool(h) and 4 <= words(h) <= 22 and not invented(h, src) and not scope.looks_polish(h) \
+        and not re.search(r"\b(high|medium|low)\b\s*$", h, re.I)
+
+
+def good_sum(t, src, basis="article"):
+    lo = 35 if basis == "article" else 15
+    return bool(t) and lo <= words(t) <= 150 and not invented(t, src) and not scope.looks_polish(t)
+
+
+# ── applying a result to an item ─────────────────────────────────────────────
 def apply(s, r):
-    """Write one cached result into the dashboard item (safe to repeat after every feed refresh)."""
+    """Write one cached result into the item (safe to repeat after every feed refresh)."""
     if r.get("headline"):
         s["display_title"] = r["headline"]
     if s.get("lang") == "pl" and r.get("title_en"):
@@ -180,201 +210,178 @@ def apply(s, r):
         s["translated"] = True
         s.pop("tr_pending", None)
     if r.get("summary"):
-        if (s.get("lang") == "pl" and s.get("summary_src") != "headline" and s.get("summary")
-                and not s.get("summary_pl") and not s.get("summary_ai") and s["summary"] != r["summary"]):
+        if s.get("lang") == "pl" and s.get("summary") and not s.get("summary_pl") and scope.looks_polish(s["summary"]):
             s["summary_pl"] = s["summary"]
         s["summary"] = r["summary"]
-        s["summary_method"] = "article"                 # feed_fetcher keeps article summaries on refresh
-        s["summary_src"] = r.get("src") or s.get("summary_src") or ""
+        s["summary_method"] = "ai"
         s["summary_ai"] = r.get("model", "ai")
+        s["summary_src"] = r.get("src") or s.get("summary_src") or ""
+        s["summary_status"] = "thin" if r.get("basis") == "teaser" else "ready"
         s.pop("sum_tries", None)
+    if r.get("scope"):
+        s["scope_sections_ai"] = r["scope"]
+    s["scope_status"], s["scope_by"] = "keep", "ai"
 
 
-# ── article text ───────────────────────────────────────────────────────────
-def article_text(s):
-    """(text, url). Uses the text already read by enrich_signals.py, otherwise opens the original article."""
+# ── scope pre-check (rules) ──────────────────────────────────────────────────
+def rule_scope(s):
+    v, why = scope.judge_item(s)
+    return v, why
+
+
+def apply_exclusions(doc, excluded, keep_ids):
+    before = len(doc["signals"])
+    doc["signals"] = [s for s in doc["signals"] if s["id"] in keep_ids or s["id"] not in excluded]
+    return before - len(doc["signals"])
+
+
+# ── main ─────────────────────────────────────────────────────────────────────
+def ensure_text(s):
+    """Article text for the AI: stored text, else the full reader ladder. Returns (text, basis, url)."""
     txt = clean(s.get("source_text") or "")
-    url = s.get("article_url") or ""
-    if words(txt) >= 60:
-        return txt[:ART_CHARS], url
+    basis = s.get("source_basis") or ("article" if words(txt) >= ar.MIN_WORDS else "")
+    if words(txt) >= ar.MIN_WORDS and basis != "teaser":
+        return txt[:ART_CHARS], "article", s.get("article_url") or ""
     link0 = (s.get("links") or [{}])[0].get("url", "")
-    url = url or resolve(link0)
-    if not url or gn_id(url):
-        return "", ""
-    try:
-        final, page = get(url)
-        lead, desc = article(page)
-    except Exception as e:
-        print(f"  SKIP {url[:80]}: {str(e)[:60]}")
-        return "", url
-    text = clean(f"{desc} {lead}") if desc and desc[:60] not in lead else clean(lead or desc)
-    if words(text) >= 40:
-        s["source_text"] = s.get("source_text") or lead[:2500]
-        if final and not gn_id(final):
-            s["article_url"] = final
-            if s.get("links"):
-                s["links"][0]["url"] = final
-    return text[:ART_CHARS], final
+    r = ar.read(s.get("article_url") or link0, s.get("title_pl") or s.get("title", ""), s.get("lang", "pl"),
+                s.get("summary_pl") or s.get("summary") or "")
+    if r["text"]:
+        s["source_text"], s["source_basis"], s["source_via"] = r["text"][:3000], r["basis"], r["via"]
+        if r.get("alt_url"):
+            s["alt_url"] = r["alt_url"]
+        if r.get("url") and not ar.gn_id(r["url"]) and s.get("links"):
+            s["article_url"] = r["url"]; s["links"][0]["url"] = r["url"]
+        return r["text"][:ART_CHARS], r["basis"], r.get("alt_url") or r.get("url") or ""
+    if txt:
+        return txt[:ART_CHARS], "teaser", s.get("article_url") or ""
+    return "", "headline", ""
 
 
-# ── GitHub Models ──────────────────────────────────────────────────────────
-class Stop(Exception):
-    pass
-
-
-def call_ai(system, payload):
-    """One chat request; walks down the model list when a model's daily quota is used up."""
-    while MODELS:
-        model = MODELS[0]
-        body = {"model": model, "temperature": 0.2, "max_tokens": 2500,
-                "response_format": {"type": "json_object"},
-                "messages": [{"role": "system", "content": system},
-                             {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}]}
-        req = urllib.request.Request(ENDPOINT, data=json.dumps(body).encode(), headers={
-            "Authorization": f"Bearer {TOKEN}", "Content-Type": "application/json",
-            "Accept": "application/json"})
-        try:
-            with urllib.request.urlopen(req, timeout=90) as r:
-                out = json.loads(r.read().decode("utf-8", "replace"))
-            txt = out["choices"][0]["message"]["content"]
-            txt = re.sub(r"^```(?:json)?|```$", "", txt.strip()).strip()
-            return model, json.loads(txt).get("items", [])
-        except urllib.error.HTTPError as e:
-            info = e.read().decode("utf-8", "replace")[:200]
-            if e.code in (401, 403) and "rate" not in info.lower():
-                raise Stop(f"GitHub Models refused access ({e.code}). Check the workflow has 'permissions: models: read'. {info}")
-            if e.code == 429:
-                wait = int(e.headers.get("retry-after") or "60")
-                kind = e.headers.get("x-ratelimit-type") or ""
-                if "Day" in kind or wait > 120:
-                    print(f"  {model}: daily limit reached - switching model"); MODELS.pop(0); continue
-                print(f"  {model}: busy, waiting {wait}s"); time.sleep(min(wait, 90)); continue
-            if e.code in (400, 404, 422):
-                print(f"  {model}: not usable ({e.code} {info[:90]}) - switching model"); MODELS.pop(0); continue
-            print(f"  {model}: HTTP {e.code} - retry in 20s"); time.sleep(20); continue
-        except (json.JSONDecodeError, KeyError) as e:
-            print(f"  {model}: unreadable answer ({str(e)[:50]}) - batch skipped"); return model, []
-        except Exception as e:
-            print(f"  {model}: network error {str(e)[:60]} - retry in 15s"); time.sleep(15); continue
-    raise Stop("All GitHub Models in PPP_AI_MODELS reached their daily limit - the rest continues on the next run.")
-
-
-# ── checks: never accept invented numbers or malformed text ──────────────────
-NUMS = re.compile(r"\d+(?:[.,]\d+)?")
-
-
-def nums(t):
-    return {n.replace(",", ".").rstrip("0").rstrip(".") for n in NUMS.findall(t or "")}
-
-
-def good_head(h, src):
-    return h and 4 <= words(h) <= 20 and nums(h) <= nums(src) and not re.search(r"\b(high|medium|low)\b\s*$", h, re.I)
-
-
-def good_sum(t, src):
-    return t and 35 <= words(t) <= 140 and len(nums(t) - nums(src)) <= 1
-
-
-# ── main ───────────────────────────────────────────────────────────────────
 def main():
     doc = load(DATA, None)
     if not doc:
         print("No data/signals.json"); return
-    sigs = doc.get("signals", [])
     cache = load(CACHE, {})
     tries = cache.pop("_tries", {})
     excluded = cache.pop("_excluded", {})
     overrides = load(OVERRIDES, {})
     keep_ids = set(overrides.get("keep", []))
-    gate_out = 0
-    for s in sigs:                                            # v1.1: strict scope + Poland gate, no AI needed
-        if s["id"] in keep_ids or s["id"] in excluded:
+    for i in overrides.get("drop", []):
+        excluded.setdefault(i, {"reason": "analyst override", "by": "analyst"})
+    # 1. rules on every item
+    gate = 0
+    for s in doc["signals"]:
+        if s["id"] in keep_ids:
+            s["scope_status"] = "keep"; continue
+        if s["id"] in excluded:
             continue
-        ok, why = scope_check(s)
-        if ok is False:
-            excluded[s["id"]] = {"title": s.get("title", "")[:140], "reason": why, "by": "rule"}
-            gate_out += 1
-    removed = apply_exclusions(doc, excluded, overrides)
+        v, why = rule_scope(s)
+        if v == "drop":
+            excluded[s["id"]] = {"title": s.get("title", "")[:140], "reason": why, "by": "rule"}; gate += 1
+        elif s.get("scope_by") != "ai":
+            s["scope_status"], s["scope_by"], s["scope_why"] = v, "rule", why
+    removed = apply_exclusions(doc, excluded, keep_ids)
     sigs = doc["signals"]
-    print(f"Scope gate: {gate_out} newly excluded by rules · {removed} irrelevant items removed from the feed")
     by_id = {s["id"]: s for s in sigs}
     for i, r in cache.items():
         if i in by_id:
             apply(by_id[i], r)
-    print(f"Re-applied {sum(1 for i in cache if i in by_id)} cached AI headlines/summaries")
-    if "--apply-only" in sys.argv or not TOKEN:
-        if not TOKEN and "--apply-only" not in sys.argv:
-            print("GITHUB_TOKEN missing - rules applied, AI step skipped")
-        save(DATA, doc); save(CACHE, {**cache, "_tries": tries, "_excluded": excluded}); return
+    print(f"Scope rules: {gate} newly excluded · {removed} removed from the feed · re-applied {sum(1 for i in cache if i in by_id)} cached AI results")
 
-    todo = [s for s in sigs if s["id"] not in excluded and s["id"] not in cache or (cache[s["id"]].get("basis") == "headline-only"
-                                                          and tries.get(s["id"], 0) < MAX_TRIES + 3)]
-    todo.sort(key=lambda s: s.get("date", ""), reverse=True)              # newest first
-    print(f"AI models: {', '.join(MODELS)} · {len(todo)} items waiting")
-    calls = done = 0
-    try:
-        for b in range(0, len(todo), BATCH * 4):
-            if time.time() - T0 > BUDGET or calls >= MAX_CALLS:
-                break
-            wave = todo[b:b + BATCH * 4]
-            with ThreadPoolExecutor(max_workers=8) as ex:                 # open 8 articles at a time
-                texts = list(ex.map(article_text, wave))
-            full, thin = [], []
-            for s, (txt, url) in zip(wave, texts):
-                orig = s.get("title_pl") or s.get("title", "")
-                if words(txt) >= 40:
-                    full.append((s, orig, txt, url))
-                else:
+    def finish():
+        apply_exclusions(doc, excluded, keep_ids)
+        save(DATA, doc); save(CACHE, {**cache, "_tries": tries, "_excluded": excluded})
+
+    prov = provider()
+    if "--apply-only" in sys.argv or not prov:
+        if not prov and "--apply-only" not in sys.argv:
+            print("No AI provider (set the ANTHROPIC_API_KEY secret, or run with GITHUB_TOKEN + 'models: read') - headlines are not rephrased "
+                  "and 'unsure' items stay hidden.")
+        finish(); return
+    print(f"AI provider: {prov}" + (f" · model {ANTHROPIC_MODEL}" if prov == "anthropic" else f" · models {', '.join(GH_MODELS)}"))
+
+    def wants_ai(s):
+        c = cache.get(s["id"])
+        if s["id"] in excluded or s["id"] in keep_ids and c:
+            return False
+        if not c:
+            return True
+        return c.get("basis") in ("headline-only", "teaser") and tries.get(s["id"], 0) < MAX_TRIES + 3 and s.get("source_basis") == "article"
+
+    todo = [s for s in sigs if wants_ai(s)]
+    todo.sort(key=lambda s: (s.get("scope_status") != "unsure", s.get("date", "")), reverse=False)   # unsure first (they are hidden)...
+    todo.sort(key=lambda s: s.get("date", ""), reverse=True)                                          # ...but newest overall wins
+    print(f"{len(todo)} items waiting for the AI step")
+    calls = [0]; done = [0]
+
+    def work(batch):
+        if time.time() - T0 > BUDGET or calls[0] >= MAX_CALLS:
+            return
+        with ThreadPoolExecutor(max_workers=4) as ex:
+            texts = list(ex.map(ensure_text, batch))
+        items = []
+        for s, (txt, basis, url) in zip(batch, texts):
+            orig = s.get("title_pl") or s.get("title", "")
+            it = {"id": s["id"], "original_headline": orig, "publisher": s.get("publisher", ""), "date": s.get("date", ""),
+                  "basis": basis, "rule_verdict": s.get("scope_status") or ""}
+            if txt:
+                it["text"] = txt
+            items.append((s, orig, txt, basis, url, it))
+        payload = {"scope": SCOPE, "note": OVERRIDE_NOTE, "items": [x[5] for x in items]}
+        try:
+            model, got_items = call_ai(RULES, payload)
+        except Stop:
+            raise
+        with LOCK:
+            calls[0] += 1
+            got = {x.get("id"): x for x in got_items if isinstance(x, dict)}
+            for s, orig, txt, basis, url, _ in items:
+                x = got.get(s["id"])
+                if not x:
                     tries[s["id"]] = tries.get(s["id"], 0) + 1
-                    undecided = scope_check(s)[0] is None          # Poland link unclear: AI judges the headline now
-                    if (tries[s["id"]] >= MAX_TRIES or undecided) and s["id"] not in cache:
-                        thin.append((s, orig, "", url))
-            for group, system in ((full, RULES), (thin, HEAD_ONLY)):
-                for g in range(0, len(group), BATCH):
-                    if time.time() - T0 > BUDGET or calls >= MAX_CALLS:
-                        break
-                    part = group[g:g + BATCH]
-                    payload = {"scope": SCOPE, "items": [
-                        {"id": s["id"], "original_headline": o, "publisher": s.get("publisher", ""),
-                         "date": s.get("date", ""), **({"article_text": t} if t else {})} for s, o, t, _ in part]}
-                    model, items = call_ai(system, payload); calls += 1
-                    got = {x.get("id"): x for x in items if isinstance(x, dict)}
-                    for s, o, t, url in part:
-                        x = got.get(s["id"]) or {}
-                        if x.get("relevant") is False and s["id"] not in keep_ids:
-                            excluded[s["id"]] = {"title": s.get("title", "")[:140], "by": "ai",
-                                                 "reason": str(x.get("reason") or "not Poland / not in scope")[:120]}
-                            print(f"  OUT ({excluded[s['id']]['reason']}): {s.get('title', '')[:80]}")
-                            continue
-                        src = f"{o} {t}"
-                        title_en = (x.get("title_en") or "").strip()
-                        head = (x.get("headline") or "").strip().rstrip(".")
-                        if not good_head(head, src):
-                            head = title_en if good_head(title_en, src) else ""
-                        summ = re.sub(r"\s+", " ", x.get("summary") or "").strip() if t else ""
-                        if summ and not good_sum(summ, src):
-                            print(f"  summary rejected (length/figures) for {s['id']}"); summ = ""
-                        if not (head or summ):
-                            continue
-                        r = {"headline": head, "title_en": title_en if s.get("lang") == "pl" else "",
-                             "summary": summ, "src": url, "model": model,
-                             "basis": "article" if summ else "headline-only",
-                             "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
-                        cache[s["id"]] = r; apply(s, r); done += 1
-                    apply_exclusions(doc, excluded, overrides)
-                    save(DATA, doc); save(CACHE, {**cache, "_tries": tries, "_excluded": excluded})
-                    time.sleep(PAUSE)
+                    continue
+                if x.get("relevant") is False and s["id"] not in keep_ids:
+                    excluded[s["id"]] = {"title": s.get("title", "")[:140], "by": "ai",
+                                         "reason": str(x.get("reason") or "not Poland / not in scope")[:120]}
+                    print(f"  OUT ({excluded[s['id']]['reason']}): {orig[:80]}")
+                    continue
+                if x.get("relevant") is not True and s.get("scope_status") != "keep":
+                    continue                                         # no clear verdict on an unsure item: stay hidden
+                src = f"{orig} {txt}"
+                title_en = (x.get("title_en") or "").strip()
+                head = (x.get("headline") or "").strip().rstrip(".")
+                if not good_head(head, src):
+                    head = title_en if (title_en and good_head(title_en, src) and title_en.lower() != orig.lower()) else ""
+                if s.get("lang") != "pl" and head.lower() == orig.lower():
+                    head = ""
+                summ = re.sub(r"\s+", " ", x.get("summary") or "").strip() if txt else ""
+                if summ and not good_sum(summ, src, basis):
+                    print(f"  summary rejected (length/figures/language) for {s['id']}"); summ = ""
+                if s.get("lang") == "pl" and not (title_en and not scope.looks_polish(title_en)):
+                    title_en = ""
+                r = {"headline": head, "title_en": title_en if s.get("lang") == "pl" else "", "summary": summ,
+                     "scope": str(x.get("scope") or "")[:1], "src": url, "model": model, "basis": basis if summ else "headline-only",
+                     "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+                if not (head or summ or r["title_en"]):
+                    tries[s["id"]] = tries.get(s["id"], 0) + 1
+                    continue
+                cache[s["id"]] = r; apply(s, r); done[0] += 1
+            finish()
+        time.sleep(PAUSE)
+
+    batches = [todo[i:i + BATCH] for i in range(0, len(todo), BATCH)]
+    try:
+        with ThreadPoolExecutor(max_workers=THREADS) as ex:
+            futs = [ex.submit(work, b) for b in batches]
+            for f in futs:
+                f.result()
     except Stop as e:
         print(f"STOP: {e}")
-    apply_exclusions(doc, excluded, overrides); sigs = doc["signals"]
-    save(DATA, doc); save(CACHE, {**cache, "_tries": tries, "_excluded": excluded})
-    print(f"Excluded as not Poland / not in scope: {len(excluded)} items in total "
-          f"(listed in data/ai_rewrites.json under _excluded; restore one by adding its id to "
-          f"data/scope_overrides.json -> keep)")
-    art = sum(1 for s in sigs if s.get("summary_ai"))
-    print(f"DONE - {done} items rewritten this run with {calls} AI requests")
-    print(f"Items with AI headline: {sum(1 for s in sigs if s.get('display_title'))}/{len(sigs)} · "
-          f"AI summary from the original article: {art}/{len(sigs)}")
+    finish()
+    sg = doc["signals"]
+    print(f"DONE - {done[0]} items rewritten with {calls[0]} AI requests · excluded in total: {len(excluded)} "
+          f"(data/ai_rewrites.json -> _excluded; restore one by adding its id to data/scope_overrides.json -> keep)")
+    print(f"Rephrased headline: {sum(1 for s in sg if s.get('display_title'))}/{len(sg)} · AI summary: {sum(1 for s in sg if s.get('summary_ai'))}/{len(sg)}")
 
 
 if __name__ == "__main__":
