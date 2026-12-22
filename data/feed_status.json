@@ -1,13 +1,14 @@
 {
- "run_started_utc": "2026-12-22T19:53:01+00:00",
- "run_finished_utc": "2026-12-22T19:57:27+00:00",
+ "run_started_utc": "2026-12-22T20:10:18+00:00",
+ "run_finished_utc": "2026-12-22T20:14:34+00:00",
  "translation": "OFF",
  "scope_filter": "v13 scope.py (Poland AND power-sector topic) + AI judge",
  "items_with_article_summary": 225,
  "registry_sources": 224,
  "websites_read_directly": 174,
- "websites_ok": 156,
+ "websites_ok": 155,
  "websites_failed": [
+  "Best Magazine",
   "BGK — Modernisation / Energy Transformation Fund",
   "Bloomberg",
   "Dentons",
@@ -30,31 +31,20 @@
  "read_by_site_feed": 35,
  "read_by_news_page": 109,
  "google_news_safety_net": "on",
- "new_items_this_run": 20,
+ "new_items_this_run": 9,
  "new_item_ids": [
-  "live-a2bd67d524",
-  "live-94eeefb1ec",
-  "live-9227627ab8",
-  "live-5bb0efc52c",
-  "live-52eb7027e9",
-  "live-403f7e5a93",
-  "live-33f3f372f1",
-  "live-27e87db6b5",
-  "live-ca8c649b24",
-  "live-a4cc0f29a2",
-  "live-9a7b53cf33",
-  "live-97d96fec81",
-  "live-4cf19b534d",
-  "live-fc443165f7",
-  "live-a873649237",
-  "live-0676ef9b2a",
-  "live-160eb7d72d",
-  "live-8998fffc47",
-  "live-7f2ab32b8d",
-  "live-5c5f135c0d"
+  "live-96cabe4cf1",
+  "live-2c84129be2",
+  "live-0db5b58c46",
+  "live-c719464d1d",
+  "live-65bb6636c7",
+  "live-3ff83cdb7c",
+  "live-f1ac2a2a02",
+  "live-087cbae9f0",
+  "live-0745979fb6"
  ],
- "items_in_feed": 5145,
- "polish_items_waiting_for_translation": 3336,
+ "items_in_feed": 5135,
+ "polish_items_waiting_for_translation": 3326,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -324,7 +314,7 @@
     "https://media.bankier.pl",
     "https://www.bankier.pl/wiadomosc/"
    ],
-   "items": 1,
+   "items": 0,
    "links_on_page": 143,
    "status": "ok"
   },
@@ -339,8 +329,13 @@
     "https://www.bestmag.co.uk/technology/corporate-news/"
    ],
    "items": 0,
-   "links_on_page": 5,
-   "status": "ok"
+   "page_errors": [
+    "https://www.bestmag.co.uk/: HTTP Error 400: Bad Request",
+    "https://www.bestmag.co.uk/type/news/: HTTP Error 400: Bad Request",
+    "https://www.bestmag.co.uk/technology/corporate-news/: HTTP Error 400: Bad Request"
+   ],
+   "status": "error",
+   "error": "https://www.bestmag.co.uk/: HTTP Error 400: Bad Request; https://www.bestmag.co.uk/type/news/: HTTP Error 400: Bad Request; https://www.bestmag.co.uk/technology/corporate-news/: HTTP Error 400: Bad Re"
   },
   {
    "source": "Better Energy",
@@ -780,7 +775,7 @@
     "https://www.euronews.com/live"
    ],
    "items": 0,
-   "links_on_page": 119,
+   "links_on_page": 120,
    "status": "ok"
   },
   {
@@ -951,7 +946,7 @@
     "https://www.gospodarkamorska.pl/"
    ],
    "items": 0,
-   "links_on_page": 13,
+   "links_on_page": 14,
    "status": "ok"
   },
   {
@@ -1313,10 +1308,10 @@
     "https://www.orlen.pl/pl/o-firmie/media/press-pack"
    ],
    "items": 0,
+   "links_on_page": 78,
    "page_errors": [
-    "https://www.orlen.pl/pl: Remote end closed connection without response"
+    "https://www.orlen.pl/pl/o-firmie/media/press-pack: Remote end closed connection without response"
    ],
-   "links_on_page": 66,
    "status": "ok"
   },
   {
@@ -1366,8 +1361,8 @@
     "https://polimex-mostostal.pl/aktualnosci/100?page=2",
     "https://biznes.pap.pl/"
    ],
-   "items": 0,
-   "links_on_page": 125,
+   "items": 1,
+   "links_on_page": 126,
    "status": "ok"
   },
   {
@@ -1973,7 +1968,7 @@
    "read": [
     "https://tradersunion.com/"
    ],
-   "items": 0,
+   "items": 1,
    "links_on_page": 70,
    "status": "ok"
   },
@@ -2184,7 +2179,7 @@
     "https://tech.yahoo.com/news/"
    ],
    "items": 0,
-   "links_on_page": 190,
+   "links_on_page": 189,
    "status": "ok"
   },
   {
@@ -2229,7 +2224,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 27,
-   "only_found_here": 7
+   "only_found_here": 6
   },
   {
    "source": "pl-official2",
@@ -2268,7 +2263,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 5,
+   "items": 4,
    "only_found_here": 0
   },
   {
@@ -2292,7 +2287,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 55,
+   "items": 58,
    "only_found_here": 17
   },
   {
@@ -2301,15 +2296,15 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 46,
-   "only_found_here": 9
+   "only_found_here": 8
   },
   {
    "source": "int-law",
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 55,
-   "only_found_here": 13
+   "items": 56,
+   "only_found_here": 14
   },
   {
    "source": "pl-official3",
@@ -2348,8 +2343,8 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 20,
-   "only_found_here": 6
+   "items": 22,
+   "only_found_here": 7
   },
   {
    "source": "int-official4",
@@ -2364,7 +2359,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 81,
+   "items": 82,
    "only_found_here": 22
   },
   {
@@ -2380,7 +2375,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 42,
+   "items": 44,
    "only_found_here": 11
   }
  ],
@@ -2551,7 +2546,7 @@
    "status": "ok",
    "items": 6,
    "out_of_scope": 1,
-   "new_items": 0
+   "new_items": 1
   },
   {
    "source": "GAZ-SYSTEM",
@@ -2753,7 +2748,7 @@
     "https://news.google.com/rss/search?q=Polskie+Stowarzyszenie+Magazynowania+Energii&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 5,
+   "items": 6,
    "out_of_scope": 4,
    "new_items": 1
   },
@@ -2767,7 +2762,7 @@
    "status": "ok",
    "items": 6,
    "out_of_scope": 3,
-   "new_items": 2
+   "new_items": 1
   },
   {
    "source": "WiseEuropa",
@@ -2874,7 +2869,7 @@
    ],
    "status": "ok",
    "items": 6,
-   "out_of_scope": 17,
+   "out_of_scope": 16,
    "new_items": 1
   },
   {
@@ -2934,7 +2929,7 @@
    ],
    "status": "ok",
    "items": 23,
-   "out_of_scope": 46,
+   "out_of_scope": 47,
    "new_items": 4
   },
   {
@@ -2994,7 +2989,7 @@
    ],
    "status": "ok",
    "items": 0,
-   "out_of_scope": 25,
+   "out_of_scope": 26,
    "new_items": 0
   },
   {
@@ -3018,7 +3013,7 @@
    ],
    "status": "ok",
    "items": 4,
-   "out_of_scope": 30,
+   "out_of_scope": 31,
    "new_items": 2
   },
   {
@@ -3103,7 +3098,7 @@
    "status": "ok",
    "items": 2,
    "out_of_scope": 9,
-   "new_items": 1
+   "new_items": 0
   },
   {
    "source": "Argus · Montel · S&P Global (free headlines only)",
@@ -3198,7 +3193,7 @@
    ],
    "status": "ok",
    "items": 1,
-   "out_of_scope": 9,
+   "out_of_scope": 11,
    "new_items": 1
   },
   {
@@ -3221,9 +3216,9 @@
     "https://news.google.com/rss/search?q=(Fluence+OR+Tesla+OR+Sungrow+OR+BYD+OR+Hithium+OR+CATL)+Poland+BESS&hl=en-GB&gl=PL&ceid=PL:en"
    ],
    "status": "ok",
-   "items": 9,
+   "items": 10,
    "out_of_scope": 9,
-   "new_items": 3
+   "new_items": 4
   },
   {
    "source": "Bogdanka · PGG (coal)",
@@ -3331,7 +3326,7 @@
    "status": "ok",
    "items": 3,
    "out_of_scope": 97,
-   "new_items": 2
+   "new_items": 1
   },
   {
    "source": "Poland-24",
@@ -3341,7 +3336,7 @@
     "https://news.google.com/rss/search?q=site:poland-24.com+(energy+OR+power+OR+electricity+OR+nuclear+OR+wind+OR+solar+OR+storage+OR+grid+OR+coal+OR+gas)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
    "status": "ok",
-   "items": 1,
+   "items": 2,
    "out_of_scope": 15,
    "new_items": 0
   },
@@ -3353,7 +3348,7 @@
     "https://news.google.com/rss/search?q=site:energydrink.today+(PSE+OR+Tauron+OR+PGE+OR+Enea+OR+Orlen+OR+energetyka+OR+atom+OR+OZE+OR+%22rynek+mocy%22)&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 1,
+   "items": 0,
    "out_of_scope": 5,
    "new_items": 0
   },
@@ -3395,7 +3390,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 52,
+   "items": 51,
    "out_of_scope": 0
   },
   {
@@ -3411,8 +3406,8 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 41,
-   "out_of_scope": 16
+   "items": 42,
+   "out_of_scope": 15
   },
   {
    "source": "Scope search [pl] (\"elektrownia jądrowa\" OR SMR OR \"Polskie Elektrow",
@@ -3420,7 +3415,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 32,
-   "out_of_scope": 13
+   "out_of_scope": 14
   },
   {
    "source": "Scope search [en] Poland (\"power plant\" OR CCGT OR \"coal plant\" OR l",
@@ -3428,7 +3423,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 24,
-   "out_of_scope": 33
+   "out_of_scope": 34
   },
   {
    "source": "Scope search [pl] (\"magazyn energii\" OR \"magazyny energii\" OR fotowo",
@@ -3475,8 +3470,8 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 38,
-   "out_of_scope": 15
+   "items": 36,
+   "out_of_scope": 14
   },
   {
    "source": "Scope search [pl] (\"centra danych\" OR \"liczniki zdalnego odczytu\" OR",
@@ -3491,7 +3486,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 9,
+   "items": 10,
    "out_of_scope": 16
   },
   {
@@ -3507,15 +3502,15 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 7,
-   "out_of_scope": 15
+   "items": 8,
+   "out_of_scope": 14
   },
   {
    "source": "Scope search [pl] (PSE OR TGE) (\"ceny energii\" OR rekord OR \"okres p",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 12,
+   "items": 13,
    "out_of_scope": 0
   },
   {
@@ -3531,7 +3526,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 38,
+   "items": 37,
    "out_of_scope": 13
   },
   {
@@ -3539,8 +3534,8 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 17,
-   "out_of_scope": 45
+   "items": 18,
+   "out_of_scope": 44
   }
  ],
  "earliest_item": "2020-01-22",
@@ -3550,8 +3545,8 @@
   "2022": 1379,
   "2023": 45,
   "2024": 75,
-  "2025": 501,
-  "2026": 1601
+  "2025": 502,
+  "2026": 1590
  },
  "not_monitored": [
   {
@@ -4184,7 +4179,7 @@
     "ok": 2,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 5,
+    "items_found_this_run": 6,
     "items_in_feed_under_this_name": 0,
     "note": ""
    },
@@ -4380,7 +4375,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 29,
-    "items_in_feed_under_this_name": 102,
+    "items_in_feed_under_this_name": 101,
     "note": ""
    },
    {
@@ -4859,7 +4854,7 @@
     "ok": 1,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 9,
+    "items_found_this_run": 10,
     "items_in_feed_under_this_name": 0,
     "note": ""
    },
@@ -4875,7 +4870,7 @@
     "ok": 3,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 0,
+    "items_found_this_run": 1,
     "items_in_feed_under_this_name": 0,
     "note": ""
    },
@@ -5071,7 +5066,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 0,
-    "items_in_feed_under_this_name": 7,
+    "items_in_feed_under_this_name": 6,
     "note": ""
    },
    {
@@ -5232,8 +5227,8 @@
     "ok": 2,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 3,
-    "items_in_feed_under_this_name": 10,
+    "items_found_this_run": 4,
+    "items_in_feed_under_this_name": 11,
     "note": ""
    },
    {
@@ -5249,7 +5244,7 @@
     "ok": 2,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 1,
+    "items_found_this_run": 2,
     "items_in_feed_under_this_name": 3,
     "note": ""
    },
@@ -5266,7 +5261,7 @@
     "ok": 2,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 7,
+    "items_found_this_run": 6,
     "items_in_feed_under_this_name": 10,
     "note": ""
    },
