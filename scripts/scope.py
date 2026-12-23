@@ -1,14 +1,14 @@
-"""Poland Power Pulse - scope.py v1.0 (18 Dec 2026, stdlib only)
+"""Poland Power Pulse - scope.py v1.1 (23 Dec 2026, stdlib only)
 
 ONE shared definition of "is this item inside the monitoring scope?", used by
-  - feed_fetcher.py   (admission of new items + clean-up of every stored item on every run)
-  - ai_rewrite.py     (rule pre-check before the AI judge, and the AI's own verdict is stored here too)
-  - the dashboard     (index.html applies the same status flags: items marked "out" are never shown)
+  - feed_fetcher.py (admission of new items + clean-up of every stored item on every run)
+  - ai_rewrite.py (rule pre-check before the AI judge, and the AI's own verdict is stored here too)
+  - the dashboard (index.html applies the same status flags: items marked "out" are never shown)
 
 An item is IN SCOPE only when BOTH are true:
-  1. POLAND     - the story is about Poland: Polish market, company, asset, place, regulator, government,
+  1. POLAND - the story is about Poland: Polish market, company, asset, place, regulator, government,
                   or (English/foreign sources) Poland is named in the headline / summary.
-  2. POWER      - it reports a concrete development in the Polish power sector: electricity generation,
+  2. POWER - it reports a concrete development in the Polish power sector: electricity generation,
                   grids, storage, renewables, nuclear, coal/gas/heat for power, power markets & prices,
                   energy policy and regulation, power-related companies and transactions.
 Generic wording ("energy", "energetyka", a company name on its own), sport, CSR / sponsorship, culture,
@@ -16,9 +16,16 @@ lifestyle, consumer how-tos, opinion pieces, fuel retail, buses/rail, war/defenc
 other countries are NOT in scope.
 
 judge() returns (verdict, why):
-    "keep"   - both tests passed on clear evidence
+    "keep" - both tests passed on clear evidence
     "unsure" - one test is only weakly met; the AI step decides (hidden in the dashboard until it does)
-    "drop"   - clearly out of scope
+    "drop" - clearly out of scope
+
+v1.1 changes (regex fixes only):
+  - POWER_STRONG: fixed "pumped- " -> pumped storage / pumped hydro / elektrownia szczytowo-pompowa
+  - POWER_STRONG: fixed "coal- "   -> coal-fired / coal power / coal plant / coal unit / coal phase-out / coal exit
+  - FOREIGN: "us"/"usa" now case-sensitive (US, USA) so the English word "us" is no longer treated as a country
+  - FOREIGN: removed "indi\\w*" (matched individual, indicates, indirect); added Polish "indiach", "indyjs*"
+  - HARD_OFF: "wystaw\\w*" narrowed to exhibition words (no longer drops "wystawiła", "wystawienie")
 """
 import re
 
@@ -62,11 +69,11 @@ FOREIGN = rx(
     r"britain|british|\buk\b|england|scotland|wielk\w* brytani\w*|brytyjs\w*|ireland|irish|irlandi\w*|netherlands|dutch|"
     r"holandi\w*|belgi\w*|ital\w*|włosk\w*|włoch\w*|austri\w*|swiss|switzerland|szwajcar\w*|hungar\w*|węgier\w*|węgrz\w*|"
     r"bulgari\w*|bułgar\w*|greece|greek|grecj\w*|croati\w*|chorwac\w*|serbi\w*|slovenia\w*|turkey|turkish|turcj\w*|"
-    r"united states|\busa?\b|\bu\.s\.|america\w*|ameryk\w*|stan\w* zjednoczon\w*|texas|california|canad\w*|kanad\w*|"
+    r"united states|(?-i:USA?)|\bu\.s\.|america\w*|ameryk\w*|stan\w* zjednoczon\w*|texas|california|canad\w*|kanad\w*|"
     r"mexic\w*|meksyk\w*|brazil\w*|chile|china|chinese|chin(y|ach)|chińs\w*|japan\w*|japoni\w*|korea\w*|india|indian|"
-    r"indi[ae]|australi\w*|vietnam\w*|taiwan\w*|africa\w*|afryk\w*|saudi|qatar\w*|katar\w*|emirat\w*|israel\w*|izrael\w*|"
+    r"indi[ae]|indiach|indyjs\w*|australi\w*|vietnam\w*|taiwan\w*|africa\w*|afryk\w*|saudi|qatar\w*|katar\w*|emirat\w*|israel\w*|izrael\w*|"
     r"egypt\w*|kazakh\w*|azerbaij\w*|georgia|russia\w*|rosj\w*|rosyjs\w*|belarus\w*|białoru\w*|moldov\w*|scandinavi\w*|"
-    r"skandynaw\w*|nordic|balkan\w*|bałkan\w*|baltic states|kaliningrad\w*|dubai|niemc\w*|niemie\w*|chin\w*|indi\w*|ameryk\w*|japoni\w*|francj\w*|hiszpani\w*|włoch\w*|ukrain\w*|rosj\w*|litw\w*|słowac\w*|szwecj\w*|norwegi\w*|danii|finlandi\w*|malezj\w*)\b")
+    r"skandynaw\w*|nordic|balkan\w*|bałkan\w*|baltic states|kaliningrad\w*|dubai|niemc\w*|niemie\w*|chin\w*|ameryk\w*|japoni\w*|francj\w*|hiszpani\w*|włoch\w*|ukrain\w*|rosj\w*|litw\w*|słowac\w*|szwecj\w*|norwegi\w*|danii|finlandi\w*|malezj\w*)\b")
 
 # ── 2. POWER SECTOR ────────────────────────────────────────────────────────
 POWER_STRONG = rx(
@@ -74,7 +81,7 @@ POWER_STRONG = rx(
     r"electricity", r"power (plant|station|market|grid|sector|price|system|unit|generation|purchase|demand|supply|project|company|producer|outage|cut|bill)s?",
     r"\bgrid\b", r"wind (farm|turbine|power|project|park|energy|auction|capacity)s?", r"offshore wind", r"onshore wind", r"windmill",
     r"\bwind\b.{0,25}\b(mw|gw|cfd|auction|permit|farm)", r"solar (farm|park|plant|panel|power|pv|project|capacity|energy|module)s?", r"\bpv\b", r"photovolt\w*", r"agri-?pv",
-    r"battery (storage|park|project|system|energy)", r"energy storage", r"\bbess\b", r"pumped[- ](hydro|storage)", r"hydropower", r"hydro ?plant",
+    r"battery (storage|park|project|system|energy)", r"energy storage", r"\bbess\b", r"pumped[- ]?(storage|hydro)\w*|elektrowni\w* szczytowo-pompow\w*", r"hydropower", r"hydro ?plant",
     r"nuclear", r"\bsolar\b", r"\bwind\b", r"\bcoal\b", r"\bbatter(y|ies)\b", r"\bmines?\b", r"\bmining\b", r"\bstorage\b", r"baltic pipe",
     r"\b(ostrołęk\w*|ostrolek\w*|bełchat\w*|belchat\w*|kozienic\w*|połaniec|polaniec|dolna odra|dolnej odry|pątnów|patnow|łagisz|lagisz|choczew\w*|lubiatow\w*|żarnowiec|zarnowiec|turów|turow|gryfino)\b",
     r"\benergi\b|\benerdze\b|\benergą\b|\benei\b|\bpge\w*|\btauron\w*", r"zużyci\w* (energii|prądu|gazu|ciepła)|zapotrzebowani\w* na (moc|energi|prąd|ciepło|gaz)|produkcj\w* (energii|prądu)|energi\w* (z wiatru|ze słońca)",
@@ -84,7 +91,7 @@ POWER_STRONG = rx(
     r"zielon\w* energi\w*", r"energi\w* (odnawialn|słoneczn|wiatrow|jądrow|atomow|elektryczn|cieplna|z oze)\w*", r"morsk\w* energetyk\w*", r"wymian\w* energii|import\w* energii|eksport\w* energii",
     r"ciepł\w* systemow\w*|ciepło sieciowe|opłat\w* za (ciepło|emisj)\w*|emisj\w* co2|koszt\w* emisji", r"spalarni\w*|waste-to-energy|\bitpoe\b", r"hydrogen", r"\bgas\b", r"\blpg\b|\bcng\b",
     r"\bsmr\b", r"\bsmrs\b", r"reactor", r"\bap1000\b", r"bwrx", r"ccgt", r"ocgt", r"gas[- ]fired", r"gas turbine", r"gas (power|unit|plant|engine)",
-    r"coal[- ](fired|plant|unit|power|mine|mining|phase|exit|miner|production|import|supply|region)", r"lignite", r"\bchp\b", r"cogenerat\w*",
+    r"coal[- ](fired|power|plant|unit|phase[- ]?out|exit)\w*", r"lignite", r"\bchp\b", r"cogenerat\w*",
     r"district heat\w*", r"heat(ing)? (plant|network|system|sector|price|tariff|market)", r"heat pump", r"hydrogen (project|plant|hub|production|valley|electrolys)",
     r"electroly[sz]\w*", r"biomethane", r"biogas", r"biomass (plant|unit|power|boiler)", r"capacity (market|auction|payment|mechanism)",
     r"\bcfd\b", r"contracts? for difference", r"\bppa\b", r"(energy|electricity|gas|heat|power) tariff", r"tariffs? for (energy|electricity|gas|heat)",
@@ -129,7 +136,7 @@ HARD_OFF = rx(
     r"sponsor\w*", r"\bklub\w*", r"drużyn\w*|druzyn\w*", r"mecz\w*", r"\bliga\b|ligi\b|\bligę\b", r"esport|e-sport|league of legends|\bmsi\b",
     r"siatk\w*|piłk\w*|pilk\w*|koszyk\w*|hokej|żużel|zuzel|kibic\w*|zawodnik\w*|olimpi\w*|mistrzost\w*", r"\bsport\w*",
     r"football|volleyball|basketball|handball|\bon loan\b|wisla plock|wisła płock|stadion\w*|stadium", r"tauron liga|pge narodow\w*|pge arena|orlen (wisła|wisla|team|oil)",
-    r"koncert\w*|concert|festiwal\w*|festival|teatr\w*|muzeum|museum|wystaw\w*|exhibition|\bfilm\w*|serial|horror|\bkin(o|ie)\b|\brap(er\w*|ow\w*)?\b|voice of poland|\btalent\b",
+    r"koncert\w*|concert|festiwal\w*|festival|teatr\w*|muzeum|museum|\bwystaw(a|y|ie|ach|ę|ą|om|ami)\b|\bwystawienniczy\w*|exhibition|\bfilm\w*|serial|horror|\bkin(o|ie)\b|\brap(er\w*|ow\w*)?\b|voice of poland|\btalent\b",
     r"dla turystów|trasa turystyczna|wakacj\w*|holiday|camping|domki|pole campingowe|pomysł na|horoskop|pogoda na|weather forecast|konsultant\w* snu|\bsnu\b|constellation energy",
     # CSR / education / HR / lifestyle
     r"uczni\w*|szkoł\w*|\bschool|student\w*|dzieci\w*|children|młodzież\w*|youth|seniorz\w*|charit\w*|wolontar\w*|volunteer\w*|darowizn\w*|donat\w*|konkurs\w*|plebiscyt\w*|"
@@ -196,7 +203,7 @@ def power_level(head, body=""):
 
 def judge(title, title_pl="", summary="", lang="en", publisher=""):
     """Rule-based scope test on the headline (+ summary as supporting evidence). See module docstring."""
-    head = _head(title_pl, title)                    # Polish original and its translation are both inspected
+    head = _head(title_pl, title)  # Polish original and its translation are both inspected
     body = summary or ""
     official = bool(OFFICIAL_POWER_PUBLISHERS.search((publisher or "").strip()))
     if _words(head) < 3:
@@ -204,7 +211,7 @@ def judge(title, title_pl="", summary="", lang="en", publisher=""):
     m = HARD_OFF.search(head)
     if m:
         return "drop", f"off-topic wording: {m.group(0)[:30]}"
-    if official:                                      # PSE / URE / TGE / PEJ / ministries: Polish and power by definition
+    if official:  # PSE / URE / TGE / PEJ / ministries: Polish and power by definition
         return "keep", ""
     pol = poland_level(head, body, lang)
     pwr = power_level(head, body)
