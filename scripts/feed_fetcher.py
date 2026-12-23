@@ -1,4 +1,7 @@
 """Poland Power Pulse feed fetcher
+v13.4 (23 Dec 2026): ALL YEARS FROM 2020 AGAIN + STRONGER DUPLICATE CHECK
+  - History search and dashboard cover every year 2020 -> today (HISTORY_YEARS / SKIP_YEARS default to all / none).
+  - Duplicates: identical headlines (Polish or English) and the same story in Polish and English are merged.
 v13.3 (23 Dec 2026): NO ITEM CAP BY DEFAULT - every in-scope item is kept (PPP_MAX_ITEMS / PPP_MAX_PER_YEAR = 0).
   A limit can still be set with those GitHub variables if signals.json becomes too large.
 v13.2 (23 Dec 2026): HISTORY FOR 2020 AND 2021 ONLY + DASHBOARD YEARS 2020, 2021, 2024, 2025, 2026
@@ -47,7 +50,7 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode, quote
 
-FETCHER_VERSION = "v13.3"
+FETCHER_VERSION = "v13.4"
 OUT = Path(__file__).resolve().parent.parent / "data" / "signals.json"
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) PolandPowerPulse/10.0 (news monitor)",
       "Accept": "text/html,application/xhtml+xml,application/rss+xml,application/atom+xml,application/xml;q=0.9,*/*;q=0.8",
@@ -55,6 +58,7 @@ UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) PolandPowerPulse/
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import scope as SC  # v13: the one shared scope test
 import translator as TRN  # v13: verified Polish -> English
+import headline as HL  # v13.4: rule-based headline fallback
 EXCLUDED_FILE = OUT.parent / "ai_rewrites.json"  # v13: items the AI judged irrelevant (never re-added)
 STATUS = OUT.parent / "feed_status.json"
 WATCH = OUT.parent / "site_watch.json"
@@ -72,8 +76,10 @@ RUN_T0 = time.time()
 COVERAGE_START = "2020-01-01"
 
 # v13.2: which years are collected by the history search, and which years are kept out of the dashboard
-HISTORY_YEARS = sorted({int(y) for y in re.findall(r"\d{4}", os.environ.get("PPP_HISTORY_YEARS") or "2020,2021")})
-SKIP_YEARS = set(re.findall(r"\d{4}", os.environ.get("PPP_SKIP_YEARS") or "2022,2023"))
+# v13.4: every year from 2020 to today is collected and shown (2022 and 2023 are no longer skipped by default)
+HISTORY_YEARS = sorted({int(y) for y in re.findall(r"\d{4}", os.environ.get("PPP_HISTORY_YEARS") or "")}
+                       or range(2020, datetime.now(timezone.utc).year + 1))
+SKIP_YEARS = set(re.findall(r"\d{4}", os.environ.get("PPP_SKIP_YEARS") or ""))
 MAX_ITEMS = int(os.environ.get("PPP_MAX_ITEMS") or "0")  # v13.3: 0 = no overall limit (v13.2: 14000)
 MAX_PER_YEAR = int(os.environ.get("PPP_MAX_PER_YEAR") or "0")  # v13.3: 0 = no per-year limit (v13.2: 2500)
 MAX_AGE_DAYS = None
@@ -83,7 +89,7 @@ ENRICH_KEYS = ("source_text", "change_src", "capacity_text", "capacity_src",
                "delay_text", "delay_src", "enriched_at", "history",
                "summary_method", "summary_src", "sum_tries", "article_url",
                "source_basis", "source_via", "source_text_full", "alt_url", "paywalled", "facts_done",
-               "summary_status", "summary_ai", "display_title", "scope_status", "scope_by", "scope_why",
+               "summary_status", "summary_ai", "display_title", "display_method", "scope_status", "scope_by", "scope_why",
                "scope_sections_ai")
 
 # ── A. DIRECT RSS FEEDS ─────────────────────────────────────────────────────
@@ -567,16 +573,33 @@ def days(a, b):
     return abs(_ord(a) - _ord(b))
 
 
+def _norm_title(t):
+    """Headline without the trailing ' - Publisher' / ' | Publisher', pending-translation tag, case and punctuation."""
+    t = re.sub(r"\s+\[English translation pending\]\s*$", "", t or "")
+    t = re.sub(r"\s+[-–—|]\s+[^-–—|]{2,40}$", "", t)
+    return re.sub(r"[^a-z0-9ąćęłńóśźż]+", " ", t.lower()).strip()
+
+
 def same_event(a, b):
     d = days(a, b)
     if d > 14:
         return ""
     if canon(a["links"][0]["url"]) == canon(b["links"][0]["url"]):
         return "R1 same article URL"
+    ta, tb = _norm_title(a.get("title_pl") or a["title"]), _norm_title(b.get("title_pl") or b["title"])
+    if d <= 45 and len(ta) > 25 and ta == tb:
+        return "R0 identical headline"
+    ea, eb = _norm_title(a["title"]), _norm_title(b["title"])
+    if d <= 45 and len(ea) > 25 and ea == eb:
+        return "R0 identical headline (English)"
     wa, wb = words(a["title"]), words(b["title"])
     j, n = jacc(wa, wb)
     if j >= 0.6:
         return "R2 near-identical headline"
+    if a.get("title_pl") and b.get("title_pl"):        # v13.4: original Polish headlines of translated items
+        j0, n0 = jacc(words(a["title_pl"]), words(b["title_pl"]))
+        if j0 >= 0.6 and n0 >= 3:
+            return "R2 near-identical headline (Polish original)"
     if d > 3:
         return ""
     if j >= 0.5 and n >= 3:
@@ -1092,7 +1115,7 @@ HISTORY_QUERIES = [
 ]
 BACKFILL_QUERIES = HISTORY_QUERIES
 BACKFILL_WINDOWS = int(os.environ.get("PPP_BACKFILL_WINDOWS") or ("36" if MODE == "history" else "6"))
-HISTORY_REV = "v13.2-years"  # v13.2: changing this restarts the history once
+HISTORY_REV = "v13.4-all-years"  # v13.2: changing this restarts the history once
 
 
 def history_months(today):
@@ -1372,6 +1395,8 @@ def main():
     before = len(kept)
     kept = dedupe(kept)
     print(f"Duplicate clean-up: merged {before - len(kept)} duplicate items")
+    rephrased = sum(1 for s in kept if HL.apply(s))            # v13.4: rule-based headline until the AI step rewrites it
+    print(f"Headlines: {rephrased} rephrased by rule · {sum(1 for s in kept if s.get('display_method') == 'ai')} by AI")
     for s in kept:
         s["cos_headline"] = headline_companies(s)
         if "priority" not in s or "scope_sections" not in s:

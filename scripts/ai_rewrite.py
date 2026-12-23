@@ -243,7 +243,7 @@ def good_sum(t, src, basis="article"):
 def apply(s, r):
     """Write one cached result into the item (safe to repeat after every feed refresh)."""
     if r.get("headline"):
-        s["display_title"] = r["headline"]
+        s["display_title"] = r["headline"]; s["display_method"] = "ai"
     if s.get("lang") == "pl" and r.get("title_en"):
         s["title_pl"] = s.get("title_pl") or s.get("title", "")
         s["title"] = r["title_en"]

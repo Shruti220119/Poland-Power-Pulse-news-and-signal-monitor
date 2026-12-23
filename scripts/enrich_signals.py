@@ -87,6 +87,8 @@ def status_of(s):
     summ = s.get("summary") or ""
     if s.get("summary_method") in ("ai", "article", "extract", "alternate-source") and words(summ) >= SUM_MIN_WORDS and not looks_polish(summ):
         return "thin" if s.get("source_basis") == "teaser" else "ready"
+    if words(s.get("summary_pl") or "") >= SUM_MIN_WORDS:   # article was read, only the English translation is missing
+        return "pending"
     return "unavailable" if s.get("summary_status") == "unavailable" else "pending"
 
 

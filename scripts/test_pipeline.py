@@ -310,3 +310,61 @@ class FetcherTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# ── v13.4: duplicates, headline fallback, tighter scope, summary status ─────
+class V134(unittest.TestCase):
+    def _item(self, i, title, url, pub="wnp.pl", date="2026-12-22", **kw):
+        s = {"id": i, "date": date, "title": title, "summary": "", "links": [{"url": url, "label": pub + " — article"}],
+             "cos": [], "publisher": pub, "tier": "specialist", "lang": "pl"}
+        s.update(kw)
+        return s
+
+    def test_scope_rejects_cars_chernobyl_foreign_csr(self):
+        for t in ["Test szybkiego Peugeota 508 PSE z wtyczką", "Sarkofag nad elektrownią w Czarnobylu nie jest już szczelny",
+                  "Fotowoltaika od ML System na budynku hotelu w Sztokholmie", "Recenzja gry Zapomniana kopalnia",
+                  "PGE Toruń przekazało gminie 55 tys. zł na wsparcie rodzin w potrzebie"]:
+            self.assertEqual(scope.judge(t, t, "", "pl")[0], "drop", t)
+
+    def test_scope_keeps_demolition_and_nuclear_water_permit(self):
+        for t in ["ZE PAK wstrzymał rozbiórkę byłej elektrowni Adamów",
+                  "Elektrownia jądrowa w Choczewie: jest pozwolenie na ujęcie wody"]:
+            self.assertEqual(scope.judge(t, t, "", "pl")[0], "keep", t)
+
+    def test_dedupe_merges_identical_and_translated_pairs(self):
+        import feed_fetcher as ff
+        a = self._item("a", "Boom na spółdzielnie energetyczne w Polsce. Zostało tylko kilka miejsc", "https://x.pl/1")
+        b = self._item("b", "Boom na spółdzielnie energetyczne w Polsce. Zostało tylko kilka miejsc", "https://x.pl/2")
+        c = self._item("c", "Energy cooperatives boom in Poland, only a few places left", "https://y.pl/1", translated=True,
+                       title_pl="Boom na spółdzielnie energetyczne w Polsce. Zostało tylko kilka miejsc")
+        out = ff.dedupe([a, b, c])
+        self.assertEqual(len(out), 1)
+
+    def test_dedupe_keeps_different_stories(self):
+        import feed_fetcher as ff
+        a = self._item("a", "PGE signs contract for 200 MW battery storage at Zarnowiec", "https://x.pl/1", lang="en")
+        b = self._item("b", "Tauron completes gas turbine installation at Jaworzno power plant", "https://x.pl/2", lang="en")
+        self.assertEqual(len(ff.dedupe([a, b])), 2)
+
+    def test_headline_fallback(self):
+        import headline as hl
+        h, how = hl.rephrase("How will Poland cope with winter peaks?",
+                             "Poland's grid operator PSE expects record demand of 27 GW in January, with reserves tight. Imports will help.")
+        self.assertEqual(how, "rule-lead"); self.assertIn("PSE", h); self.assertFalse(h.endswith("?"))
+        h, how = hl.rephrase("PGE signs contract for 200 MW battery - wnp.pl", "")
+        self.assertEqual(h, "PGE signs contract for 200 MW battery")
+
+    def test_headline_apply_skips_untranslated_polish_and_ai(self):
+        import headline as hl
+        self.assertFalse(hl.apply({"lang": "pl", "title": "Polski tytuł", "summary": ""}))
+        self.assertFalse(hl.apply({"lang": "en", "title": "Some English headline here", "display_method": "ai", "display_title": "X"}))
+        s = {"lang": "en", "title": "Some English headline here today", "summary": ""}
+        self.assertTrue(hl.apply(s)); self.assertTrue(s["display_title"])
+
+    def test_translation_missing_is_pending_not_unavailable(self):
+        s = {"summary": "", "summary_status": "unavailable", "summary_pl": " ".join(["słowo"] * 60)}
+        self.assertEqual(en.status_of(s), "pending")
+
+
+if __name__ == "__main__":
+    unittest.main()

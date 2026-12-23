@@ -1,4 +1,4 @@
-"""Poland Power Pulse - scope.py v1.1 (23 Dec 2026, stdlib only)
+"""Poland Power Pulse - scope.py v1.2 (23 Dec 2026, stdlib only)
 
 ONE shared definition of "is this item inside the monitoring scope?", used by
   - feed_fetcher.py (admission of new items + clean-up of every stored item on every run)
@@ -73,7 +73,9 @@ FOREIGN = rx(
     r"mexic\w*|meksyk\w*|brazil\w*|chile|china|chinese|chin(y|ach)|chińs\w*|japan\w*|japoni\w*|korea\w*|india|indian|"
     r"indi[ae]|indiach|indyjs\w*|australi\w*|vietnam\w*|taiwan\w*|africa\w*|afryk\w*|saudi|qatar\w*|katar\w*|emirat\w*|israel\w*|izrael\w*|"
     r"egypt\w*|kazakh\w*|azerbaij\w*|georgia|russia\w*|rosj\w*|rosyjs\w*|belarus\w*|białoru\w*|moldov\w*|scandinavi\w*|"
-    r"skandynaw\w*|nordic|balkan\w*|bałkan\w*|baltic states|kaliningrad\w*|dubai|niemc\w*|niemie\w*|chin\w*|ameryk\w*|japoni\w*|francj\w*|hiszpani\w*|włoch\w*|ukrain\w*|rosj\w*|litw\w*|słowac\w*|szwecj\w*|norwegi\w*|danii|finlandi\w*|malezj\w*)\b")
+    r"skandynaw\w*|nordic|balkan\w*|bałkan\w*|baltic states|kaliningrad\w*|dubai|czarnoby\w*|chernobyl|fukushima|sztokholm\w*|stockholm|"
+    r"\bterna\b|transgaz|zaporo\w*|zaporiz\w*|iran\w*|\birak\w*|syri\w*|wenezuel\w*|londyn\w*|london|pary[żz]\w*|berlin\w*|madryt\w*|rzym\w*|wiede[ńn]\w*|"
+    r"pra(ga|dze|gi)\b|wilno|wilnie|ryga|rydze|tallinn\w*|kij[oó]w\w*|kyiv|moskw\w*|moscow|mi[ńn]sk\w*|bukareszt\w*|budapeszt\w*|niemc\w*|niemie\w*|chin\w*|ameryk\w*|japoni\w*|francj\w*|hiszpani\w*|włoch\w*|ukrain\w*|rosj\w*|litw\w*|słowac\w*|szwecj\w*|norwegi\w*|danii|finlandi\w*|malezj\w*)\b")
 
 # ── 2. POWER SECTOR ────────────────────────────────────────────────────────
 POWER_STRONG = rx(
@@ -135,7 +137,7 @@ HARD_OFF = rx(
     # sport / entertainment / culture
     r"sponsor\w*", r"\bklub\w*", r"drużyn\w*|druzyn\w*", r"mecz\w*", r"\bliga\b|ligi\b|\bligę\b", r"esport|e-sport|league of legends|\bmsi\b",
     r"siatk\w*|piłk\w*|pilk\w*|koszyk\w*|hokej|żużel|zuzel|kibic\w*|zawodnik\w*|olimpi\w*|mistrzost\w*", r"\bsport\w*",
-    r"football|volleyball|basketball|handball|\bon loan\b|wisla plock|wisła płock|stadion\w*|stadium", r"tauron liga|pge narodow\w*|pge arena|orlen (wisła|wisla|team|oil)",
+    r"ślepsk|luk lublin|\bsiatkark\w*|football|volleyball|basketball|handball|\bon loan\b|wisla plock|wisła płock|stadion\w*|stadium", r"tauron liga|pge narodow\w*|pge arena|orlen (wisła|wisla|team|oil)",
     r"koncert\w*|concert|festiwal\w*|festival|teatr\w*|muzeum|museum|\bwystaw(a|y|ie|ach|ę|ą|om|ami)\b|\bwystawienniczy\w*|exhibition|\bfilm\w*|serial|horror|\bkin(o|ie)\b|\brap(er\w*|ow\w*)?\b|voice of poland|\btalent\b",
     r"dla turystów|trasa turystyczna|wakacj\w*|holiday|camping|domki|pole campingowe|pomysł na|horoskop|pogoda na|weather forecast|konsultant\w* snu|\bsnu\b|constellation energy",
     # CSR / education / HR / lifestyle
@@ -156,6 +158,10 @@ HARD_OFF = rx(
     r"zmarł|nie żyje|\bdied\b|obituar\w*|wypad\w* drogow\w*|car crash|ewakuacj\w* rannego|\bpożar\w* (domu|mieszkania|lasu)|sanepid",
     r"energy drink|napoj\w*|\bkawa\b|sklep\w*|butl\w* (z gaz|gazow)|\bbutle\b|\bkuchen\w*|piec\w* (kaflow|na drewno)|kominek|kominki|\bgrill\w*|stanow\w* pracy|coaching",
     r"artificial intelligence|sztuczn\w* inteligencj\w*|chatgpt|\bai\b(?! data cent)",
+    r"peugeot|\b508\b|test\w* samochod\w*|motoryzac\w*|\bsuv\b|ciężarówk\w*|\btrucks?\b|trucking|\bcarriers?\b|przewoźnik\w*|\blogisty\w*|spedyc\w*|\bnowa marka samochod\w*|car brand",
+    r"przekaz\w+ .{0,50}(tys\.? ?zł|złotych|zlotych)|wspiera\w* (rodzin\w*|potrzebując\w*|mieszkańców)|families in need|dzielimy się ciepłem|we share the warmth|\bzbiórk\w*|"
+    r"uzdatniania wody|water treatment|bezpieczeństwo wodne|water security",
+    r"recenzja gry|game review|\bgr[ay] (komputerow|planszow|wideo)\w*|\bgbx\b|technical analysis|analiza techniczna|smart gniazdk\w*",
     r"abortion|church|kośc(iół|iele|ioła)|\bpolice\b|policj\w*|murder|zabójstw\w*|\bcrime\b|przestęp\w*",
 )
 # war / defence / politics stories - only in scope with a concrete power-sector noun (not just "nuclear")
