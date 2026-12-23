@@ -1858,16 +1858,17 @@ document.addEventListener('keydown', e=>{ if(e.key==='Escape') nl('srcOverlay').
            judge (scope_status "keep"; "unsure" waits for the AI, "out" is never shown), (2) in English - Polish items without a verified
            translation are held back instead of being shown in Polish, and (3) has a real summary (summary_status "ready"/"thin"); items
            that are still waiting for their summary are shown for 14 days only, then held back until the summary exists. */
+        /* v13.4: only items judged out of scope ("out") or still undecided ("unsure") are held back. Everything else is shown in every
+           year, even while its English translation or summary is still being prepared (the browser translates what is on screen). */
         const hid = {scope: 0, translation: 0, summary: 0};
         const liveGate = x => {
-          if (x.scope_status !== 'keep') { hid.scope++; return false; }
-          if (x.lang === 'pl' && !x.translated) { hid.translation++; return false; }
-          const st = x.summary_status;
-          if (st === 'ready' || st === 'thin') return true;
-          if (st === 'pending' && (Date.now() - Date.parse(x.date)) < 14 * 864e5) return true;
-          hid.summary++; return false;
+          if (x.scope_status === 'out' || x.scope_status === 'unsure') { hid.scope++; return false; }
+          if (x.lang === 'pl' && !x.translated) hid.translation++;
+          if (!x.summary_status || x.summary_status === 'pending' || x.summary_status === 'unavailable') hid.summary++;
+          return true;
         };
-        const live = (sj.signals || []).filter(x => x && x.id && !ids.has(x.id)).filter(liveGate).map(x => (window.groundItem || (y => y))(normalise({...x, auto: true})));
+        const flagPending = x => (x.lang === 'pl' && !x.translated) ? Object.assign(x, {tr_pending: true, display_title: (x.title || '') + '  [English translation pending]'}) : x;
+        const live = (sj.signals || []).filter(x => x && x.id && !ids.has(x.id)).filter(liveGate).map(flagPending).map(x => (window.groundItem || (y => y))(normalise({...x, auto: true})));
         window.__feedHidden = hid;
         SIGNALS = SEED.concat(live);
         const ts = sj.updated || sj.generated;
@@ -5522,7 +5523,7 @@ a.nx-hl:hover{text-decoration:underline;color:var(--purple)}
             ${more.length ? `<span class="nx-also">Also: ${more.slice(0, 5).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)} ↗</a>`).join('')}</span>` : ''}</div>
         </div></td></tr>`;
     }).join('');
-    $('#view').innerHTML = `<div class="ntable panel"><p class="nx-disc">${window.__POLMODE ? '<b>Policies &amp; Regulation</b> — laws, acts, regulations, consultations, tariffs, auctions/support schemes and regulator decisions. ' : ''}${window.__POLMODE ? '' : 'Policy and regulatory news is listed separately under <b>Policies &amp; Regulation</b>. '}Each headline is shown with its summary, the original headline and a link to the source. Headlines and summaries are written for clarity; the original source remains authoritative.${(() => { const h = window.__feedHidden; if (!h || !(h.scope + h.translation + h.summary)) return ''; return ' <i>Held back until verified: ' + [h.scope && h.scope.toLocaleString('en-GB') + ' awaiting the Poland / monitoring-scope check', h.translation && h.translation.toLocaleString('en-GB') + ' awaiting translation', h.summary && h.summary.toLocaleString('en-GB') + ' awaiting a summary'].filter(Boolean).join(' · ') + '.</i>'; })()}</p>
+    $('#view').innerHTML = `<div class="ntable panel"><p class="nx-disc">${window.__POLMODE ? '<b>Policies &amp; Regulation</b> — laws, acts, regulations, consultations, tariffs, auctions/support schemes and regulator decisions. ' : ''}${window.__POLMODE ? '' : 'Policy and regulatory news is listed separately under <b>Policies &amp; Regulation</b>. '}Each headline is shown with its summary, the original headline and a link to the source. Headlines and summaries are written for clarity; the original source remains authoritative.${(() => { const h = window.__feedHidden; if (!h || !(h.scope + h.translation + h.summary)) return ''; return ' <i>Still being processed: ' + [h.scope && h.scope.toLocaleString('en-GB') + ' held back for the Poland / monitoring-scope check', h.translation && h.translation.toLocaleString('en-GB') + ' shown with English translation pending (translated in your browser as you scroll)', h.summary && h.summary.toLocaleString('en-GB') + ' shown with summary pending'].filter(Boolean).join(' · ') + '.</i>'; })()}</p>
       <table class="nx-table"><thead><tr><th style="width:120px">Date</th><th>Headline</th><th style="width:200px">Source</th></tr></thead><tbody>${rows}</tbody></table>${more ? `<div class="nx-more"><button type="button" data-nxmore>Show ${Math.min(300, more)} more</button><span>${list.length.toLocaleString('en-GB')} items · showing ${LIM.toLocaleString('en-GB')}</span></div>` : ''}</div>`;
   };
   function setNews(btn, open){
@@ -6230,6 +6231,158 @@ a.nx-hl:hover{text-decoration:underline;color:var(--purple)}
   const inSig=new Set(SIGNALS.map(s=>s.id));
   add.forEach(s=>{ if(!inSig.has(s.id)) SIGNALS.push(s); });
   render();
+})();
+</script>
+<script>
+/* ═══ Poland Power Pulse v13.4 add-on — duplicate merge + in-browser Polish→English translation ═══
+   1. dedupe(): identical headlines (English or Polish original), near-identical headlines and the same story reported twice are
+      shown once; the other publisher's link is kept under "Also".
+   2. Items whose English translation / summary is still missing are translated here, in the visitor's browser (no key needed),
+      for the rows that are on screen. Results are remembered in this browser, so each row is translated only once. */
+(function () {
+  'use strict';
+  const W = window;
+  const norm = t => String(t || '').replace(/\s+\[English translation pending\]\s*$/, '').replace(/\s+[-–—|]\s+[^-–—|]{2,40}$/, '')
+    .toLowerCase().replace(/[^a-z0-9ąćęłńóśźż]+/g, ' ').trim();
+  const toks = t => { const o = new Set(); norm(t).split(' ').forEach(w => { if (w.length > 3) o.add(w); }); return o; };
+  const jac = (a, b) => { let i = 0; a.forEach(x => { if (b.has(x)) i++; }); return i / Math.max(1, a.size + b.size - i); };
+  const ts = s => (s._ts = s._ts || Date.parse(s.date || '') || 0);
+  const rank = s => (s.auto ? 0 : 100) + (s.display_method === 'ai' ? 20 : 0) + (s.summary_status === 'ready' ? 10 : 0) + (s.translated ? 5 : 0) + (s.summary ? 2 : 0);
+
+  W.dedupe = dedupe = function (list) {
+    const out = [], byKey = new Map(), DAYS = 21 * 864e5;
+    list.forEach(s => {
+      if (s.dupOf) return;
+      const keys = [norm(s.title), norm(s.title_pl), norm(s.src_title)].filter(k => k.length > 25);
+      let hit = -1;
+      for (const k of keys) { if (byKey.has(k) && Math.abs(ts(out[byKey.get(k)]) - ts(s)) < 45 * 864e5) { hit = byKey.get(k); break; } }
+      if (hit < 0) {
+        s._t1 = s._t1 || toks(s.title); s._t2 = s._t2 || (s.title_pl ? toks(s.title_pl) : null);
+        for (let i = out.length - 1, n = 0; i >= 0 && n < 500; i--, n++) {
+          const o = out[i]; if (Math.abs(ts(o) - ts(s)) > DAYS) continue;
+          o._t1 = o._t1 || toks(o.title); o._t2 = o._t2 || (o.title_pl ? toks(o.title_pl) : null);
+          if ((o._t1.size >= 4 && s._t1.size >= 4 && jac(o._t1, s._t1) > 0.6) ||
+              (o._t2 && s._t2 && o._t2.size >= 4 && jac(o._t2, s._t2) > 0.6)) { hit = i; break; }
+        }
+      }
+      if (hit < 0) { out.push(s); keys.forEach(k => byKey.set(k, out.length - 1)); return; }
+      let keep = out[hit], drop = s;
+      if (rank(s) > rank(keep)) { keep = s; drop = out[hit]; out[hit] = s; }
+      const seen = new Set((keep.links || []).map(l => l.url));
+      (drop.links || []).forEach(l => { if (l && l.url && !seen.has(l.url)) { seen.add(l.url); (keep.links = keep.links || []).push({...l, label: (drop.publisher || '') + ' — also reported'}); } });
+      keys.forEach(k => byKey.set(k, hit));
+    });
+    return out;
+  };
+
+  /* ── browser translation ─────────────────────────────────────────────── */
+  const KEY = 'ppp_bt_v1';
+  let cache = {}; try { cache = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { cache = {}; }
+  let dirty = 0;
+  const save = () => { try { const ks = Object.keys(cache); if (ks.length > 6000) ks.slice(0, ks.length - 6000).forEach(k => delete cache[k]); localStorage.setItem(KEY, JSON.stringify(cache)); } catch (e) { /* storage full or blocked: still works for this visit */ } dirty = 0; };
+  const plLike = x => ((String(x).match(/[ąćęłńóśźż]/gi) || []).length / Math.max(1, String(x).length)) > 0.012;
+  const looksPl = x => plLike(x) || (String(x).toLowerCase().match(/(?:^|\s)(?:i|w|na|z|do|nie|się|jest|dla|oraz|że|po|od|przez|jak|co|ma|są|ws\.|czy)(?=\s|[,.:;?!]|$)/g) || []).length >= 2;
+  const sents = t => String(t || '').replace(/\s+/g, ' ').trim().split(/(?<=[.!?])\s+/).filter(Boolean);
+  const cut = (t, max) => { let o = '', n = 0; for (const x of sents(t)) { if (o && o.length + x.length > max) break; o += (o ? ' ' : '') + x; if (++n >= 5) break; } return o.slice(0, max); };
+  const stats = {fail: 0, done: 0, left: 0, off: false};
+
+  async function gtx(text) {
+    const r = await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=pl&tl=en&dt=t&q=' + encodeURIComponent(text));
+    if (!r.ok) throw new Error('gtx ' + r.status);
+    const j = await r.json(); return (j[0] || []).map(x => x[0] || '').join('');
+  }
+  async function mymemory(text) {
+    let out = '';
+    for (const part of (text.match(/[^.!?]+[.!?]*\s*/g) || [text]).reduce((a, x) => { const l = a[a.length - 1]; if (l !== undefined && (l + x).length < 450) a[a.length - 1] = l + x; else a.push(x); return a; }, [''])) {
+      const r = await fetch('https://api.mymemory.translated.net/get?langpair=pl|en&q=' + encodeURIComponent(part));
+      if (!r.ok) throw new Error('mm ' + r.status);
+      const j = await r.json(); const t = j && j.responseData && j.responseData.translatedText;
+      if (!t || /MYMEMORY WARNING/i.test(t)) throw new Error('mm quota'); out += (out ? ' ' : '') + t;
+    }
+    return out;
+  }
+  async function translate(text) {
+    for (const f of [gtx, mymemory]) {
+      try { const t = (await f(text) || '').trim(); if (t && t !== text && !plLike(t)) return t; } catch (e) { /* try the next provider */ }
+    }
+    return '';
+  }
+
+  const byId = () => { if (!W.__btMap || W.__btMapN !== SIGNALS.length) { W.__btMap = new Map(SIGNALS.map(s => [s.id, s])); W.__btMapN = SIGNALS.length; } return W.__btMap; };
+  const needT = s => s.auto && s.lang === 'pl' && !s.translated && (s.title_pl || s.title);
+  const needS = s => s.auto && (!s.summary || plLike(s.summary)) && (s.summary_pl || (plLike(s.source_text) ? s.source_text : ''));
+
+  function apply(s, c) {
+    if (c.t && needT(s)) {
+      const same = c.t === (s.title_pl || s.title);
+      if (!same) { s.title_pl = s.title_pl || s.title; s.title = c.t; s.src_title = s.title_pl; s.src_en = c.t; }
+      s.translated = true; s.tr_pending = false; s.display_title = c.t;
+    }
+    if (c.s && needS(s)) { s.summary = c.s; s.summary_method = s.summary_method && s.summary_method !== 'unavailable' ? s.summary_method : 'browser'; if (!s.summary_status || s.summary_status === 'pending' || s.summary_status === 'unavailable') s.summary_status = 'thin'; }
+  }
+  function applyCached() { const m = byId(); Object.keys(cache).forEach(id => { const s = m.get(id); if (s) apply(s, cache[id]); }); }
+
+  async function work(s) {
+    const c = cache[s.id] || {};
+    if (needT(s) && !c.t) { const src = String(s.title_pl || s.title).slice(0, 400); c.t = looksPl(src) ? await translate(src) : src; }   /* already English: no request */
+    if (needS(s) && !c.s) c.s = await translate(cut(s.summary_pl || s.source_text, 900));
+    if (!c.t && !c.s) { stats.fail++; return; }
+    stats.fail = 0; cache[s.id] = c; apply(s, c); stats.done++;
+    if (++dirty >= 15) save();
+    paint(s);
+  }
+  function paint(s) {
+    const tr = document.querySelector('#view tr.nrow[data-sid="' + CSS.escape(s.id) + '"]'); if (!tr) return;
+    const a = tr.querySelector('.nx-hl'); if (a) a.textContent = W.pppDisplayTitle ? W.pppDisplayTitle(s) : s.title;
+    const p = tr.nextElementSibling; if (!p) return;
+    const sm = p.querySelector('.nx-sum'); const t = W.pppSummary ? W.pppSummary(s).text : s.summary; if (sm && t) sm.textContent = t;
+    if (s.title_pl && !p.querySelector('.nx-tr-added') && !/English translation of the original/.test(p.innerHTML)) {
+      const o = p.querySelector('.nx-orig'); if (o) { o.setAttribute('lang', 'pl'); o.firstChild && (o.firstChild.textContent = s.title_pl + ' ');
+        const lab = o.previousElementSibling; if (lab) lab.textContent = 'Original headline (Polish)';
+        const l2 = document.createElement('span'); l2.className = 'nx-lab nx-tr-added'; l2.textContent = 'English translation of the original headline';
+        const p2 = document.createElement('p'); p2.className = 'nx-orig'; p2.lang = 'en'; p2.textContent = s.title;
+        o.after(l2, p2); }
+    }
+  }
+
+  const queue = []; let running = 0;
+  function pump() {
+    while (running < 4 && queue.length && !stats.off) {
+      const s = queue.shift(); running++;
+      work(s).catch(() => { stats.fail++; }).finally(() => {
+        s._btBusy = false; running--; stats.left = queue.length;
+        if (stats.fail >= 8) { stats.off = true; queue.length = 0; }
+        badge(); setTimeout(pump, 120);
+      });
+    }
+    if (!queue.length && !running && dirty) save();
+  }
+  function badge() {
+    let b = document.getElementById('ppp-bt'); if (!b) { b = document.createElement('div'); b.id = 'ppp-bt';
+      b.style.cssText = 'position:fixed;right:14px;bottom:14px;z-index:50;background:#2b2233;color:#fff;font:12px/1.4 system-ui,sans-serif;padding:6px 10px;border-radius:6px;opacity:.92;display:none';
+      document.body.appendChild(b); }
+    if (stats.off) { b.style.display = 'block'; b.textContent = 'Browser translation is unavailable right now (the translation service did not answer). Polish headlines stay as published.'; setTimeout(() => { b.style.display = 'none'; }, 9000); return; }
+    b.style.display = (queue.length || running) ? 'block' : 'none'; b.textContent = 'Translating to English… ' + (queue.length + running) + ' left';
+  }
+  function scan() {
+    const vh = (W.innerHeight || 900) + 700; let n = 0;
+    document.querySelectorAll('#view tr.nrow[data-sid]').forEach(r => {
+      const y = r.getBoundingClientRect().top; if (y < -700 || y > vh || n > 120) return;
+      const s = byId().get(r.getAttribute('data-sid'));
+      if (s && (needT(s) || needS(s)) && !queue.includes(s) && !s._btBusy) { s._btBusy = true; queue.push(s); n++; }
+    });
+    if (n) { stats.left = queue.length; badge(); pump(); }
+  }
+  let tmr = 0;
+  const later = () => { clearTimeout(tmr); tmr = setTimeout(scan, 200); };
+  W.addEventListener('scroll', later, {passive: true}); W.addEventListener('resize', later);
+  function watch() { applyCached(); scan(); }
+  const viewEl = document.getElementById('view');
+  if (viewEl && 'MutationObserver' in W) new MutationObserver(later).observe(viewEl, {childList: true});   /* whatever redraws the list, rows get scanned */
+  setInterval(() => { if (!stats.off) scan(); }, 2500);       /* safety net: also catches redraws that happen while the page is still loading */
+  const prev = renderNews;
+  renderNews = function () { applyCached(); const r = prev.apply(this, arguments); setTimeout(watch, 0); return r; };
+  W.pppBrowserTranslate = {cache: () => cache, stats, scan, queue: () => queue.length, watch};
 })();
 </script>
 </body></html>
