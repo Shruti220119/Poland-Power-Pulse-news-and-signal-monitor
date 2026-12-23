@@ -1,4 +1,4 @@
-"""Poland Power Pulse - scope.py v1.2 (23 Dec 2026, stdlib only)
+"""Poland Power Pulse - scope.py v1.3 (23 Dec 2026, stdlib only)
 
 ONE shared definition of "is this item inside the monitoring scope?", used by
   - feed_fetcher.py (admission of new items + clean-up of every stored item on every run)
@@ -45,6 +45,7 @@ def rx(*parts):
 POLAND_STRONG = rx(
     r"\bpoland\b", r"\bpoland['’]s\b", r"\bpolish\b", r"\bpolsk\w*", r"\bw polsce\b", r"\bpolak\w*", r"\bpolsc\w*",
     r"\bkse\b",
+    r"\b(budryk|knur[oó]w\w*|pniówek|pniowek|bobrek|bogdanka|bełchat[oó]w\w*|belchat[oó]w\w*|turów|turow|kozienic\w*|połaniec|polaniec|opole power|jaworzn\w*|rybnik\w*|ostrołęk\w*|ostroleka|choczew\w*|lubiatowo|żarnowiec|zarnowiec|baltic power|baltica|bałtyk (ii|iii))\b",
     # Polish power-sector institutions and companies
     r"\b(pge|tauron|enea|energa|pgnig|pse|ure|tge|gaz-system|ze ?pak|polenergia|pej|pgg|bogdanka|jsw|"
     r"węglokoks|weglokoks|nabe|nfoś\w*|nfos\w*|osge|synthos green\w*|columbus|respect energy|polsat plus|"
@@ -73,6 +74,7 @@ FOREIGN = rx(
     r"mexic\w*|meksyk\w*|brazil\w*|chile|china|chinese|chin(y|ach)|chińs\w*|japan\w*|japoni\w*|korea\w*|india|indian|"
     r"indi[ae]|indiach|indyjs\w*|australi\w*|vietnam\w*|taiwan\w*|africa\w*|afryk\w*|saudi|qatar\w*|katar\w*|emirat\w*|israel\w*|izrael\w*|"
     r"egypt\w*|kazakh\w*|azerbaij\w*|georgia|russia\w*|rosj\w*|rosyjs\w*|belarus\w*|białoru\w*|moldov\w*|scandinavi\w*|"
+    r"\b(eu|ue)\b|\beuro(pe|pa|pean|pejsk\w*)\b|eurostat|\bunii europejskiej\b|unia europejska|global\w*|worldwide|\bworld\b|\bświat\w*|international|międzynarodow\w*|"
     r"skandynaw\w*|nordic|balkan\w*|bałkan\w*|baltic states|kaliningrad\w*|dubai|czarnoby\w*|chernobyl|fukushima|sztokholm\w*|stockholm|"
     r"\bterna\b|transgaz|zaporo\w*|zaporiz\w*|iran\w*|\birak\w*|syri\w*|wenezuel\w*|londyn\w*|london|pary[żz]\w*|berlin\w*|madryt\w*|rzym\w*|wiede[ńn]\w*|"
     r"pra(ga|dze|gi)\b|wilno|wilnie|ryga|rydze|tallinn\w*|kij[oó]w\w*|kyiv|moskw\w*|moscow|mi[ńn]sk\w*|bukareszt\w*|budapeszt\w*|niemc\w*|niemie\w*|chin\w*|ameryk\w*|japoni\w*|francj\w*|hiszpani\w*|włoch\w*|ukrain\w*|rosj\w*|litw\w*|słowac\w*|szwecj\w*|norwegi\w*|danii|finlandi\w*|malezj\w*)\b")
@@ -207,6 +209,29 @@ def power_level(head, body=""):
     return ""
 
 
+# v1.3: the News Feed carries NEWS only - no opinion, commentary, analysis, interviews, explainers or how-to pieces.
+OPINION = rx(r"[\[(]\s*(analiza|komentarz|opinia|wywiad|felieton|felietony|publicystyka|blog|podcast|rozmowa|raport specjalny|analysis|opinion|commentary|interview|op-ed)\s*[\])]",
+             r"^\s*(analiza|komentarz|opinia|wywiad|felieton|rozmowa|analysis|opinion|commentary|interview|op-ed|editorial)\s*[:|\-–—]",
+             r"\bop-ed\b|\bfelieton\w*|\bwywiad\w*|\binterview\b|\bpodcast\w*|\bwebinar\w*|\bpublicystyk\w*|\bkomentarz\w*|\bopinia\b|\bopinion\b|\bcommentary\b|\beditorial\b",
+             r"\bpopieram\b|\buważam\b|moim zdaniem|w mojej opinii|\bI believe\b|\bmy view\b",
+             r"\bjak (odliczyć|wybrać|założyć|złożyć|obliczyć|zmniejszyć|uzyskać|zacząć|oszczędzać|skorzystać)\b|\bile (kosztuj\w*|zarabia\w*|zapłacisz|można zarobić)\b|\bporadnik\w*|krok po kroku|\bhow to\b|\bexplained\b|what you need to know|\bczy warto\b|\bwarto\b.*\?")
+QUESTION = re.compile(r"^(czy|dlaczego|co|kto|skąd|po co|czego|why|what|who|will|is|are|can|could|should|does|do)\b.*\?\s*$", re.I)
+COLUMNIST = re.compile(r"^([A-ZŁŚŻĆ][a-ząćęłńóśźż]+)(/[A-ZŁŚŻĆ][a-ząćęłńóśźż]+)?:\s+\S")
+SURNAME = re.compile(r"(ski|cki|dzki|zki|ska|cka|dzka|wicz|czyk|ik|yk|ak|ek|ewicz|owicz|man|ner)$")
+
+
+def is_opinion(head, publisher=""):
+    """Opinion / analysis / interview / explainer / how-to wording, a question headline, or an expert-column byline ('Jakóbik: ...')."""
+    h = (head or "").strip()
+    if OPINION.search(h) or QUESTION.match(h):
+        return True
+    m = COLUMNIST.match(h)
+    if m and re.search(r"biznesalert|energetyka24|wysokienapiecie|wysokie napi|cire|rp\.pl|obserwator", (publisher or ""), re.I):
+        names = [n for n in m.group(0).split(":")[0].split("/")]
+        return all(SURNAME.search(n) for n in names)
+    return False
+
+
 def judge(title, title_pl="", summary="", lang="en", publisher=""):
     """Rule-based scope test on the headline (+ summary as supporting evidence). See module docstring."""
     head = _head(title_pl, title)  # Polish original and its translation are both inspected
@@ -217,6 +242,8 @@ def judge(title, title_pl="", summary="", lang="en", publisher=""):
     m = HARD_OFF.search(head)
     if m:
         return "drop", f"off-topic wording: {m.group(0)[:30]}"
+    if is_opinion(title_pl or title, publisher) or is_opinion(title, publisher):
+        return "drop", "opinion / analysis / interview / how-to - the News Feed carries news only"
     if official:  # PSE / URE / TGE / PEJ / ministries: Polish and power by definition
         return "keep", ""
     pol = poland_level(head, body, lang)

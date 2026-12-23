@@ -346,6 +346,25 @@ class V134(unittest.TestCase):
         b = self._item("b", "Tauron completes gas turbine installation at Jaworzno power plant", "https://x.pl/2", lang="en")
         self.assertEqual(len(ff.dedupe([a, b])), 2)
 
+    def test_opinion_and_analysis_are_not_news(self):
+        for t, pub in [("Jakóbik/Marszałkowski: Historia wciąż ciąży na Gazociągu Jamalskim (ANALIZA)", "BiznesAlert.pl"),
+                       ("Sęk: Polski rynek fotowoltaiczny nadrabia zaległości (ROZMOWA)", "BiznesAlert.pl"),
+                       ("Czy to koniec kopalni odkrywkowych w Polsce?", "Polityka.pl"),
+                       ("Jak odliczyć od podatku panele fotowoltaiczne", "WysokieNapiecie"),
+                       ("Opinion: Poland's grid needs more storage", "Energy Post")]:
+            self.assertEqual(scope.judge(t, t, "", "pl", pub)[0], "drop", t)
+        for t in ["Tauron potwierdza cyberatak. Mówi, co powinni zrobić klienci", "PGE podpisało umowę na magazyn energii 200 MW",
+                  "URE: nowa taryfa dla Tauron Dystrybucja"]:
+            self.assertEqual(scope.judge(t, t, "", "pl", "Money.pl")[0], "keep", t)
+
+    def test_eu_wide_and_global_news_is_out_of_scope(self):
+        for t in ["Renewable energy sources accounted for 50.7% of electricity production in the EU in Q3 2026 – Eurostat",
+                  "Udział OZE w produkcji energii elektrycznej w UE wyniósł 50,7 proc. – Eurostat", "EU gas storage falls to 57.5% as winter withdrawals accelerate",
+                  "Global coal demand set to hit a record 8.9 billion tonnes, IEA says"]:
+            self.assertEqual(scope.judge(t, t, "", "pl", "PAP Biznes")[0], "drop", t)
+        for t in ["The share of renewable energy in the EU rose to 26.6% in 2025, in Poland it was 16.9%", "Komisja Europejska zatwierdziła polski rynek mocy"]:
+            self.assertEqual(scope.judge(t, t, "", "pl", "PAP Biznes")[0], "keep", t)
+
     def test_headline_fallback(self):
         import headline as hl
         h, how = hl.rephrase("How will Poland cope with winter peaks?",
