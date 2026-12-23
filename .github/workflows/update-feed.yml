@@ -6,13 +6,13 @@ on:
   workflow_dispatch: # "Run workflow" button + self-chaining 30-minute loop
     inputs:
       mode:
-        description: "live = normal update (also adds up to 6 months of 2020-2021 history) · history = only collect 2020-2021 history (~15 months per run, ~12 min)"
+        description: "live = normal update (also adds up to 6 months of history) · history = only collect history, 2020 to today (36 months per run, ~18 min; run twice)"
         required: false
         default: "live"
         type: choice
         options: [live, history]
       backfill_windows:
-        description: "Months of 2020-2021 history to collect in this run (blank = 6 in live mode, 36 in history mode; 0 = none)"
+        description: "Months of history (2020 to today) to collect in this run (blank = 6 in live mode, 36 in history mode; 0 = none)"
         required: false
         default: ""
   push: # run straight away when the scripts or source list change
