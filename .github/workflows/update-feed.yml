@@ -3,19 +3,19 @@ on:
   schedule:
     # Backup trigger only. The 30-minute cycle is driven by the "schedule-next" job below.
     - cron: "7,37 * * * *"
-  workflow_dispatch:                # "Run workflow" button + self-chaining 30-minute loop
+  workflow_dispatch: # "Run workflow" button + self-chaining 30-minute loop
     inputs:
       mode:
-        description: "live = normal update (also adds 6 months of 2020+ history) · history = only collect 2020+ history (36 months, ~18 min)"
+        description: "live = normal update (also adds up to 6 months of 2020-2021 history) · history = only collect 2020-2021 history (~15 months per run, ~12 min)"
         required: false
         default: "live"
         type: choice
         options: [live, history]
       backfill_windows:
-        description: "Months of history to collect in this run (blank = 6 in live mode, 36 in history mode; 0 = none)"
+        description: "Months of 2020-2021 history to collect in this run (blank = 6 in live mode, 36 in history mode; 0 = none)"
         required: false
         default: ""
-  push:                             # run straight away when the scripts or source list change
+  push: # run straight away when the scripts or source list change
     branches: [main]
     paths:
       - "scripts/**"
@@ -23,14 +23,14 @@ on:
       - ".github/workflows/update-feed.yml"
 permissions:
   contents: write
-  pages: write                      # request a GitHub Pages rebuild
-  actions: write                    # start the next run of this workflow (30-minute loop)
+  pages: write # request a GitHub Pages rebuild
+  actions: write # start the next run of this workflow (30-minute loop)
 # v10.5: NO workflow-level concurrency. Only the update job is locked (below), under a
 # new name, so it can never queue behind runs started by older versions of this file.
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 55             # v12.3: fetch (25) + summaries & translation (10) + saving
+    timeout-minutes: 55 # v12.3: fetch (25) + summaries & translation (10) + saving
                                     # so the job was killed before "Commit updated data"
     concurrency:
       group: feed-update-v105
@@ -55,8 +55,20 @@ jobs:
             if [ ! -f "$f" ]; then echo "::error::Missing $f - upload it to this exact folder"; missing=1; fi
           done
           mkdir -p data
-          if ! grep -q "v13" scripts/feed_fetcher.py; then
-            echo "::error::scripts/feed_fetcher.py is an OLD version - upload fetcher v13.0."; missing=1
+          # v13.3: the fetcher must be v13.3 (2020-2021 history, 2022-2023 skipped, no item cap by default)
+          if ! grep -q 'FETCHER_VERSION = "v13.3"' scripts/feed_fetcher.py; then
+            echo "::error::scripts/feed_fetcher.py is an OLD version - upload fetcher v13.3."; missing=1
+          fi
+          # v13.3: scope.py v1.1 (fixed pumped-storage / coal / US / India / wystawa patterns)
+          if ! grep -q "scope.py v1.1" scripts/scope.py; then
+            echo "::warning::scripts/scope.py is not v1.1 - upload the version with the regex fixes."
+          fi
+          # v13.3: the fetcher no longer contains the old scope helpers - other scripts must not import them
+          if grep -nE "from feed_fetcher import|feed_fetcher\.(is_poland|in_scope|IN_SCOPE|CORE|NOT_POWER|PL_MARK)" scripts/enrich_signals.py scripts/ai_rewrite.py; then
+            echo "::error::enrich_signals.py / ai_rewrite.py use old helpers removed from feed_fetcher.py v13.3 - use scope.py instead."; missing=1
+          fi
+          if [ "$missing" = "0" ]; then
+            python -m py_compile scripts/feed_fetcher.py scripts/scope.py || { echo "::error::feed_fetcher.py or scope.py has a syntax error (damaged copy?)"; missing=1; }
           fi
           if [ "$missing" = "0" ] && [ -d tests ]; then
             # 28 offline checks: scope rules, translation fallbacks, paywall ladder, AI validation. A damaged upload fails here, not in production.
@@ -64,18 +76,28 @@ jobs:
           fi
           exit $missing
       - name: Fetch sources (existing + additional)
-        timeout-minutes: 30         # v12.3: fetch + batched translation
+        timeout-minutes: 30 # fetcher stops itself after 23 min (STEP_LIMIT)
         env:
           AZURE_TRANSLATOR_KEY: ${{ secrets.AZURE_TRANSLATOR_KEY }}
           AZURE_TRANSLATOR_REGION: ${{ secrets.AZURE_TRANSLATOR_REGION }}
-          PPP_MODE: ${{ github.event.inputs.mode || 'live' }}                          # v12: live | history
-          PPP_BACKFILL_WINDOWS: ${{ github.event.inputs.backfill_windows }}             # v12: blank = 6 (live) / 36 (history)
+          PPP_MODE: ${{ github.event.inputs.mode || 'live' }} # live | history
+          PPP_BACKFILL_WINDOWS: ${{ github.event.inputs.backfill_windows }} # blank = 6 (live) / 36 (history)
+          # v13.3: optional repository variables (Settings -> Secrets and variables -> Actions -> Variables).
+          # Not set / blank = the script default.
+          PPP_HISTORY_YEARS: ${{ vars.PPP_HISTORY_YEARS }} # default "2020,2021"
+          PPP_SKIP_YEARS: ${{ vars.PPP_SKIP_YEARS }} # default "2022,2023"
+          PPP_MAX_PER_YEAR: ${{ vars.PPP_MAX_PER_YEAR }} # default 0 = no limit per year
+          PPP_MAX_ITEMS: ${{ vars.PPP_MAX_ITEMS }} # default 0 = no overall limit
         run: |
-          [ -z "$PPP_BACKFILL_WINDOWS" ] && unset PPP_BACKFILL_WINDOWS
+          for v in PPP_BACKFILL_WINDOWS PPP_HISTORY_YEARS PPP_SKIP_YEARS PPP_MAX_PER_YEAR PPP_MAX_ITEMS; do
+            if [ -z "${!v}" ]; then unset "$v"; fi
+          done
+          echo "History years: ${PPP_HISTORY_YEARS:-2020,2021 (default)} · skipped years: ${PPP_SKIP_YEARS:-2022,2023 (default)}"
+          echo "Limits: per year ${PPP_MAX_PER_YEAR:-none} · total ${PPP_MAX_ITEMS:-none}"
           python scripts/feed_fetcher.py
       - name: Write summaries and translate Polish items
-        timeout-minutes: 15         # v12.3: enrich_signals v2.1 stops itself after PPP_ENRICH_MINUTES
-        continue-on-error: true     # a slow or failed article read must not block publishing
+        timeout-minutes: 15 # enrich_signals stops itself after PPP_ENRICH_MINUTES
+        continue-on-error: true # a slow or failed article read must not block publishing
         env:
           AZURE_TRANSLATOR_KEY: ${{ secrets.AZURE_TRANSLATOR_KEY }}
           AZURE_TRANSLATOR_REGION: ${{ secrets.AZURE_TRANSLATOR_REGION }}
@@ -95,15 +117,27 @@ jobs:
           sig = json.load(open("data/signals.json"))
           print("Fetcher:", sig.get("fetcher"), "· signals.json updated =", sig.get("updated"))
           print("Run finished:", s.get("run_finished_utc"))
-          print("Translation:", s.get("translation"), "· scope filter:", s.get("scope_filter", "OLD - upload fetcher v12.3"))
+          print("Translation:", s.get("translation"), "· scope filter:", s.get("scope_filter", "OLD - upload fetcher v13.3"))
           print("Websites OK:", s.get("websites_ok"), "/", s.get("websites_read_directly"))
           print("Additional sources checked:", a.get("checked_this_run"), "/", a.get("live_sources"),
                 "· read OK:", a.get("with_at_least_one_ok_read"))
           print("New items this run:", s.get("new_items_this_run"), "· items in feed:", len(sig.get("signals", [])))
+          print("Limits: per year", s.get("max_per_year") or "none", "· total", s.get("max_items") or "none")
           b = s.get("backfill", {})
-          print("Mode:", s.get("mode"), "· coverage from:", s.get("coverage_start"), "· earliest item in feed:", s.get("earliest_item"))
-          print("History: next month to collect", b.get("next_month"), "· complete:", b.get("complete"), "· months this run:", b.get("windows_this_run"), "· items this run:", b.get("items"))
-          print("Items by year:", s.get("items_by_year"))
+          print("Mode:", s.get("mode"), "· history years:", s.get("history_years"), "· skipped years:", s.get("skipped_years"),
+                "· earliest item in feed:", s.get("earliest_item"))
+          print("History: next month to collect", b.get("next_month"), "· complete:", b.get("complete"),
+                "· months collected:", b.get("months_collected"), "/", b.get("months_total"),
+                "· months this run:", b.get("windows_this_run"), "· items this run:", b.get("items"))
+          by_year = s.get("items_by_year", {})
+          print("Items by year:", by_year)
+          bad = [y for y in by_year if y in (s.get("skipped_years") or [])]
+          if bad:
+              print("::warning::Items from skipped years are still in the feed:", bad)
+          size = os.path.getsize("data/signals.json") / 1e6
+          print(f"signals.json size: {size:.1f} MB")
+          if size > 45:
+              print("::warning::signals.json is over 45 MB (GitHub warns at 50 MB, rejects 100 MB). Set the PPP_MAX_PER_YEAR variable, e.g. 5000.")
           sg = sig.get("signals", [])
           cnt = lambda k, v: sum(1 for x in sg if x.get(k) == v)
           print("Scope status:", {v: cnt("scope_status", v) for v in ("keep", "unsure")}, "· summary status:", {v: cnt("summary_status", v) for v in ("ready", "thin", "pending", "unavailable")})
@@ -114,7 +148,7 @@ jobs:
         if: always()
         run: |
           echo "pushed=false" >> "$GITHUB_OUTPUT"
-          git config user.name  "ppp-bot"
+          git config user.name "ppp-bot"
           git config user.email "ppp-bot@users.noreply.github.com"
           for f in data/signals.json data/feed_status.json data/site_watch.json; do
             if [ -f "$f" ]; then git add -f "$f" || echo "::warning::could not stage $f"; else echo "::warning::$f was not written this run"; fi
