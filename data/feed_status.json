@@ -1,6 +1,6 @@
 {
- "run_started_utc": "2026-12-24T20:07:05+00:00",
- "run_finished_utc": "2026-12-24T20:12:41+00:00",
+ "run_started_utc": "2026-12-24T20:25:35+00:00",
+ "run_finished_utc": "2026-12-24T20:31:07+00:00",
  "fetcher": "v13.4",
  "translation": "OFF",
  "scope_filter": "v13 scope.py (Poland AND power-sector topic) + AI judge",
@@ -42,25 +42,17 @@
  "read_by_site_feed": 39,
  "read_by_news_page": 94,
  "google_news_safety_net": "on",
- "new_items_this_run": 15,
+ "new_items_this_run": 7,
  "new_item_ids": [
-  "live-a5faa53e6d",
-  "live-7b71eca59f",
-  "live-54b3f9dc56",
-  "live-f8df735377",
-  "live-b292e538ad",
-  "live-52eb7027e9",
-  "live-1bedff4800",
-  "live-ca8c649b24",
-  "live-c719464d1d",
-  "live-b619bdd60d",
-  "live-f1ac2a2a02",
-  "live-91a9aa5fcb",
-  "live-087cbae9f0",
-  "live-da3f2c8f53",
-  "live-a873649237"
+  "live-3be90f16bc",
+  "live-00e4f4107b",
+  "live-a8af8b3c3f",
+  "live-5509ae94f0",
+  "live-654cc15937",
+  "live-337e4a58b2",
+  "live-60b9e16b22"
  ],
- "items_in_feed": 4373,
+ "items_in_feed": 4368,
  "max_items": 0,
  "max_per_year": 0,
  "history_years": [
@@ -73,7 +65,7 @@
   2026
  ],
  "skipped_years": [],
- "polish_items_waiting_for_translation": 1948,
+ "polish_items_waiting_for_translation": 1940,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -1304,10 +1296,7 @@
     "https://www.orlen.pl/pl"
    ],
    "items": 0,
-   "page_errors": [
-    "https://www.orlen.pl/en/about-the-company/media/press-releases-categories/all: Remote end closed connection without response"
-   ],
-   "links_on_page": 45,
+   "links_on_page": 59,
    "status": "ok"
   },
   {
@@ -1948,8 +1937,8 @@
    "read": [
     "https://tradersunion.com/"
    ],
-   "items": 0,
-   "links_on_page": 70,
+   "items": 1,
+   "links_on_page": 69,
    "status": "ok"
   },
   {
@@ -1975,7 +1964,7 @@
     "https://ua.news/"
    ],
    "items": 0,
-   "links_on_page": 42,
+   "links_on_page": 40,
    "status": "ok"
   },
   {
@@ -2158,7 +2147,7 @@
     "https://tech.yahoo.com/news/"
    ],
    "items": 0,
-   "links_on_page": 181,
+   "links_on_page": 180,
    "status": "ok"
   },
   {
@@ -2203,7 +2192,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 33,
-   "only_found_here": 11
+   "only_found_here": 10
   },
   {
    "source": "pl-official2",
@@ -2250,8 +2239,8 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 38,
-   "only_found_here": 11
+   "items": 37,
+   "only_found_here": 10
   },
   {
    "source": "pl-press2",
@@ -2266,15 +2255,15 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 46,
-   "only_found_here": 19
+   "items": 47,
+   "only_found_here": 20
   },
   {
    "source": "int-press2",
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 42,
+   "items": 43,
    "only_found_here": 8
   },
   {
@@ -2282,8 +2271,8 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 56,
-   "only_found_here": 9
+   "items": 58,
+   "only_found_here": 11
   },
   {
    "source": "pl-official3",
@@ -2291,7 +2280,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 36,
-   "only_found_here": 5
+   "only_found_here": 4
   },
   {
    "source": "pl-gov2",
@@ -2306,7 +2295,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 68,
+   "items": 69,
    "only_found_here": 22
   },
   {
@@ -2323,7 +2312,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 47,
-   "only_found_here": 16
+   "only_found_here": 18
   },
   {
    "source": "int-official4",
@@ -2380,7 +2369,7 @@
    ],
    "status": "ok",
    "items": 3,
-   "out_of_scope": 41,
+   "out_of_scope": 42,
    "new_items": 0
   },
   {
@@ -2525,7 +2514,7 @@
    "status": "ok",
    "items": 6,
    "out_of_scope": 1,
-   "new_items": 1
+   "new_items": 0
   },
   {
    "source": "GAZ-SYSTEM",
@@ -2560,7 +2549,7 @@
    ],
    "status": "ok",
    "items": 2,
-   "out_of_scope": 14,
+   "out_of_scope": 15,
    "new_items": 0
   },
   {
@@ -2644,7 +2633,7 @@
    ],
    "status": "ok",
    "items": 2,
-   "out_of_scope": 2,
+   "out_of_scope": 1,
    "new_items": 1
   },
   {
@@ -2907,8 +2896,8 @@
     "https://news.google.com/rss/search?q=site:rp.pl+(energ+OR+jądrow+OR+PGE)&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 15,
-   "out_of_scope": 25,
+   "items": 16,
+   "out_of_scope": 26,
    "new_items": 2
   },
   {
@@ -3052,7 +3041,7 @@
    ],
    "status": "ok",
    "items": 10,
-   "out_of_scope": 73,
+   "out_of_scope": 72,
    "new_items": 3
   },
   {
@@ -3137,7 +3126,7 @@
    "status": "ok",
    "items": 5,
    "out_of_scope": 2,
-   "new_items": 0
+   "new_items": 1
   },
   {
    "source": "Westinghouse / Bechtel — Poland nuclear",
@@ -3305,7 +3294,7 @@
    "status": "ok",
    "items": 7,
    "out_of_scope": 93,
-   "new_items": 3
+   "new_items": 2
   },
   {
    "source": "Poland-24",
@@ -3402,7 +3391,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 26,
+   "items": 27,
    "out_of_scope": 13
   },
   {
@@ -3411,14 +3400,14 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 20,
-   "out_of_scope": 41
+   "out_of_scope": 42
   },
   {
    "source": "Scope search [pl] (\"magazyn energii\" OR \"magazyny energii\" OR fotowo",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 47,
+   "items": 48,
    "out_of_scope": 10
   },
   {
@@ -3426,7 +3415,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 39,
+   "items": 40,
    "out_of_scope": 11
   },
   {
@@ -3442,7 +3431,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 42,
+   "items": 44,
    "out_of_scope": 10
   },
   {
@@ -3466,8 +3455,8 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 18,
-   "out_of_scope": 27
+   "items": 19,
+   "out_of_scope": 26
   },
   {
    "source": "Scope search [en] Poland (\"data centre\" OR \"data center\" OR \"smart m",
@@ -3482,8 +3471,8 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 57,
-   "out_of_scope": 43
+   "items": 54,
+   "out_of_scope": 46
   },
   {
    "source": "Scope search [en] Poland (\"just transition\" OR \"coal mining\" OR mine",
@@ -3507,7 +3496,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 9,
-   "out_of_scope": 13
+   "out_of_scope": 12
   },
   {
    "source": "Scope search [pl] (wodór OR \"pompy ciepła\" OR LNG OR \"rynek gazu\" OR",
@@ -3530,11 +3519,11 @@
  "items_by_year": {
   "2020": 880,
   "2021": 1188,
-  "2022": 33,
+  "2022": 34,
   "2023": 34,
   "2024": 85,
-  "2025": 470,
-  "2026": 1683
+  "2025": 471,
+  "2026": 1676
  },
  "not_monitored": [
   {
@@ -4415,7 +4404,7 @@
     "ok": 2,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 15,
+    "items_found_this_run": 16,
     "items_in_feed_under_this_name": 0,
     "note": ""
    },
@@ -5062,7 +5051,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 0,
-    "items_in_feed_under_this_name": 7,
+    "items_in_feed_under_this_name": 6,
     "note": ""
    },
    {
@@ -5223,8 +5212,8 @@
     "ok": 2,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 7,
-    "items_in_feed_under_this_name": 21,
+    "items_found_this_run": 8,
+    "items_in_feed_under_this_name": 20,
     "note": ""
    },
    {
