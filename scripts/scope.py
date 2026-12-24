@@ -1,4 +1,4 @@
-"""Poland Power Pulse - scope.py v1.3 (23 Dec 2026, stdlib only)
+"""Poland Power Pulse - scope.py v1.5 (24 Dec 2026, stdlib only)
 
 ONE shared definition of "is this item inside the monitoring scope?", used by
   - feed_fetcher.py (admission of new items + clean-up of every stored item on every run)
@@ -163,6 +163,8 @@ HARD_OFF = rx(
     r"peugeot|\b508\b|test\w* samochod\w*|motoryzac\w*|\bsuv\b|ciężarówk\w*|\btrucks?\b|trucking|\bcarriers?\b|przewoźnik\w*|\blogisty\w*|spedyc\w*|\bnowa marka samochod\w*|car brand",
     r"przekaz\w+ .{0,50}(tys\.? ?zł|złotych|zlotych)|wspiera\w* (rodzin\w*|potrzebując\w*|mieszkańców)|families in need|dzielimy się ciepłem|we share the warmth|\bzbiórk\w*|"
     r"uzdatniania wody|water treatment|bezpieczeństwo wodne|water security",
+    r"\bkolej(ow\w+|i|ą)\b|\bwagon\w*|\brailway\w*|\brail\b|\bzator\w* kolej\w*",
+    r"home modernization|energy vampire|wampir\w* energetyczn\w*|dom\w* energooszczędn\w*|energooszczędn\w* dom\w*|modernizacj\w* dom\w*|energy[- ]saving home",
     r"recenzja gry|game review|\bgr[ay] (komputerow|planszow|wideo)\w*|\bgbx\b|technical analysis|analiza techniczna|smart gniazdk\w*",
     r"abortion|church|kośc(iół|iele|ioła)|\bpolice\b|policj\w*|murder|zabójstw\w*|\bcrime\b|przestęp\w*",
 )
@@ -213,8 +215,10 @@ def power_level(head, body=""):
 OPINION = rx(r"[\[(]\s*(analiza|komentarz|opinia|wywiad|felieton|felietony|publicystyka|blog|podcast|rozmowa|raport specjalny|analysis|opinion|commentary|interview|op-ed)\s*[\])]",
              r"^\s*(analiza|komentarz|opinia|wywiad|felieton|rozmowa|analysis|opinion|commentary|interview|op-ed|editorial)\s*[:|\-–—]",
              r"\bop-ed\b|\bfelieton\w*|\bwywiad\w*|\binterview\b|\bpodcast\w*|\bwebinar\w*|\bpublicystyk\w*|\bkomentarz\w*|\bopinia\b|\bopinion\b|\bcommentary\b|\beditorial\b",
+             r"\banalityk\w*|\banalysts?\b|\beksperc\w*|\bexperts?\b|\bzdaniem\b|target price|cena docelowa|według analityków",
+             r"\"[^\"]{4,45}\".{0,70}\b(could|may|might|możemy|mogą|zagraża|uderza|hits|threat\w*)\b|\b(could|may) miss\b|zaprzepa\w+",
              r"\bpopieram\b|\buważam\b|moim zdaniem|w mojej opinii|\bI believe\b|\bmy view\b",
-             r"\bjak (odliczyć|wybrać|założyć|złożyć|obliczyć|zmniejszyć|uzyskać|zacząć|oszczędzać|skorzystać)\b|\bile (kosztuj\w*|zarabia\w*|zapłacisz|można zarobić)\b|\bporadnik\w*|krok po kroku|\bhow to\b|\bexplained\b|what you need to know|\bczy warto\b|\bwarto\b.*\?")
+             r"\bjak (zgrać|połączyć|dobrać|zamontować|odliczyć|wybrać|założyć|złożyć|obliczyć|zmniejszyć|uzyskać|zacząć|oszczędzać|skorzystać)\b|\bile (kosztuj\w*|zarabia\w*|zapłacisz|można zarobić)\b|\bporadnik\w*|krok po kroku|\bhow to\b|\bexplained\b|what you need to know|\bczy warto\b|\bwarto\b.*\?")
 QUESTION = re.compile(r"^(czy|dlaczego|co|kto|skąd|po co|czego|why|what|who|will|is|are|can|could|should|does|do)\b.*\?\s*$", re.I)
 COLUMNIST = re.compile(r"^([A-ZŁŚŻĆ][a-ząćęłńóśźż]+)(/[A-ZŁŚŻĆ][a-ząćęłńóśźż]+)?:\s+\S")
 SURNAME = re.compile(r"(ski|cki|dzki|zki|ska|cka|dzka|wicz|czyk|ik|yk|ak|ek|ewicz|owicz|man|ner)$")
@@ -232,6 +236,16 @@ def is_opinion(head, publisher=""):
     return False
 
 
+GENERIC_MARKET = re.compile(r"gas market|rynek gazu|rynku gazu|gas prices?|ceny gazu|cen gazu|oil (market|prices?)|rynek ropy|rynku ropy|ceny ropy|ropa naftowa|oil and gas|"
+                            r"coal (market|prices?)|rynek węgla|ceny węgla|lng (market|prices?)|fuel prices?|ceny paliw|prices of (gas|oil|coal)|brent|\bttf\b", re.I)
+# v1.4: heat pumps are in the monitoring scope (section I) only as a power-market / policy / grid story - not as products, offers or installation advice.
+HEATPUMP = re.compile(r"pomp\w* ciepła|pomp ciepla|heat pumps?\b", re.I)
+HEATPUMP_NEWS = re.compile(r"program\w*|dotacj\w*|dopłat\w*|nabór|ustaw\w*|rozporządz\w*|regulac\w*|taryf\w*|przepis\w*|\bkpo\b|czyste powietrze|nfo[śs]igw|ets ?2|"
+                           r"prawo energet\w*|prawie energet\w*|przył[ąa]cz\w*|connection|wielkoskal\w*|large-scale|ciepłown\w*|ciepłownicz\w*|district heat\w*|ogrzej\w*|zasad\w*|rules|podatk\w*|\btax\w*|opłat\w*|\bue chce|deklaracj\w*|ceeb|"
+                           r"sprzeda[żz]\w*|rynek|rynku|statystyk\w*|\bpspc\b|\bpsg\b|\bsiec\w*|sieci|obciążeni\w*|zapotrzebowani\w*|moc\b|"
+                           r"subsid\w*|subsidy|grant|policy|regulat\w*|tariff\w*|market|sales|demand|grid|load|programme|scheme|law|act\b", re.I)
+
+
 def judge(title, title_pl="", summary="", lang="en", publisher=""):
     """Rule-based scope test on the headline (+ summary as supporting evidence). See module docstring."""
     head = _head(title_pl, title)  # Polish original and its translation are both inspected
@@ -242,12 +256,16 @@ def judge(title, title_pl="", summary="", lang="en", publisher=""):
     m = HARD_OFF.search(head)
     if m:
         return "drop", f"off-topic wording: {m.group(0)[:30]}"
+    if HEATPUMP.search(head) and not HEATPUMP_NEWS.search(head):
+        return "drop", "heat pump product / offer / installation story - only market, policy and grid stories are in scope"
     if is_opinion(title_pl or title, publisher) or is_opinion(title, publisher):
         return "drop", "opinion / analysis / interview / how-to - the News Feed carries news only"
     if official:  # PSE / URE / TGE / PEJ / ministries: Polish and power by definition
         return "keep", ""
     pol = poland_level(head, body, lang)
     pwr = power_level(head, body)
+    if pol != "strong" and GENERIC_MARKET.search(head):   # v1.4: a gas / oil / coal market or price story needs Poland in the headline itself
+        return "drop", "gas / oil / coal market story without Poland in the headline"
     if not pol:
         return "drop", "no Polish link"
     if not pwr:

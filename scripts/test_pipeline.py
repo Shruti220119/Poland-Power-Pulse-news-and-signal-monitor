@@ -365,11 +365,45 @@ class V134(unittest.TestCase):
         for t in ["The share of renewable energy in the EU rose to 26.6% in 2025, in Poland it was 16.9%", "Komisja Europejska zatwierdziła polski rynek mocy"]:
             self.assertEqual(scope.judge(t, t, "", "pl", "PAP Biznes")[0], "keep", t)
 
+    def test_heat_pumps_only_as_market_policy_grid_news(self):
+        for t in ["Pompy ciepła Stiebel Eltron w ofercie Corab", "Jak przygotować pompę ciepła do sezonu zimowego?", "Recenzja kompaktowej pompy ciepła od Panasonic"]:
+            self.assertEqual(scope.judge(t, t, "", "pl", "Gramwzielone.pl")[0], "drop", t)
+        for t in ["PGE Toruń uruchomi dwie wielkoskalowe pompy ciepła", "Nowe wymogi dla pomp ciepła w Prawie energetycznym", "Koniec dotacji do pomp ciepła w programie Czyste Powietrze"]:
+            self.assertEqual(scope.judge(t, t, "", "pl", "Gramwzielone.pl")[0], "keep", t)
+
+    def test_fact_headline_for_bond_story(self):
+        import headline as hl
+        h, how = hl.rephrase("Billions of zlotys for nuclear power in Poland. Construction of a nuclear power plant is gaining momentum",
+                             "Another several billion zlotys have been allocated to one of the largest energy investments in Polish history. "
+                             "Polskie Elektrownie Jądrowe (Polish Nuclear Power Plants) received PLN 8 billion in government bonds for further preparations "
+                             "for the construction of the first nuclear power plant. The total value of the bonds transferred to date amounts to PLN 12.6 billion.")
+        self.assertEqual(how, "rule-fact"); self.assertEqual(h, "Polskie Elektrownie Jądrowe received PLN 8 billion in government bonds")
+
+    def test_analyst_views_rail_home_and_heat_pump_makers_are_out(self):
+        for t, pub in [("The \"biggest failure\" hits the Polish energy market. We could miss important goals", "wnp.pl"),
+                       ("There is no shortage of coal, but there is no shortage of wagons. Problems of the Polish energy sector", "Rzeczpospolita"),
+                       ("From an \"energy vampire\" to class B. Almost 30 years of home modernization in numbers", "Gramwzielone.pl"),
+                       ("LG to produce heat pumps in Poland", "Google News"), ("Photovoltaics can earn more. Analysts point to new opportunities", "wnp.pl")]:
+            self.assertEqual(scope.judge(t, t, "", "pl", pub)[0], "drop", t)
+        self.assertEqual(scope.judge("Poland approves draft revised NECP with 2030-2040 outlook", "", "", "pl", "PAP")[0], "keep")
+
+    def test_ai_step_stops_at_its_deadline(self):
+        import ai_rewrite as ar, time as _t
+        old = ar.DEADLINE
+        try:
+            ar.DEADLINE = _t.time() - 1
+            with self.assertRaises(ar.Stop):
+                ar._check()
+            ar.DEADLINE = _t.time() + 60
+            ar._check()
+        finally:
+            ar.DEADLINE = old
+
     def test_headline_fallback(self):
         import headline as hl
         h, how = hl.rephrase("How will Poland cope with winter peaks?",
                              "Poland's grid operator PSE expects record demand of 27 GW in January, with reserves tight. Imports will help.")
-        self.assertEqual(how, "rule-lead"); self.assertIn("PSE", h); self.assertFalse(h.endswith("?"))
+        self.assertIn(how, ("rule-lead", "rule-fact")); self.assertIn("PSE", h); self.assertFalse(h.endswith("?"))
         h, how = hl.rephrase("PGE signs contract for 200 MW battery - wnp.pl", "")
         self.assertEqual(h, "PGE signs contract for 200 MW battery")
 

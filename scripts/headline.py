@@ -52,6 +52,16 @@ def sentence_case(t):
     return " ".join(out)
 
 
+def crisp(t):
+    """Two-sentence headlines ('Billions for nuclear. Construction gaining momentum') keep the informative first sentence;
+    quote marks, 'Watch:'-style labels and trailing source names go."""
+    t = re.sub(r"[\"“”„]", "", t)
+    parts = [x for x in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9ĄĆĘŁŃÓŚŹŻ])", t) if x.strip()]
+    if len(parts) >= 2 and len(_words(t)) > 14 and len(_words(parts[0])) >= 5 and not re.search(r"\d\.$", parts[0]):
+        t = parts[0]
+    return t.rstrip(" .!")
+
+
 def trim_long(t, limit=20):
     """A headline that runs on (RSS title carrying the whole lead) is cut at the first natural break."""
     if len(_words(t)) <= limit:
@@ -95,11 +105,57 @@ def lead(summary, title):
     return ""
 
 
+VERB = re.compile(r"\b(signed|signs|received|receives|awarded|launch\w*|approv\w*|plans?|planned|will|has|have|had|start\w*|complet\w*|acquir\w*|won|win|open\w*|announc\w*|"
+                  r"increas\w*|fell|rose|raise\w*|select\w*|appl\w*|issu\w*|agree\w*|build|builds|built|invest\w*|expect\w*|allocat\w*|grant\w*|publish\w*|propos\w*|"
+                  r"adopt\w*|extend\w*|cancel\w*|delay\w*|postpon\w*|reach\w*|sell|sold|buy|bought|connect\w*|commission\w*|submit\w*|decid\w*|confirm\w*|name[sd]?|appoint\w*)\b", re.I)
+NUM = re.compile(r"\b\d[\d.,]*\s?(%|pln|eur|mw|gw|mwh|gwh|bn|billion|million|mln|mld|kv|tpa|bcm|twh)|\b(pln|eur|usd)\s?\d", re.I)
+CUT = re.compile(r"\s+(for further|for the|for a|to finance|to fund|in order to|as part of|aimed at|which|that|because|while|after|following|under|so that|according to|including)\b.*$", re.I)
+FILLER = re.compile(r"^(another|also|in addition|moreover|meanwhile|however|according to .{0,40}?,)\s+", re.I)
+
+
+def fact_headline(summary, title):
+    """The sentence of the summary that carries an actor, an action and a figure, cut after the figure - e.g.
+    'Polskie Elektrownie Jądrowe received PLN 8 billion in government bonds'."""
+    best, best_sc = "", 0
+    for k, sent in enumerate(SENT.split((summary or "").strip())[:6]):
+        sent = re.sub(r"\([^)]{0,90}\)", "", sent).strip()
+        n = len(_words(sent))
+        if n < 6 or n > 60 or re.search(r"(czytaj|read more|subscribe|cookies|copyright|zaloguj|\b(reported|published|wrote|posted) on\b|it is known|latest (economic )?(news|information))", sent, re.I):
+            continue
+        sc = (2 if NUM.search(sent) else 0) + (2 if VERB.search(sent) else 0) + (1 if re.match(r"[A-ZŁŚŻĆ0-9]", sent) and not FILLER.match(sent) else 0) - 0.3 * k
+        if sc > best_sc:
+            best, best_sc = sent, sc
+    if best_sc < 3:
+        return ""
+    h = best.rstrip(".!")
+    m = NUM.search(h)
+    if m and len(_words(h)) > 16:                       # cut the explanatory tail after the figure
+        tail = CUT.search(h, m.end())
+        if tail:
+            h = h[:tail.start()]
+    h = FILLER.sub("", h).strip(" ,;:-")
+    if len(_words(h)) > 20:
+        h = TAIL.sub("", h)
+    if len(_words(h)) > 20:
+        h = re.split(r"[,;:] ", h)[0]
+    h = re.sub(r"\s+", " ", h)
+    if (not VERB.search(h) or "|" in h or re.match(r"(in|on|at|from|due to|by|as of|since|during|it|they|this|these|those|he|she|also|prices|the project|the company|the plant|the auctions?|a |an |the (following|first|last) )\b|(january|february|march|april|may|june|july|august|september|october|november|december)\b|\d{1,2} (jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)", h, re.I)
+            or re.search(r"\b(the|of|a|an|in|to|with|for|and|or|by|at|on|from)$", h, re.I)):
+        return ""
+    a, b = _set(h), _set(title)
+    if not (6 <= len(_words(h)) <= 20) or (a and b and len(a & b) / len(a | b) > 0.85):
+        return ""
+    return h[:1].upper() + h[1:]
+
+
 def rephrase(title, summary=""):
     t = clean_title(title)
     if not t:
         return "", ""
-    t = trim_long(sentence_case(t)).rstrip(".")
+    t = crisp(trim_long(sentence_case(t)))
+    fh = fact_headline(summary, t)
+    if fh:
+        return fh, "rule-fact"
     cand = lead(summary, t)
     ov = len(_set(cand) & _set(t))
     if cand and ov >= 1 and (weak(t) or ov >= 3) and not re.search(r"\b(portal|slogan|edition|website|newsletter)\b", cand, re.I):

@@ -94,6 +94,15 @@ def save(path, obj):
 
 
 # ── providers ────────────────────────────────────────────────────────────────
+WATCHDOG_GRACE = 240
+DEADLINE = T0 + BUDGET + 90          # v2.1: no retry loop or wait may run past this - the job limit is 40 min, the default budget 25
+
+
+def _check():
+    if time.time() > DEADLINE:
+        raise Stop("time budget reached - progress is saved, the next run continues")
+
+
 class Stop(Exception):
     pass
 
@@ -112,7 +121,7 @@ class Empty(Exception):
     """The server answered, but not with JSON (empty body, HTML page, proxy message)."""
 
 
-def _post(url, headers, body, timeout=120):
+def _post(url, headers, body, timeout=75):
     req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers)
     with urllib.request.urlopen(req, timeout=timeout) as r:
         raw = r.read().decode("utf-8", "replace")
@@ -128,6 +137,7 @@ def _anthropic(system, payload):
             "messages": [{"role": "user", "content": json.dumps(payload, ensure_ascii=False)}]}
     hdr = {"x-api-key": ANTHROPIC_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json"}
     for attempt in range(4):
+        _check()
         try:
             out = _post("https://api.anthropic.com/v1/messages", hdr, body)
             return ANTHROPIC_MODEL, _json_items("".join(c.get("text", "") for c in out.get("content", [])))
@@ -158,6 +168,7 @@ def _gh_headers():
 
 def _github(system, payload):
     while GH_MODELS:
+        _check()
         model = GH_MODELS[0]
         body = {"model": model, "temperature": 0.2, "max_tokens": 3500,
                 "messages": [{"role": "system", "content": system},
@@ -331,6 +342,17 @@ def main():
     def finish():
         apply_exclusions(doc, excluded, keep_ids)
         save(DATA, doc); save(CACHE, {**cache, "_tries": tries, "_excluded": excluded})
+
+    def _watchdog():                       # last resort: whatever is stuck (slow site, hung socket), save what exists and end the run
+        while time.time() < T0 + BUDGET + WATCHDOG_GRACE:
+            time.sleep(1)
+        print("WATCHDOG: time budget exceeded - saving the finished items and stopping", flush=True)
+        try:
+            finish()
+        except Exception as e:
+            print("watchdog save failed:", e)
+        os._exit(0)
+    threading.Thread(target=_watchdog, daemon=True).start()
 
     prov = provider()
     if "--apply-only" in sys.argv or not prov:
