@@ -30,6 +30,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Write AI headlines and summaries from the original articles
+        timeout-minutes: 33                  # ends this step first, so the Save step below still runs
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # recommended: Claude writes the headlines/summaries (no daily cap)
           PPP_ANTHROPIC_MODEL: ${{ vars.PPP_ANTHROPIC_MODEL }}  # optional, default claude-haiku-5-5
@@ -37,6 +38,7 @@ jobs:
           PPP_AI_MINUTES: ${{ github.event.inputs.minutes || '25' }}
         run: python scripts/ai_rewrite.py
       - name: Save
+        if: always()                         # also when the step above was cut off: finished items are kept
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

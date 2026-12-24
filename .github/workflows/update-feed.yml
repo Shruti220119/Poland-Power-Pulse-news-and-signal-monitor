@@ -59,9 +59,9 @@ jobs:
           if ! grep -q 'FETCHER_VERSION = "v13.4"' scripts/feed_fetcher.py; then
             echo "::error::scripts/feed_fetcher.py is an OLD version - upload fetcher v13.4."; missing=1
           fi
-          # v13.3: scope.py v1.3 (fixed pumped-storage / coal / US / India / wystawa patterns)
-          if ! grep -q "scope.py v1.3" scripts/scope.py; then
-            echo "::warning::scripts/scope.py is not v1.3 - upload the version with the regex fixes."
+          # v13.3: scope.py v1.5 (fixed pumped-storage / coal / US / India / wystawa patterns)
+          if ! grep -q "scope.py v1.5" scripts/scope.py; then
+            echo "::warning::scripts/scope.py is not v1.5 - upload the version with the regex fixes."
           fi
           # v13.3: the fetcher no longer contains the old scope helpers - other scripts must not import them
           if grep -nE "from feed_fetcher import|feed_fetcher\.(is_poland|in_scope|IN_SCOPE|CORE|NOT_POWER|PL_MARK)" scripts/enrich_signals.py scripts/ai_rewrite.py; then
@@ -72,7 +72,7 @@ jobs:
           fi
           TESTDIR=""; [ -d tests ] && TESTDIR=tests; [ -z "$TESTDIR" ] && [ -f scripts/test_pipeline.py ] && TESTDIR=scripts
           if [ "$missing" = "0" ] && [ -n "$TESTDIR" ]; then
-            # 36 offline checks: scope rules, duplicates, headlines, translation fallbacks, paywall ladder, AI validation. A damaged upload fails here, not in production.
+            # 41 offline checks: scope rules, duplicates, headlines, translation fallbacks, paywall ladder, AI validation. A damaged upload fails here, not in production.
             python -m unittest discover -s "$TESTDIR" -p "test_*.py" > "$RUNNER_TEMP/selftest.log" 2>&1 || { tail -40 "$RUNNER_TEMP/selftest.log"; echo "::error::Self-test failed - a script was damaged or is an old version"; missing=1; }
           fi
           exit $missing
