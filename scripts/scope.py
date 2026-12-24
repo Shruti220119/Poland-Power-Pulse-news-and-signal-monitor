@@ -67,7 +67,7 @@ FOREIGN = rx(
     r"\b(german\w*|niem(cy|iec|czech|iecki\w*)|czech\w*|czes\w*|lithuan\w*|litw\w*|litewsk\w*|ukrain\w*|slovak\w*|"
     r"słowac\w*|romani\w*|rumun\w*|spain|spanish|hiszpan\w*|portug\w*|swed\w*|szwec\w*|denmark|danish|dani[ai]|duńsk\w*|"
     r"norw\w*|finland|finnish|finlandi\w*|fińsk\w*|estoni\w*|eston\w*|latvi\w*|łotw\w*|france|french|francj\w*|francus\w*|"
-    r"britain|british|\buk\b|england|scotland|wielk\w* brytani\w*|brytyjs\w*|ireland|irish|irlandi\w*|netherlands|dutch|"
+    r"britain|british|\buk\b|u\.k\.?|england|scotland|wielk\w* brytani\w*|brytyjs\w*|ireland|irish|irlandi\w*|netherlands|dutch|"
     r"holandi\w*|belgi\w*|ital\w*|włosk\w*|włoch\w*|austri\w*|swiss|switzerland|szwajcar\w*|hungar\w*|węgier\w*|węgrz\w*|"
     r"bulgari\w*|bułgar\w*|greece|greek|grecj\w*|croati\w*|chorwac\w*|serbi\w*|slovenia\w*|turkey|turkish|turcj\w*|"
     r"united states|(?-i:USA?)|\bu\.s\.|america\w*|ameryk\w*|stan\w* zjednoczon\w*|texas|california|canad\w*|kanad\w*|"
@@ -183,6 +183,10 @@ def _head(*parts):
     return " ".join(p for p in parts if p).strip()
 
 
+# v1.5: a Polish company's project abroad ("... to deploy reactors in the U.K.") is not Poland power-sector news
+ABROAD = rx(r"\b(in|for|to|w|we|na|do)\s+(the\s+)?(u\.?k\.?|uk|britain|germany|lithuania|czech\w*|slovakia|romania|ukraine|spain|france|sweden|finland|estonia|latvia|usa?|u\.s\.|canada|india|japan|netherlands|bulgaria|hungary|niemczech|wielkiej brytanii|litwie|czechach|rumunii|ukrainie|szwecji|finlandii|estonii|łotwie|usa)\b")
+IN_POLAND = rx(r"\bpoland\b|\bpolsk[aięą]\b|polsce|polski|cyberatak\w*|cyber ?attack|dla polski|polish (grid|market|power|nuclear|plant|project|system)|polski\w* (rynek|system|sieć)")
+
 def _words(t):
     return len(re.findall(r"\w+", t or ""))
 
@@ -264,6 +268,8 @@ def judge(title, title_pl="", summary="", lang="en", publisher=""):
         return "keep", ""
     pol = poland_level(head, body, lang)
     pwr = power_level(head, body)
+    if ABROAD.search(head) and not IN_POLAND.search(head):
+        return "drop", "project or deal abroad by a Polish company - not Poland power-sector news"
     if pol != "strong" and GENERIC_MARKET.search(head):   # v1.4: a gas / oil / coal market or price story needs Poland in the headline itself
         return "drop", "gas / oil / coal market story without Poland in the headline"
     if not pol:

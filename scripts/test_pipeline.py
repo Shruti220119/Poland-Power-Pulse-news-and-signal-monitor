@@ -314,6 +314,9 @@ if __name__ == "__main__":
 
 # ── v13.4: duplicates, headline fallback, tighter scope, summary status ─────
 class V134(unittest.TestCase):
+    def test_foreign_project(self):
+        self.assertEqual(scope.judge('Polish company SGE hopes to deploy 14 BWRX-300 reactors in U.K','','','en','Google News')[0],'drop')
+
     def _item(self, i, title, url, pub="wnp.pl", date="2026-12-22", **kw):
         s = {"id": i, "date": date, "title": title, "summary": "", "links": [{"url": url, "label": pub + " — article"}],
              "cos": [], "publisher": pub, "tier": "specialist", "lang": "pl"}
