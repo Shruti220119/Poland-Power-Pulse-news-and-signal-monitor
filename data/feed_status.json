@@ -1,6 +1,6 @@
 {
- "run_started_utc": "2026-12-25T18:31:22+00:00",
- "run_finished_utc": "2026-12-25T18:36:47+00:00",
+ "run_started_utc": "2026-12-25T18:49:41+00:00",
+ "run_finished_utc": "2026-12-25T18:57:15+00:00",
  "fetcher": "v13.4",
  "translation": "OFF",
  "scope_filter": "v13 scope.py (Poland AND power-sector topic) + AI judge",
@@ -43,25 +43,22 @@
  "read_by_site_feed": 39,
  "read_by_news_page": 93,
  "google_news_safety_net": "on",
- "new_items_this_run": 15,
+ "new_items_this_run": 12,
  "new_item_ids": [
-  "live-c3b0a821ce",
-  "live-b7691d5d55",
-  "live-a8af8b3c3f",
-  "live-a5faa53e6d",
-  "live-27f9d80252",
-  "live-f8df735377",
-  "live-b1cc231214",
-  "live-a3788297f5",
-  "live-52eb7027e9",
-  "live-1bedff4800",
-  "live-c719464d1d",
-  "live-248840a2e4",
-  "live-087cbae9f0",
-  "live-a873649237",
-  "live-6dd59046c8"
+  "live-832766e02b",
+  "live-3be90f16bc",
+  "live-dbe6c8c9f7",
+  "live-eb7ae4fe16",
+  "live-5325bc26ea",
+  "live-4f51b938ea",
+  "live-c2ce30b543",
+  "live-2e8d1a6cdd",
+  "live-6f3e7ee13c",
+  "live-5509ae94f0",
+  "live-eee39eec62",
+  "live-52017ae7e8"
  ],
- "items_in_feed": 4427,
+ "items_in_feed": 4388,
  "max_items": 0,
  "max_per_year": 0,
  "history_years": [
@@ -74,7 +71,7 @@
   2026
  ],
  "skipped_years": [],
- "polish_items_waiting_for_translation": 1341,
+ "polish_items_waiting_for_translation": 1146,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -683,10 +680,7 @@
     "https://energa-operator.pl/aktualnosci"
    ],
    "items": 0,
-   "links_on_page": 23,
-   "page_errors": [
-    "https://energa-operator.pl/aktualnosci: Remote end closed connection without response"
-   ],
+   "links_on_page": 37,
    "status": "ok"
   },
   {
@@ -1305,10 +1299,7 @@
     "https://www.orlen.pl/pl"
    ],
    "items": 0,
-   "links_on_page": 14,
-   "page_errors": [
-    "https://www.orlen.pl/pl: Remote end closed connection without response"
-   ],
+   "links_on_page": 59,
    "status": "ok"
   },
   {
@@ -1949,7 +1940,7 @@
    "read": [
     "https://tradersunion.com/"
    ],
-   "items": 1,
+   "items": 0,
    "links_on_page": 70,
    "status": "ok"
   },
@@ -2112,7 +2103,10 @@
     "https://www.windpowermonthly.com/news"
    ],
    "items": 0,
-   "links_on_page": 232,
+   "page_errors": [
+    "https://www.windpowermonthly.com/: The read operation timed out"
+   ],
+   "links_on_page": 51,
    "status": "ok"
   },
   {
@@ -2204,7 +2198,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 21,
-   "only_found_here": 4
+   "only_found_here": 3
   },
   {
    "source": "pl-official2",
@@ -2251,7 +2245,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 33,
+   "items": 34,
    "only_found_here": 9
   },
   {
@@ -2260,15 +2254,15 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 55,
-   "only_found_here": 24
+   "only_found_here": 23
   },
   {
    "source": "int-press",
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 47,
-   "only_found_here": 19
+   "items": 46,
+   "only_found_here": 18
   },
   {
    "source": "int-press2",
@@ -2324,7 +2318,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 64,
-   "only_found_here": 20
+   "only_found_here": 22
   },
   {
    "source": "int-official4",
@@ -2340,7 +2334,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 84,
-   "only_found_here": 21
+   "only_found_here": 22
   },
   {
    "source": "pl-press4",
@@ -2354,9 +2348,9 @@
    "source": "int-press4",
    "checked": true,
    "method": "Google News safety net",
-   "status": "error",
-   "error": "HTTP Error 429: Too Many Requests",
-   "items": 0
+   "status": "ok",
+   "items": 50,
+   "only_found_here": 10
   }
  ],
  "extra_google_news": [
@@ -2526,7 +2520,7 @@
    "status": "ok",
    "items": 5,
    "out_of_scope": 1,
-   "new_items": 2
+   "new_items": 0
   },
   {
    "source": "GAZ-SYSTEM",
@@ -2730,7 +2724,7 @@
    "status": "ok",
    "items": 6,
    "out_of_scope": 2,
-   "new_items": 3
+   "new_items": 2
   },
   {
    "source": "Instrat Foundation",
@@ -2860,9 +2854,9 @@
     "https://news.google.com/rss/search?q=site:businessinsider.com.pl+(energ+OR+PGE+OR+Tauron+OR+Orlen)&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 15,
-   "out_of_scope": 85,
-   "new_items": 7
+   "items": 14,
+   "out_of_scope": 86,
+   "new_items": 8
   },
   {
    "source": "Money.pl",
@@ -2945,7 +2939,7 @@
    ],
    "status": "ok",
    "items": 7,
-   "out_of_scope": 62,
+   "out_of_scope": 61,
    "new_items": 3
   },
   {
@@ -3114,7 +3108,7 @@
    "status": "ok",
    "items": 3,
    "out_of_scope": 7,
-   "new_items": 1
+   "new_items": 0
   },
   {
    "source": "KGHM — SMR / own generation",
@@ -3306,7 +3300,7 @@
    "status": "ok",
    "items": 7,
    "out_of_scope": 93,
-   "new_items": 3
+   "new_items": 2
   },
   {
    "source": "Poland-24",
@@ -3403,7 +3397,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 28,
+   "items": 27,
    "out_of_scope": 10
   },
   {
@@ -3459,8 +3453,8 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 39,
-   "out_of_scope": 13
+   "items": 37,
+   "out_of_scope": 15
   },
   {
    "source": "Scope search [pl] (\"centra danych\" OR \"liczniki zdalnego odczytu\" OR",
@@ -3508,7 +3502,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 6,
-   "out_of_scope": 11
+   "out_of_scope": 12
   },
   {
    "source": "Scope search [pl] (wodór OR \"pompy ciepła\" OR LNG OR \"rynek gazu\" OR",
@@ -3529,13 +3523,13 @@
  ],
  "earliest_item": "2020-01-02",
  "items_by_year": {
-  "2020": 869,
-  "2021": 1171,
+  "2020": 868,
+  "2021": 1160,
   "2022": 36,
   "2023": 40,
-  "2024": 87,
+  "2024": 86,
   "2025": 467,
-  "2026": 1757
+  "2026": 1731
  },
  "not_monitored": [
   {
@@ -3610,7 +3604,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 3,
-    "items_in_feed_under_this_name": 5,
+    "items_in_feed_under_this_name": 4,
     "note": ""
    },
    {
@@ -4089,7 +4083,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 5,
-    "items_in_feed_under_this_name": 5,
+    "items_in_feed_under_this_name": 4,
     "note": ""
    },
    {
@@ -4351,8 +4345,8 @@
     "ok": 2,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 15,
-    "items_in_feed_under_this_name": 92,
+    "items_found_this_run": 14,
+    "items_in_feed_under_this_name": 93,
     "note": ""
    },
    {
@@ -4368,7 +4362,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 19,
-    "items_in_feed_under_this_name": 99,
+    "items_in_feed_under_this_name": 96,
     "note": ""
    },
    {
@@ -4433,7 +4427,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 16,
-    "items_in_feed_under_this_name": 16,
+    "items_in_feed_under_this_name": 15,
     "note": ""
    },
    {
@@ -4502,7 +4496,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 10,
-    "items_in_feed_under_this_name": 34,
+    "items_in_feed_under_this_name": 35,
     "note": ""
    },
    {
@@ -5224,8 +5218,8 @@
     "ok": 2,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 8,
-    "items_in_feed_under_this_name": 23,
+    "items_found_this_run": 7,
+    "items_in_feed_under_this_name": 22,
     "note": ""
    },
    {
