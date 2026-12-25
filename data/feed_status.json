@@ -1,13 +1,13 @@
 {
- "run_started_utc": "2026-12-25T21:10:23+00:00",
- "run_finished_utc": "2026-12-25T21:15:35+00:00",
+ "run_started_utc": "2026-12-25T21:29:05+00:00",
+ "run_finished_utc": "2026-12-25T21:34:23+00:00",
  "fetcher": "v13.4",
  "translation": "OFF",
  "scope_filter": "v13 scope.py (Poland AND power-sector topic) + AI judge",
  "items_with_article_summary": 74,
  "registry_sources": 224,
  "websites_read_directly": 174,
- "websites_ok": 142,
+ "websites_ok": 144,
  "websites_failed": [
   "BGK — Modernisation / Energy Transformation Fund",
   "Bloomberg",
@@ -17,7 +17,6 @@
   "Dziennik Ustaw",
   "EC DG COMP — State Aid Register",
   "GDOŚ",
-  "GOLDBECK SOLAR",
   "ISBnews",
   "Ministry of Climate and Environment",
   "Ministry of Energy",
@@ -32,7 +31,6 @@
   "RES contact point",
   "Reuters",
   "SeeNews",
-  "StrefaInwestorow.pl (PAP Biznes)",
   "TotalEnergies",
   "Traders Union — Companies (EN)",
   "Utility Dive",
@@ -45,17 +43,31 @@
  "read_by_site_feed": 39,
  "read_by_news_page": 93,
  "google_news_safety_net": "on",
- "new_items_this_run": 7,
+ "new_items_this_run": 21,
  "new_item_ids": [
-  "live-c39746e38a",
-  "live-c3b0a821ce",
-  "live-a8af8b3c3f",
-  "live-54b3f9dc56",
-  "live-b1cc231214",
-  "live-a3788297f5",
-  "live-654cc15937"
+  "live-a8f3bf85af",
+  "live-3be90f16bc",
+  "live-b7691d5d55",
+  "live-a5faa53e6d",
+  "live-f8df735377",
+  "live-eb7ae4fe16",
+  "live-b292e538ad",
+  "live-52eb7027e9",
+  "live-1bedff4800",
+  "live-c719464d1d",
+  "live-248840a2e4",
+  "live-2e8d1a6cdd",
+  "live-087cbae9f0",
+  "live-6f3e7ee13c",
+  "live-fafbe4631d",
+  "live-d97f16301e",
+  "live-a873649237",
+  "live-eee39eec62",
+  "live-52017ae7e8",
+  "live-6dd59046c8",
+  "live-4af7d9f58b"
  ],
- "items_in_feed": 4392,
+ "items_in_feed": 4407,
  "max_items": 0,
  "max_per_year": 0,
  "history_years": [
@@ -68,7 +80,7 @@
   2026
  ],
  "skipped_years": [],
- "polish_items_waiting_for_translation": 1036,
+ "polish_items_waiting_for_translation": 1050,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -677,7 +689,10 @@
     "https://energa-operator.pl/aktualnosci"
    ],
    "items": 0,
-   "links_on_page": 37,
+   "page_errors": [
+    "https://energa-operator.pl/: Remote end closed connection without response"
+   ],
+   "links_on_page": 19,
    "status": "ok"
   },
   {
@@ -932,11 +947,8 @@
     "https://goldbecksolar.com/"
    ],
    "items": 0,
-   "page_errors": [
-    "https://goldbecksolar.com/: The read operation timed out"
-   ],
-   "status": "error",
-   "error": "https://goldbecksolar.com/: The read operation timed out"
+   "links_on_page": 11,
+   "status": "ok"
   },
   {
    "source": "GospodarkaMorska.pl",
@@ -960,7 +972,10 @@
     "https://www.gpw.pl/"
    ],
    "items": 0,
-   "links_on_page": 2,
+   "links_on_page": 1,
+   "page_errors": [
+    "https://www.gpw.pl/: The read operation timed out"
+   ],
    "status": "ok"
   },
   {
@@ -1346,7 +1361,7 @@
     "https://biznes.pap.pl/"
    ],
    "items": 0,
-   "links_on_page": 102,
+   "links_on_page": 101,
    "status": "ok"
   },
   {
@@ -1829,13 +1844,8 @@
     "https://strefainwestorow.pl/dane/raporty/lista-publikacji-raportow-okresowych"
    ],
    "items": 0,
-   "page_errors": [
-    "https://strefainwestorow.pl/: <urlopen error timed out>",
-    "https://strefainwestorow.pl/wiadomosci: <urlopen error timed out>",
-    "https://strefainwestorow.pl/dane/raporty/lista-publikacji-raportow-okresowych: <urlopen error timed out>"
-   ],
-   "status": "error",
-   "error": "https://strefainwestorow.pl/: <urlopen error timed out>; https://strefainwestorow.pl/wiadomosci: <urlopen error timed out>; https://strefainwestorow.pl/dane/raporty/lista-publikacji-raportow-okresowyc"
+   "links_on_page": 135,
+   "status": "ok"
   },
   {
    "source": "Synthos",
@@ -1945,7 +1955,7 @@
     "https://tradersunion.com/"
    ],
    "items": 0,
-   "links_on_page": 69,
+   "links_on_page": 70,
    "status": "ok"
   },
   {
@@ -1971,7 +1981,7 @@
     "https://ua.news/"
    ],
    "items": 0,
-   "links_on_page": 42,
+   "links_on_page": 40,
    "status": "ok"
   },
   {
@@ -2154,7 +2164,7 @@
     "https://tech.yahoo.com/news/"
    ],
    "items": 0,
-   "links_on_page": 189,
+   "links_on_page": 191,
    "status": "ok"
   },
   {
@@ -2199,7 +2209,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 20,
-   "only_found_here": 3
+   "only_found_here": 4
   },
   {
    "source": "pl-official2",
@@ -2246,24 +2256,24 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 32,
-   "only_found_here": 7
+   "items": 33,
+   "only_found_here": 8
   },
   {
    "source": "pl-press2",
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 53,
-   "only_found_here": 23
+   "items": 55,
+   "only_found_here": 24
   },
   {
    "source": "int-press",
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 44,
-   "only_found_here": 15
+   "items": 45,
+   "only_found_here": 18
   },
   {
    "source": "int-press2",
@@ -2302,7 +2312,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 67,
+   "items": 66,
    "only_found_here": 22
   },
   {
@@ -2319,7 +2329,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 64,
-   "only_found_here": 19
+   "only_found_here": 21
   },
   {
    "source": "int-official4",
@@ -2335,15 +2345,15 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 84,
-   "only_found_here": 21
+   "only_found_here": 23
   },
   {
    "source": "pl-press4",
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 17,
-   "only_found_here": 6
+   "items": 19,
+   "only_found_here": 8
   },
   {
    "source": "int-press4",
@@ -2521,7 +2531,7 @@
    "status": "ok",
    "items": 5,
    "out_of_scope": 1,
-   "new_items": 0
+   "new_items": 1
   },
   {
    "source": "GAZ-SYSTEM",
@@ -2725,7 +2735,7 @@
    "status": "ok",
    "items": 5,
    "out_of_scope": 2,
-   "new_items": 2
+   "new_items": 3
   },
   {
    "source": "Instrat Foundation",
@@ -2857,7 +2867,7 @@
    "status": "ok",
    "items": 14,
    "out_of_scope": 86,
-   "new_items": 7
+   "new_items": 9
   },
   {
    "source": "Money.pl",
@@ -2964,7 +2974,7 @@
    ],
    "status": "ok",
    "items": 1,
-   "out_of_scope": 30,
+   "out_of_scope": 29,
    "new_items": 0
   },
   {
@@ -2988,7 +2998,7 @@
    ],
    "status": "ok",
    "items": 3,
-   "out_of_scope": 28,
+   "out_of_scope": 29,
    "new_items": 1
   },
   {
@@ -3109,7 +3119,7 @@
    "status": "ok",
    "items": 3,
    "out_of_scope": 7,
-   "new_items": 1
+   "new_items": 0
   },
   {
    "source": "KGHM — SMR / own generation",
@@ -3168,7 +3178,7 @@
    ],
    "status": "ok",
    "items": 3,
-   "out_of_scope": 3,
+   "out_of_scope": 2,
    "new_items": 1
   },
   {
@@ -3179,9 +3189,9 @@
     "https://news.google.com/rss/search?q=(Vestas+OR+Nordex+OR+%22Siemens+Gamesa%22+OR+Enercon)+Poland+(order+OR+repowering+OR+offshore)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
    "status": "ok",
-   "items": 7,
-   "out_of_scope": 18,
-   "new_items": 3
+   "items": 4,
+   "out_of_scope": 11,
+   "new_items": 2
   },
   {
    "source": "Fluence · Tesla · Sungrow · BYD · Hithium · CATL",
@@ -3299,9 +3309,9 @@
     "https://news.google.com/rss/search?q=site:tradersunion.com+(Polska+OR+Poland)+(energia+OR+prąd+OR+energy+OR+electricity+OR+PGE+OR+Tauron+OR+Enea+OR+Orlen)&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 8,
-   "out_of_scope": 92,
-   "new_items": 2
+   "items": 7,
+   "out_of_scope": 93,
+   "new_items": 3
   },
   {
    "source": "Poland-24",
@@ -3406,7 +3416,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 18,
+   "items": 17,
    "out_of_scope": 46
   },
   {
@@ -3422,8 +3432,8 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 40,
-   "out_of_scope": 15
+   "items": 41,
+   "out_of_scope": 16
   },
   {
    "source": "Scope search [pl] (PGE OR Tauron OR Enea OR Energa OR Orlen OR PGNiG",
@@ -3454,7 +3464,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 38,
+   "items": 39,
    "out_of_scope": 13
   },
   {
@@ -3478,8 +3488,8 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 56,
-   "out_of_scope": 44
+   "items": 55,
+   "out_of_scope": 45
   },
   {
    "source": "Scope search [en] Poland (\"just transition\" OR \"coal mining\" OR mine",
@@ -3494,7 +3504,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 5,
+   "items": 6,
    "out_of_scope": 0
   },
   {
@@ -3502,7 +3512,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 6,
+   "items": 5,
    "out_of_scope": 12
   },
   {
@@ -3518,8 +3528,8 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 16,
-   "out_of_scope": 49
+   "items": 15,
+   "out_of_scope": 50
   }
  ],
  "earliest_item": "2020-01-02",
@@ -3529,8 +3539,8 @@
   "2022": 36,
   "2023": 40,
   "2024": 87,
-  "2025": 466,
-  "2026": 1753
+  "2025": 467,
+  "2026": 1767
  },
  "not_monitored": [
   {
@@ -3549,7 +3559,7 @@
  "additional_sources": {
   "live_sources": 103,
   "checked_this_run": 101,
-  "with_at_least_one_ok_read": 95,
+  "with_at_least_one_ok_read": 96,
   "not_fetched": [
    {
     "source": "Sejm API — committees (Energy, Climate & State Assets)",
@@ -4347,7 +4357,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 14,
-    "items_in_feed_under_this_name": 90,
+    "items_in_feed_under_this_name": 92,
     "note": ""
    },
    {
@@ -4497,7 +4507,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 10,
-    "items_in_feed_under_this_name": 34,
+    "items_in_feed_under_this_name": 35,
     "note": ""
    },
    {
@@ -4826,7 +4836,7 @@
     "ok": 1,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 7,
+    "items_found_this_run": 4,
     "items_in_feed_under_this_name": 0,
     "note": ""
    },
@@ -5118,11 +5128,9 @@
     "methods": [
      "news page"
     ],
-    "ok": 0,
-    "failed": 1,
-    "errors": [
-     "https://goldbecksolar.com/: The read operation timed out"
-    ],
+    "ok": 1,
+    "failed": 0,
+    "errors": [],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
     "note": ""
@@ -5221,8 +5229,8 @@
     "ok": 2,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 8,
-    "items_in_feed_under_this_name": 23,
+    "items_found_this_run": 7,
+    "items_in_feed_under_this_name": 24,
     "note": ""
    },
    {
