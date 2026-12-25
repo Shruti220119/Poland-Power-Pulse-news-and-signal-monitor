@@ -1,6 +1,6 @@
 {
- "run_started_utc": "2026-12-25T06:46:16+00:00",
- "run_finished_utc": "2026-12-25T06:53:16+00:00",
+ "run_started_utc": "2026-12-25T07:06:02+00:00",
+ "run_finished_utc": "2026-12-25T07:12:57+00:00",
  "fetcher": "v13.4",
  "translation": "OFF",
  "scope_filter": "v13 scope.py (Poland AND power-sector topic) + AI judge",
@@ -43,25 +43,21 @@
  "read_by_site_feed": 39,
  "read_by_news_page": 93,
  "google_news_safety_net": "on",
- "new_items_this_run": 15,
+ "new_items_this_run": 11,
  "new_item_ids": [
-  "live-832766e02b",
-  "live-87ea3d103c",
-  "live-3be90f16bc",
-  "live-c3b0a821ce",
-  "live-b7691d5d55",
-  "live-a8af8b3c3f",
-  "live-08fba64c6b",
-  "live-b2eb4e9af2",
-  "live-b1cc231214",
-  "live-69da4834a3",
-  "live-c2ce30b543",
-  "live-d555755e9e",
-  "live-50ae23ccbe",
-  "live-6f3acd071c",
-  "live-7177c6ce0a"
+  "live-c39746e38a",
+  "live-3092a0f400",
+  "live-277c279464",
+  "live-eb7ae4fe16",
+  "live-4d29606a41",
+  "live-2e8d1a6cdd",
+  "live-6f3e7ee13c",
+  "live-23ffbde9e1",
+  "live-14060766a9",
+  "live-09137f3f10",
+  "live-62fe1cbf14"
  ],
- "items_in_feed": 4337,
+ "items_in_feed": 4339,
  "max_items": 0,
  "max_per_year": 0,
  "history_years": [
@@ -344,7 +340,7 @@
     "https://www.bankier.pl/wiadomosc/"
    ],
    "items": 0,
-   "links_on_page": 67,
+   "links_on_page": 112,
    "status": "ok"
   },
   {
@@ -782,7 +778,7 @@
     "https://www.euronews.com/live"
    ],
    "items": 0,
-   "links_on_page": 119,
+   "links_on_page": 120,
    "status": "ok"
   },
   {
@@ -1303,11 +1299,10 @@
     "https://www.orlen.pl/pl/o-firmie/media/press-pack"
    ],
    "items": 0,
+   "links_on_page": 79,
    "page_errors": [
-    "https://www.orlen.pl/pl: Remote end closed connection without response",
-    "https://www.orlen.pl/pl/o-firmie/media/press-pack: Remote end closed connection without response"
+    "https://www.orlen.pl/pl/kariera/aktualnosci: Remote end closed connection without response"
    ],
-   "links_on_page": 33,
    "status": "ok"
   },
   {
@@ -1949,7 +1944,7 @@
     "https://tradersunion.com/"
    ],
    "items": 0,
-   "links_on_page": 72,
+   "links_on_page": 73,
    "status": "ok"
   },
   {
@@ -2158,7 +2153,7 @@
     "https://tech.yahoo.com/news/"
    ],
    "items": 0,
-   "links_on_page": 187,
+   "links_on_page": 189,
    "status": "ok"
   },
   {
@@ -2251,7 +2246,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 31,
-   "only_found_here": 8
+   "only_found_here": 9
   },
   {
    "source": "pl-press2",
@@ -2266,7 +2261,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 43,
+   "items": 45,
    "only_found_here": 17
   },
   {
@@ -2306,7 +2301,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 66,
+   "items": 65,
    "only_found_here": 24
   },
   {
@@ -2322,8 +2317,8 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 61,
-   "only_found_here": 19
+   "items": 62,
+   "only_found_here": 20
   },
   {
    "source": "int-official4",
@@ -2339,15 +2334,15 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 84,
-   "only_found_here": 21
+   "only_found_here": 20
   },
   {
    "source": "pl-press4",
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 19,
-   "only_found_here": 9
+   "items": 18,
+   "only_found_here": 8
   },
   {
    "source": "int-press4",
@@ -2525,7 +2520,7 @@
    "status": "ok",
    "items": 6,
    "out_of_scope": 1,
-   "new_items": 2
+   "new_items": 3
   },
   {
    "source": "GAZ-SYSTEM",
@@ -2644,7 +2639,7 @@
    ],
    "status": "ok",
    "items": 2,
-   "out_of_scope": 2,
+   "out_of_scope": 1,
    "new_items": 1
   },
   {
@@ -2859,9 +2854,9 @@
     "https://news.google.com/rss/search?q=site:businessinsider.com.pl+(energ+OR+PGE+OR+Tauron+OR+Orlen)&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 17,
-   "out_of_scope": 83,
-   "new_items": 9
+   "items": 18,
+   "out_of_scope": 82,
+   "new_items": 8
   },
   {
    "source": "Money.pl",
@@ -2908,7 +2903,7 @@
    ],
    "status": "ok",
    "items": 15,
-   "out_of_scope": 21,
+   "out_of_scope": 20,
    "new_items": 2
   },
   {
@@ -2919,9 +2914,9 @@
     "https://news.google.com/rss/search?q=site:parkiet.com+(PGE+OR+Tauron+OR+Enea+OR+Orlen+OR+energ)&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 11,
-   "out_of_scope": 89,
-   "new_items": 8
+   "items": 12,
+   "out_of_scope": 88,
+   "new_items": 9
   },
   {
    "source": "Nowa Energia",
@@ -2944,7 +2939,7 @@
    ],
    "status": "ok",
    "items": 7,
-   "out_of_scope": 71,
+   "out_of_scope": 70,
    "new_items": 4
   },
   {
@@ -2968,7 +2963,7 @@
    ],
    "status": "ok",
    "items": 1,
-   "out_of_scope": 47,
+   "out_of_scope": 48,
    "new_items": 0
   },
   {
@@ -3075,9 +3070,9 @@
     "https://news.google.com/rss/search?q=(Poland+OR+Polish)+(BESS+OR+offshore+OR+nuclear+OR+CCGT)+(%22Business+Wire%22+OR+GlobeNewswire+OR+%22PR+Newswire%22)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
    "status": "ok",
-   "items": 0,
+   "items": 1,
    "out_of_scope": 8,
-   "new_items": 0
+   "new_items": 1
   },
   {
    "source": "Argus · Montel · S&P Global (free headlines only)",
@@ -3147,9 +3142,9 @@
     "https://news.google.com/rss/search?q=Westinghouse+Bechtel+Poland+nuclear&hl=en-GB&gl=PL&ceid=PL:en"
    ],
    "status": "ok",
-   "items": 4,
+   "items": 5,
    "out_of_scope": 2,
-   "new_items": 0
+   "new_items": 1
   },
   {
    "source": "KHNP — Pątnów nuclear (with ZE PAK)",
@@ -3219,7 +3214,7 @@
     "https://news.google.com/rss/search?q=(%22Respect+Energy%22+OR+%22Columbus+Energy%22+OR+%22Photon+Energy%22+OR+Greenvolt+OR+Qair+OR+%22R.Power%22+OR+%22Lightsource+bp%22+OR+Statkraft)+Polska+magazyn+OR+PPA+OR+farma&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 9,
+   "items": 8,
    "out_of_scope": 3,
    "new_items": 0
   },
@@ -3387,14 +3382,14 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 7,
-   "out_of_scope": 17
+   "out_of_scope": 18
   },
   {
    "source": "Scope search [pl] (elektrownia OR \"blok gazowo-parowy\" OR kogeneracj",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 43,
+   "items": 42,
    "out_of_scope": 14
   },
   {
@@ -3442,7 +3437,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 43,
+   "items": 44,
    "out_of_scope": 13
   },
   {
@@ -3458,7 +3453,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 40,
+   "items": 41,
    "out_of_scope": 11
   },
   {
@@ -3475,15 +3470,15 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 6,
-   "out_of_scope": 11
+   "out_of_scope": 12
   },
   {
    "source": "Scope search [pl] (górnictwo OR kopalnia OR \"sprawiedliwa transforma",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 56,
-   "out_of_scope": 44
+   "items": 57,
+   "out_of_scope": 43
   },
   {
    "source": "Scope search [en] Poland (\"just transition\" OR \"coal mining\" OR mine",
@@ -3506,7 +3501,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 8,
+   "items": 7,
    "out_of_scope": 11
   },
   {
@@ -3515,7 +3510,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 22,
-   "out_of_scope": 13
+   "out_of_scope": 11
   },
   {
    "source": "Scope search [en] Poland (hydrogen OR \"heat pumps\" OR \"gas market\" O",
@@ -3534,7 +3529,7 @@
   "2023": 37,
   "2024": 85,
   "2025": 462,
-  "2026": 1657
+  "2026": 1659
  },
  "not_monitored": [
   {
@@ -4350,8 +4345,8 @@
     "ok": 2,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 17,
-    "items_in_feed_under_this_name": 94,
+    "items_found_this_run": 18,
+    "items_in_feed_under_this_name": 95,
     "note": ""
    },
    {
@@ -4431,8 +4426,8 @@
     "ok": 1,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 11,
-    "items_in_feed_under_this_name": 11,
+    "items_found_this_run": 12,
+    "items_in_feed_under_this_name": 12,
     "note": ""
    },
    {
@@ -4679,7 +4674,7 @@
     "ok": 1,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 0,
+    "items_found_this_run": 1,
     "items_in_feed_under_this_name": 0,
     "note": ""
    },
@@ -4781,7 +4776,7 @@
     "ok": 2,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 6,
+    "items_found_this_run": 7,
     "items_in_feed_under_this_name": 1,
     "note": ""
    },
@@ -4896,7 +4891,7 @@
     "ok": 3,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 14,
+    "items_found_this_run": 13,
     "items_in_feed_under_this_name": 13,
     "note": ""
    },
