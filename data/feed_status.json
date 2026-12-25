@@ -1,6 +1,6 @@
 {
- "run_started_utc": "2026-12-25T17:36:37+00:00",
- "run_finished_utc": "2026-12-25T17:41:47+00:00",
+ "run_started_utc": "2026-12-25T17:54:40+00:00",
+ "run_finished_utc": "2026-12-25T17:59:50+00:00",
  "fetcher": "v13.4",
  "translation": "OFF",
  "scope_filter": "v13 scope.py (Poland AND power-sector topic) + AI judge",
@@ -43,22 +43,25 @@
  "read_by_site_feed": 39,
  "read_by_news_page": 93,
  "google_news_safety_net": "on",
- "new_items_this_run": 12,
+ "new_items_this_run": 15,
  "new_item_ids": [
-  "live-c39746e38a",
-  "live-9d02d8d020",
-  "live-3be90f16bc",
-  "live-eb7ae4fe16",
-  "live-ca803ed7d9",
-  "live-b1cc231214",
-  "live-9314bd6a8b",
-  "live-248840a2e4",
-  "live-2e8d1a6cdd",
-  "live-6f3e7ee13c",
-  "live-eee39eec62",
-  "live-403e0e4a24"
+  "live-69a14b7283",
+  "live-c719464d1d",
+  "live-c3b0a821ce",
+  "live-b7691d5d55",
+  "live-a8af8b3c3f",
+  "live-a5faa53e6d",
+  "live-f8df735377",
+  "live-a3788297f5",
+  "live-52eb7027e9",
+  "live-1bedff4800",
+  "live-c2ce30b543",
+  "live-087cbae9f0",
+  "live-a873649237",
+  "live-52017ae7e8",
+  "live-6dd59046c8"
  ],
- "items_in_feed": 4421,
+ "items_in_feed": 4426,
  "max_items": 0,
  "max_per_year": 0,
  "history_years": [
@@ -71,7 +74,7 @@
   2026
  ],
  "skipped_years": [],
- "polish_items_waiting_for_translation": 1337,
+ "polish_items_waiting_for_translation": 1339,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -960,7 +963,10 @@
     "https://www.gpw.pl/"
    ],
    "items": 0,
-   "links_on_page": 2,
+   "page_errors": [
+    "https://www.gpw.pl/komunikaty: The read operation timed out"
+   ],
+   "links_on_page": 1,
    "status": "ok"
   },
   {
@@ -1044,7 +1050,7 @@
    "read": [
     "https://industryalarm.pl/feed/"
    ],
-   "items": 2,
+   "items": 3,
    "status": "ok"
   },
   {
@@ -1299,10 +1305,10 @@
     "https://www.orlen.pl/pl"
    ],
    "items": 0,
+   "links_on_page": 14,
    "page_errors": [
-    "https://www.orlen.pl/en/about-the-company/media/press-releases-categories/all: Remote end closed connection without response"
+    "https://www.orlen.pl/pl: Remote end closed connection without response"
    ],
-   "links_on_page": 45,
    "status": "ok"
   },
   {
@@ -2153,7 +2159,7 @@
     "https://tech.yahoo.com/news/"
    ],
    "items": 0,
-   "links_on_page": 186,
+   "links_on_page": 187,
    "status": "ok"
   },
   {
@@ -2197,8 +2203,8 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 22,
-   "only_found_here": 5
+   "items": 21,
+   "only_found_here": 4
   },
   {
    "source": "pl-official2",
@@ -2245,7 +2251,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 31,
+   "items": 30,
    "only_found_here": 7
   },
   {
@@ -2254,15 +2260,15 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 55,
-   "only_found_here": 24
+   "only_found_here": 25
   },
   {
    "source": "int-press",
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 44,
-   "only_found_here": 17
+   "items": 47,
+   "only_found_here": 19
   },
   {
    "source": "int-press2",
@@ -2292,9 +2298,9 @@
    "source": "pl-gov2",
    "checked": true,
    "method": "Google News safety net",
-   "status": "error",
-   "error": "HTTP Error 429: Too Many Requests",
-   "items": 0
+   "status": "ok",
+   "items": 11,
+   "only_found_here": 4
   },
   {
    "source": "pl-gov3",
@@ -2308,9 +2314,9 @@
    "source": "pl-assoc",
    "checked": true,
    "method": "Google News safety net",
-   "status": "error",
-   "error": "HTTP Error 429: Too Many Requests",
-   "items": 0
+   "status": "ok",
+   "items": 7,
+   "only_found_here": 1
   },
   {
    "source": "pl-press3",
@@ -2318,15 +2324,15 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 64,
-   "only_found_here": 22
+   "only_found_here": 20
   },
   {
    "source": "int-official4",
    "checked": true,
    "method": "Google News safety net",
-   "status": "error",
-   "error": "HTTP Error 429: Too Many Requests",
-   "items": 0
+   "status": "ok",
+   "items": 11,
+   "only_found_here": 4
   },
   {
    "source": "int-press3",
@@ -2334,15 +2340,15 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 84,
-   "only_found_here": 19
+   "only_found_here": 20
   },
   {
    "source": "pl-press4",
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 18,
-   "only_found_here": 6
+   "items": 17,
+   "only_found_here": 5
   },
   {
    "source": "int-press4",
@@ -2520,7 +2526,7 @@
    "status": "ok",
    "items": 5,
    "out_of_scope": 1,
-   "new_items": 0
+   "new_items": 1
   },
   {
    "source": "GAZ-SYSTEM",
@@ -2639,7 +2645,7 @@
    ],
    "status": "ok",
    "items": 2,
-   "out_of_scope": 2,
+   "out_of_scope": 1,
    "new_items": 1
   },
   {
@@ -2723,8 +2729,8 @@
    ],
    "status": "ok",
    "items": 6,
-   "out_of_scope": 2,
-   "new_items": 2
+   "out_of_scope": 3,
+   "new_items": 3
   },
   {
    "source": "Instrat Foundation",
@@ -2735,7 +2741,7 @@
    ],
    "status": "ok",
    "items": 3,
-   "out_of_scope": 3,
+   "out_of_scope": 2,
    "new_items": 1
   },
   {
@@ -2856,7 +2862,7 @@
    "status": "ok",
    "items": 15,
    "out_of_scope": 85,
-   "new_items": 9
+   "new_items": 7
   },
   {
    "source": "Money.pl",
@@ -2940,7 +2946,7 @@
    "status": "ok",
    "items": 7,
    "out_of_scope": 62,
-   "new_items": 3
+   "new_items": 4
   },
   {
    "source": "NucNet",
@@ -3047,7 +3053,7 @@
    ],
    "status": "ok",
    "items": 10,
-   "out_of_scope": 54,
+   "out_of_scope": 52,
    "new_items": 2
   },
   {
@@ -3108,7 +3114,7 @@
    "status": "ok",
    "items": 3,
    "out_of_scope": 7,
-   "new_items": 0
+   "new_items": 1
   },
   {
    "source": "KGHM — SMR / own generation",
@@ -3298,9 +3304,9 @@
     "https://news.google.com/rss/search?q=site:tradersunion.com+(Polska+OR+Poland)+(energia+OR+prąd+OR+energy+OR+electricity+OR+PGE+OR+Tauron+OR+Enea+OR+Orlen)&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 7,
-   "out_of_scope": 93,
-   "new_items": 2
+   "items": 8,
+   "out_of_scope": 92,
+   "new_items": 3
   },
   {
    "source": "Poland-24",
@@ -3373,7 +3379,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 39,
+   "items": 40,
    "out_of_scope": 6
   },
   {
@@ -3421,15 +3427,15 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 39,
-   "out_of_scope": 17
+   "items": 40,
+   "out_of_scope": 16
   },
   {
    "source": "Scope search [pl] (PGE OR Tauron OR Enea OR Energa OR Orlen OR PGNiG",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 9,
+   "items": 10,
    "out_of_scope": 32
   },
   {
@@ -3477,8 +3483,8 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 56,
-   "out_of_scope": 44
+   "items": 57,
+   "out_of_scope": 43
   },
   {
    "source": "Scope search [en] Poland (\"just transition\" OR \"coal mining\" OR mine",
@@ -3510,15 +3516,15 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 21,
-   "out_of_scope": 8
+   "out_of_scope": 9
   },
   {
    "source": "Scope search [en] Poland (hydrogen OR \"heat pumps\" OR \"gas market\" O",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 15,
-   "out_of_scope": 50
+   "items": 16,
+   "out_of_scope": 49
   }
  ],
  "earliest_item": "2020-01-02",
@@ -3529,7 +3535,7 @@
   "2023": 40,
   "2024": 87,
   "2025": 467,
-  "2026": 1751
+  "2026": 1756
  },
  "not_monitored": [
   {
@@ -4346,7 +4352,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 15,
-    "items_in_feed_under_this_name": 95,
+    "items_in_feed_under_this_name": 92,
     "note": ""
    },
    {
@@ -4496,7 +4502,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 10,
-    "items_in_feed_under_this_name": 34,
+    "items_in_feed_under_this_name": 35,
     "note": ""
    },
    {
@@ -5218,8 +5224,8 @@
     "ok": 2,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 7,
-    "items_in_feed_under_this_name": 22,
+    "items_found_this_run": 8,
+    "items_in_feed_under_this_name": 23,
     "note": ""
    },
    {
