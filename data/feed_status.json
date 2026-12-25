@@ -1,13 +1,13 @@
 {
- "run_started_utc": "2026-12-25T10:50:18+00:00",
- "run_finished_utc": "2026-12-25T10:57:35+00:00",
+ "run_started_utc": "2026-12-25T11:10:35+00:00",
+ "run_finished_utc": "2026-12-25T11:18:17+00:00",
  "fetcher": "v13.4",
  "translation": "OFF",
  "scope_filter": "v13 scope.py (Poland AND power-sector topic) + AI judge",
  "items_with_article_summary": 94,
  "registry_sources": 224,
  "websites_read_directly": 174,
- "websites_ok": 142,
+ "websites_ok": 144,
  "websites_failed": [
   "BGK — Modernisation / Energy Transformation Fund",
   "Bloomberg",
@@ -26,7 +26,6 @@
   "PGE Dystrybucja",
   "Polish Government",
   "Pomorskie Voivodeship Office",
-  "PSF (Polish PV Association)",
   "R.Power",
   "RDOŚ",
   "RES contact point",
@@ -35,7 +34,6 @@
   "TotalEnergies",
   "Traders Union — Companies (EN)",
   "Utility Dive",
-  "WiseEuropa",
   "Ørsted",
   "CEEnergyNews",
   "Renewables Now",
@@ -45,22 +43,25 @@
  "read_by_site_feed": 39,
  "read_by_news_page": 93,
  "google_news_safety_net": "on",
- "new_items_this_run": 12,
+ "new_items_this_run": 15,
  "new_item_ids": [
-  "live-60267c952a",
-  "live-50d29be8dd",
-  "live-73615a42f6",
-  "live-69da4834a3",
-  "live-efe4815aa9",
-  "live-96a56ba498",
-  "live-248840a2e4",
-  "live-107b05a75d",
-  "live-6f3e7ee13c",
-  "live-94987eee4c",
-  "live-62fe1cbf14",
-  "live-2020aef053"
+  "live-a4f092d5ca",
+  "live-832766e02b",
+  "live-3be90f16bc",
+  "live-c3b0a821ce",
+  "live-a8af8b3c3f",
+  "live-f38edda6be",
+  "live-eb7ae4fe16",
+  "live-b2eb4e9af2",
+  "live-b1cc231214",
+  "live-4f51b938ea",
+  "live-444fcd95f1",
+  "live-c2ce30b543",
+  "live-bf29e64e85",
+  "live-2e8d1a6cdd",
+  "live-23ffbde9e1"
  ],
- "items_in_feed": 4354,
+ "items_in_feed": 4363,
  "max_items": 0,
  "max_per_year": 0,
  "history_years": [
@@ -73,7 +74,7 @@
   2026
  ],
  "skipped_years": [],
- "polish_items_waiting_for_translation": 1477,
+ "polish_items_waiting_for_translation": 1463,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -343,7 +344,7 @@
     "https://www.bankier.pl/wiadomosc/"
    ],
    "items": 0,
-   "links_on_page": 143,
+   "links_on_page": 141,
    "status": "ok"
   },
   {
@@ -781,7 +782,7 @@
     "https://www.euronews.com/live"
    ],
    "items": 0,
-   "links_on_page": 120,
+   "links_on_page": 119,
    "status": "ok"
   },
   {
@@ -1302,10 +1303,11 @@
     "https://www.orlen.pl/pl/o-firmie/media/press-pack"
    ],
    "items": 0,
-   "links_on_page": 79,
    "page_errors": [
+    "https://www.orlen.pl/pl: Remote end closed connection without response",
     "https://www.orlen.pl/pl/kariera/aktualnosci: Remote end closed connection without response"
    ],
+   "links_on_page": 34,
    "status": "ok"
   },
   {
@@ -1570,9 +1572,8 @@
    "read": [
     "https://stowarzyszeniepv.pl/kategoria/aktualnosci/feed/"
    ],
-   "items": 0,
-   "status": "error",
-   "error": "mismatched tag: line 93, column 2"
+   "items": 23,
+   "status": "ok"
   },
   {
    "source": "PSME",
@@ -1974,7 +1975,7 @@
     "https://ua.news/"
    ],
    "items": 0,
-   "links_on_page": 42,
+   "links_on_page": 40,
    "status": "ok"
   },
   {
@@ -2048,7 +2049,7 @@
     "https://www.valmet.com/insights/"
    ],
    "items": 0,
-   "links_on_page": 419,
+   "links_on_page": 420,
    "status": "ok"
   },
   {
@@ -2121,9 +2122,8 @@
    "read": [
     "https://wise-europa.eu/feed/"
    ],
-   "items": 0,
-   "status": "error",
-   "error": "mismatched tag: line 93, column 2"
+   "items": 2,
+   "status": "ok"
   },
   {
    "source": "wnp.pl",
@@ -2133,7 +2133,7 @@
    "read": [
     "https://www.wnp.pl/rss/serwis_rss.xml"
    ],
-   "items": 100,
+   "items": 99,
    "status": "ok"
   },
   {
@@ -2158,7 +2158,7 @@
     "https://tech.yahoo.com/news/"
    ],
    "items": 0,
-   "links_on_page": 187,
+   "links_on_page": 188,
    "status": "ok"
   },
   {
@@ -2250,7 +2250,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 32,
+   "items": 30,
    "only_found_here": 10
   },
   {
@@ -2266,7 +2266,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 44,
+   "items": 45,
    "only_found_here": 18
   },
   {
@@ -2306,8 +2306,8 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 65,
-   "only_found_here": 24
+   "items": 66,
+   "only_found_here": 23
   },
   {
    "source": "pl-assoc",
@@ -2323,7 +2323,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 65,
-   "only_found_here": 20
+   "only_found_here": 21
   },
   {
    "source": "int-official4",
@@ -2354,8 +2354,8 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 50,
-   "only_found_here": 12
+   "items": 49,
+   "only_found_here": 11
   }
  ],
  "extra_google_news": [
@@ -2523,9 +2523,9 @@
     "https://news.google.com/rss/search?q=site:pse.pl+(plan+rozwoju+OR+adekwatność+OR+przyłączenie)&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 6,
+   "items": 5,
    "out_of_scope": 1,
-   "new_items": 3
+   "new_items": 2
   },
   {
    "source": "GAZ-SYSTEM",
@@ -2572,7 +2572,7 @@
    ],
    "status": "ok",
    "items": 0,
-   "out_of_scope": 0,
+   "out_of_scope": 1,
    "new_items": 0
   },
   {
@@ -2861,7 +2861,7 @@
    "status": "ok",
    "items": 16,
    "out_of_scope": 84,
-   "new_items": 9
+   "new_items": 8
   },
   {
    "source": "Money.pl",
@@ -2883,8 +2883,8 @@
     "https://news.google.com/rss/search?q=site:biznes.interia.pl+(energ+OR+prąd+OR+PGE)&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 9,
-   "out_of_scope": 91,
+   "items": 8,
+   "out_of_scope": 92,
    "new_items": 3
   },
   {
@@ -2968,7 +2968,7 @@
    ],
    "status": "ok",
    "items": 1,
-   "out_of_scope": 38,
+   "out_of_scope": 39,
    "new_items": 0
   },
   {
@@ -3184,7 +3184,7 @@
    ],
    "status": "ok",
    "items": 6,
-   "out_of_scope": 12,
+   "out_of_scope": 11,
    "new_items": 1
   },
   {
@@ -3303,8 +3303,8 @@
     "https://news.google.com/rss/search?q=site:tradersunion.com+(Polska+OR+Poland)+(energia+OR+prąd+OR+energy+OR+electricity+OR+PGE+OR+Tauron+OR+Enea+OR+Orlen)&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 9,
-   "out_of_scope": 91,
+   "items": 8,
+   "out_of_scope": 92,
    "new_items": 4
   },
   {
@@ -3371,14 +3371,14 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 1,
-   "out_of_scope": 4
+   "out_of_scope": 3
   },
   {
    "source": "Scope search [pl] (URE OR taryfa OR \"ceny energii\" OR \"zamrożenie ce",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 44,
+   "items": 43,
    "out_of_scope": 3
   },
   {
@@ -3386,7 +3386,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 6,
+   "items": 5,
    "out_of_scope": 17
   },
   {
@@ -3411,7 +3411,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 18,
-   "out_of_scope": 43
+   "out_of_scope": 44
   },
   {
    "source": "Scope search [pl] (\"magazyn energii\" OR \"magazyny energii\" OR fotowo",
@@ -3426,7 +3426,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 42,
+   "items": 41,
    "out_of_scope": 9
   },
   {
@@ -3442,8 +3442,8 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 42,
-   "out_of_scope": 12
+   "items": 41,
+   "out_of_scope": 14
   },
   {
    "source": "Scope search [pl] (\"przyłączenie do sieci\" OR \"sieć przesyłowa\" OR \"",
@@ -3467,14 +3467,14 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 21,
-   "out_of_scope": 28
+   "out_of_scope": 25
   },
   {
    "source": "Scope search [en] Poland (\"data centre\" OR \"data center\" OR \"smart m",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 5,
+   "items": 4,
    "out_of_scope": 11
   },
   {
@@ -3506,7 +3506,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 7,
+   "items": 6,
    "out_of_scope": 10
   },
   {
@@ -3514,7 +3514,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 21,
+   "items": 20,
    "out_of_scope": 10
   },
   {
@@ -3528,13 +3528,13 @@
  ],
  "earliest_item": "2020-01-02",
  "items_by_year": {
-  "2020": 878,
+  "2020": 876,
   "2021": 1181,
   "2022": 36,
   "2023": 37,
   "2024": 85,
   "2025": 465,
-  "2026": 1672
+  "2026": 1683
  },
  "not_monitored": [
   {
@@ -3885,7 +3885,7 @@
     "ok": 2,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 26,
+    "items_found_this_run": 25,
     "items_in_feed_under_this_name": 0,
     "note": ""
    },
@@ -4117,12 +4117,10 @@
      "Google News search (additional source)",
      "site RSS/Atom feed"
     ],
-    "ok": 1,
-    "failed": 1,
-    "errors": [
-     "mismatched tag: line 93, column 2"
-    ],
-    "items_found_this_run": 0,
+    "ok": 2,
+    "failed": 0,
+    "errors": [],
+    "items_found_this_run": 23,
     "items_in_feed_under_this_name": 0,
     "note": ""
    },
@@ -4204,12 +4202,10 @@
      "Google News search (additional source)",
      "site RSS/Atom feed"
     ],
-    "ok": 1,
-    "failed": 1,
-    "errors": [
-     "mismatched tag: line 93, column 2"
-    ],
-    "items_found_this_run": 0,
+    "ok": 2,
+    "failed": 0,
+    "errors": [],
+    "items_found_this_run": 2,
     "items_in_feed_under_this_name": 2,
     "note": ""
    },
@@ -4355,7 +4351,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 16,
-    "items_in_feed_under_this_name": 94,
+    "items_in_feed_under_this_name": 95,
     "note": ""
    },
    {
@@ -4386,7 +4382,7 @@
     "ok": 1,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 9,
+    "items_found_this_run": 8,
     "items_in_feed_under_this_name": 31,
     "note": ""
    },
@@ -5227,7 +5223,7 @@
     "ok": 2,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 9,
+    "items_found_this_run": 8,
     "items_in_feed_under_this_name": 21,
     "note": ""
    },
