@@ -1,6 +1,6 @@
 {
- "run_started_utc": "2026-12-26T01:17:33+00:00",
- "run_finished_utc": "2026-12-26T01:24:28+00:00",
+ "run_started_utc": "2026-12-26T01:34:21+00:00",
+ "run_finished_utc": "2026-12-26T01:41:28+00:00",
  "fetcher": "v13.4",
  "translation": "OFF",
  "scope_filter": "v13 scope.py (Poland AND power-sector topic) + AI judge",
@@ -43,25 +43,15 @@
  "read_by_site_feed": 39,
  "read_by_news_page": 93,
  "google_news_safety_net": "on",
- "new_items_this_run": 15,
+ "new_items_this_run": 5,
  "new_item_ids": [
-  "live-7d003fe37c",
-  "live-832766e02b",
-  "live-3be90f16bc",
-  "live-c3b0a821ce",
-  "live-54b3f9dc56",
-  "live-eb7ae4fe16",
-  "live-b1cc231214",
-  "live-a3788297f5",
-  "live-69da4834a3",
-  "live-248840a2e4",
-  "live-2e8d1a6cdd",
-  "live-6f3e7ee13c",
-  "live-eee39eec62",
-  "live-52017ae7e8",
-  "live-16be10475f"
+  "live-a8af8b3c3f",
+  "live-c36f1ad29b",
+  "live-46e2ec17de",
+  "live-e7cc0c1e29",
+  "live-c2ce30b543"
  ],
- "items_in_feed": 4353,
+ "items_in_feed": 4343,
  "max_items": 0,
  "max_per_year": 0,
  "history_years": [
@@ -74,7 +64,7 @@
   2026
  ],
  "skipped_years": [],
- "polish_items_waiting_for_translation": 714,
+ "polish_items_waiting_for_translation": 702,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -683,10 +673,7 @@
     "https://energa-operator.pl/aktualnosci"
    ],
    "items": 0,
-   "links_on_page": 32,
-   "page_errors": [
-    "https://energa-operator.pl/komunikaty: Remote end closed connection without response"
-   ],
+   "links_on_page": 37,
    "status": "ok"
   },
   {
@@ -1306,10 +1293,7 @@
     "https://www.orlen.pl/pl/o-firmie/media/press-pack"
    ],
    "items": 0,
-   "page_errors": [
-    "https://www.orlen.pl/pl: Remote end closed connection without response"
-   ],
-   "links_on_page": 67,
+   "links_on_page": 112,
    "status": "ok"
   },
   {
@@ -2252,8 +2236,8 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 31,
-   "only_found_here": 9
+   "items": 32,
+   "only_found_here": 10
   },
   {
    "source": "pl-press2",
@@ -2268,8 +2252,8 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 45,
-   "only_found_here": 19
+   "items": 44,
+   "only_found_here": 18
   },
   {
    "source": "int-press2",
@@ -2325,7 +2309,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 61,
-   "only_found_here": 22
+   "only_found_here": 20
   },
   {
    "source": "int-official4",
@@ -2348,8 +2332,8 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 13,
-   "only_found_here": 6
+   "items": 17,
+   "only_found_here": 8
   },
   {
    "source": "int-press4",
@@ -2561,7 +2545,7 @@
     "https://news.google.com/rss/search?q=site:bgk.pl+(energ+OR+fundusz+transformacji+OR+modernizacyjny)&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 3,
+   "items": 4,
    "out_of_scope": 15,
    "new_items": 0
   },
@@ -2730,7 +2714,7 @@
    ],
    "status": "ok",
    "items": 5,
-   "out_of_scope": 3,
+   "out_of_scope": 2,
    "new_items": 3
   },
   {
@@ -2742,7 +2726,7 @@
    ],
    "status": "ok",
    "items": 3,
-   "out_of_scope": 3,
+   "out_of_scope": 2,
    "new_items": 1
   },
   {
@@ -2863,7 +2847,7 @@
    "status": "ok",
    "items": 15,
    "out_of_scope": 85,
-   "new_items": 9
+   "new_items": 6
   },
   {
    "source": "Money.pl",
@@ -2910,7 +2894,7 @@
    ],
    "status": "ok",
    "items": 12,
-   "out_of_scope": 21,
+   "out_of_scope": 20,
    "new_items": 3
   },
   {
@@ -2958,7 +2942,7 @@
    ],
    "status": "ok",
    "items": 1,
-   "out_of_scope": 14,
+   "out_of_scope": 13,
    "new_items": 0
   },
   {
@@ -3054,7 +3038,7 @@
    ],
    "status": "ok",
    "items": 10,
-   "out_of_scope": 51,
+   "out_of_scope": 49,
    "new_items": 2
   },
   {
@@ -3115,7 +3099,7 @@
    "status": "ok",
    "items": 3,
    "out_of_scope": 7,
-   "new_items": 1
+   "new_items": 0
   },
   {
    "source": "KGHM — SMR / own generation",
@@ -3197,7 +3181,7 @@
     "https://news.google.com/rss/search?q=(Fluence+OR+Tesla+OR+Sungrow+OR+BYD+OR+Hithium+OR+CATL)+Poland+BESS&hl=en-GB&gl=PL&ceid=PL:en"
    ],
    "status": "ok",
-   "items": 2,
+   "items": 3,
    "out_of_scope": 3,
    "new_items": 1
   },
@@ -3245,7 +3229,7 @@
     "https://news.google.com/rss/search?q=site:kobize.pl&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 1,
+   "items": 2,
    "out_of_scope": 0,
    "new_items": 1
   },
@@ -3342,7 +3326,7 @@
    ],
    "status": "ok",
    "items": 0,
-   "out_of_scope": 1,
+   "out_of_scope": 2,
    "new_items": 0
   }
  ],
@@ -3372,7 +3356,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 0,
+   "items": 1,
    "out_of_scope": 3
   },
   {
@@ -3389,15 +3373,15 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 5,
-   "out_of_scope": 15
+   "out_of_scope": 16
   },
   {
    "source": "Scope search [pl] (elektrownia OR \"blok gazowo-parowy\" OR kogeneracj",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 41,
-   "out_of_scope": 18
+   "items": 42,
+   "out_of_scope": 17
   },
   {
    "source": "Scope search [pl] (\"elektrownia jądrowa\" OR SMR OR \"Polskie Elektrow",
@@ -3420,7 +3404,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 48,
+   "items": 49,
    "out_of_scope": 10
   },
   {
@@ -3445,7 +3429,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 30,
-   "out_of_scope": 25
+   "out_of_scope": 24
   },
   {
    "source": "Scope search [pl] (\"przyłączenie do sieci\" OR \"sieć przesyłowa\" OR \"",
@@ -3461,15 +3445,15 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 38,
-   "out_of_scope": 14
+   "out_of_scope": 15
   },
   {
    "source": "Scope search [pl] (\"centra danych\" OR \"liczniki zdalnego odczytu\" OR",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 20,
-   "out_of_scope": 27
+   "items": 21,
+   "out_of_scope": 28
   },
   {
    "source": "Scope search [en] Poland (\"data centre\" OR \"data center\" OR \"smart m",
@@ -3493,7 +3477,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 9,
-   "out_of_scope": 3
+   "out_of_scope": 2
   },
   {
    "source": "Scope search [pl] (PSE OR TGE) (\"ceny energii\" OR rekord OR \"okres p",
@@ -3530,13 +3514,13 @@
  ],
  "earliest_item": "2020-01-02",
  "items_by_year": {
-  "2020": 851,
-  "2021": 1122,
+  "2020": 850,
+  "2021": 1121,
   "2022": 36,
   "2023": 41,
   "2024": 87,
   "2025": 468,
-  "2026": 1748
+  "2026": 1740
  },
  "not_monitored": [
   {
@@ -3943,7 +3927,7 @@
     "errors": [
      "site could not be opened: https://www.bgk.pl/: HTTP Error 403: Forbidden; https://www.bgk.pl/: HTTP Error 403: Forbidden; https://bgk.pl/: HTTP Error 403: Forbidden"
     ],
-    "items_found_this_run": 3,
+    "items_found_this_run": 4,
     "items_in_feed_under_this_name": 5,
     "note": ""
    },
@@ -4353,7 +4337,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 15,
-    "items_in_feed_under_this_name": 92,
+    "items_in_feed_under_this_name": 88,
     "note": ""
    },
    {
@@ -4503,7 +4487,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 10,
-    "items_in_feed_under_this_name": 35,
+    "items_in_feed_under_this_name": 34,
     "note": ""
    },
    {
@@ -4848,7 +4832,7 @@
     "ok": 1,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 2,
+    "items_found_this_run": 3,
     "items_in_feed_under_this_name": 0,
     "note": ""
    },
@@ -4930,7 +4914,7 @@
     "ok": 1,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 1,
+    "items_found_this_run": 2,
     "items_in_feed_under_this_name": 1,
     "note": ""
    },
