@@ -1,14 +1,15 @@
 {
- "run_started_utc": "2026-12-26T11:15:52+00:00",
- "run_finished_utc": "2026-12-26T11:23:10+00:00",
+ "run_started_utc": "2026-12-26T11:32:33+00:00",
+ "run_finished_utc": "2026-12-26T11:39:30+00:00",
  "fetcher": "v13.4",
  "translation": "OFF",
  "scope_filter": "v13 scope.py (Poland AND power-sector topic) + AI judge",
  "items_with_article_summary": 74,
  "registry_sources": 224,
  "websites_read_directly": 174,
- "websites_ok": 143,
+ "websites_ok": 141,
  "websites_failed": [
+  "Best Magazine",
   "BGK — Modernisation / Energy Transformation Fund",
   "Bloomberg",
   "Chancellery of the Prime Minister (KPRM)",
@@ -23,6 +24,7 @@
   "Ministry of Energy",
   "NFOŚiGW",
   "NFOŚiGW — National Fund for Environmental Protection",
+  "ORLEN",
   "PAA",
   "PGE Dystrybucja",
   "Polish Government",
@@ -32,8 +34,8 @@
   "RES contact point",
   "Reuters",
   "SeeNews",
+  "StrefaInwestorow.pl (PAP Biznes)",
   "TotalEnergies",
-  "Traders Union — Companies (EN)",
   "Utility Dive",
   "Ørsted",
   "CEEnergyNews",
@@ -42,22 +44,23 @@
   "Offshore Energy"
  ],
  "read_by_site_feed": 39,
- "read_by_news_page": 92,
+ "read_by_news_page": 93,
  "google_news_safety_net": "on",
- "new_items_this_run": 10,
+ "new_items_this_run": 11,
  "new_item_ids": [
-  "live-c3173a17bf",
-  "live-7dc7c68f0b",
-  "live-c3b0a821ce",
-  "live-6403e0d273",
-  "live-54b3f9dc56",
-  "live-eb7ae4fe16",
-  "live-a3788297f5",
-  "live-5325bc26ea",
-  "live-52017ae7e8",
-  "live-16be10475f"
+  "live-933e1c0f17",
+  "live-832766e02b",
+  "live-3be90f16bc",
+  "live-c36f1ad29b",
+  "live-b1cc231214",
+  "live-444fcd95f1",
+  "live-248840a2e4",
+  "live-2e8d1a6cdd",
+  "live-eee39eec62",
+  "live-afd44b7564",
+  "live-887f4da149"
  ],
- "items_in_feed": 4370,
+ "items_in_feed": 4372,
  "max_items": 0,
  "max_per_year": 0,
  "history_years": [
@@ -70,7 +73,7 @@
   2026
  ],
  "skipped_years": [],
- "polish_items_waiting_for_translation": 564,
+ "polish_items_waiting_for_translation": 563,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -298,7 +301,7 @@
     "https://www.atkinsrealis.com/en/media/events"
    ],
    "items": 0,
-   "links_on_page": 1893,
+   "links_on_page": 1891,
    "status": "ok"
   },
   {
@@ -340,7 +343,7 @@
     "https://www.bankier.pl/wiadomosc/"
    ],
    "items": 0,
-   "links_on_page": 140,
+   "links_on_page": 138,
    "status": "ok"
   },
   {
@@ -354,8 +357,13 @@
     "https://www.bestmag.co.uk/technology/corporate-news/"
    ],
    "items": 0,
-   "links_on_page": 5,
-   "status": "ok"
+   "page_errors": [
+    "https://www.bestmag.co.uk/: HTTP Error 400: Bad Request",
+    "https://www.bestmag.co.uk/type/news/: HTTP Error 400: Bad Request",
+    "https://www.bestmag.co.uk/technology/corporate-news/: HTTP Error 400: Bad Request"
+   ],
+   "status": "error",
+   "error": "https://www.bestmag.co.uk/: HTTP Error 400: Bad Request; https://www.bestmag.co.uk/type/news/: HTTP Error 400: Bad Request; https://www.bestmag.co.uk/technology/corporate-news/: HTTP Error 400: Bad Re"
   },
   {
    "source": "Better Energy",
@@ -762,7 +770,7 @@
    "read": [],
    "items": 0,
    "status": "error",
-   "error": "site could not be opened: https://eur-lex.europa.eu/: HTTP Error 502: Bad Gateway; https://www.eur-lex.europa.eu/: The read operation timed out"
+   "error": "site could not be opened: https://eur-lex.europa.eu/: The read operation timed out; https://www.eur-lex.europa.eu/: The read operation timed out"
   },
   {
    "source": "Euronews",
@@ -1040,7 +1048,7 @@
    "read": [
     "https://industryalarm.pl/feed/"
    ],
-   "items": 2,
+   "items": 3,
    "status": "ok"
   },
   {
@@ -1294,8 +1302,11 @@
     "https://www.orlen.pl/pl"
    ],
    "items": 0,
-   "links_on_page": 45,
-   "status": "ok"
+   "page_errors": [
+    "https://www.orlen.pl/pl: Remote end closed connection without response"
+   ],
+   "status": "error",
+   "error": "https://www.orlen.pl/pl: Remote end closed connection without response"
   },
   {
    "source": "OSGE (ORLEN Synthos Green Energy)",
@@ -1825,8 +1836,13 @@
     "https://strefainwestorow.pl/dane/raporty/lista-publikacji-raportow-okresowych"
    ],
    "items": 0,
-   "links_on_page": 135,
-   "status": "ok"
+   "page_errors": [
+    "https://strefainwestorow.pl/: <urlopen error timed out>",
+    "https://strefainwestorow.pl/wiadomosci: <urlopen error timed out>",
+    "https://strefainwestorow.pl/dane/raporty/lista-publikacji-raportow-okresowych: <urlopen error timed out>"
+   ],
+   "status": "error",
+   "error": "https://strefainwestorow.pl/: <urlopen error timed out>; https://strefainwestorow.pl/wiadomosci: <urlopen error timed out>; https://strefainwestorow.pl/dane/raporty/lista-publikacji-raportow-okresowyc"
   },
   {
    "source": "Synthos",
@@ -1921,11 +1937,14 @@
    "source": "Traders Union — Companies (EN)",
    "site": "tradersunion.com/news",
    "checked": true,
-   "method": "",
-   "read": [],
+   "method": "news page",
+   "read": [
+    "https://tradersunion.com/news/business-wealth/companies/",
+    "https://tradersunion.com/news/"
+   ],
    "items": 0,
-   "status": "error",
-   "error": "site could not be opened: https://tradersunion.com/news/companies/: HTTP Error 403: Forbidden; https://www.tradersunion.com/news: HTTP Error 403: Forbidden; https://tradersunion.com/news: HTTP Error 4"
+   "links_on_page": 143,
+   "status": "ok"
   },
   {
    "source": "Traders Union — Energy",
@@ -1936,7 +1955,7 @@
     "https://tradersunion.com/"
    ],
    "items": 0,
-   "links_on_page": 70,
+   "links_on_page": 72,
    "status": "ok"
   },
   {
@@ -2189,7 +2208,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 19,
+   "items": 17,
    "only_found_here": 6
   },
   {
@@ -2261,7 +2280,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 38,
+   "items": 39,
    "only_found_here": 8
   },
   {
@@ -2277,7 +2296,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 35,
+   "items": 36,
    "only_found_here": 5
   },
   {
@@ -2293,8 +2312,8 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 67,
-   "only_found_here": 26
+   "items": 69,
+   "only_found_here": 27
   },
   {
    "source": "pl-assoc",
@@ -2309,40 +2328,40 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 64,
-   "only_found_here": 22
+   "items": 62,
+   "only_found_here": 21
   },
   {
    "source": "int-official4",
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 6,
-   "only_found_here": 2
+   "items": 11,
+   "only_found_here": 4
   },
   {
    "source": "int-press3",
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 84,
-   "only_found_here": 21
+   "items": 86,
+   "only_found_here": 20
   },
   {
    "source": "pl-press4",
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 20,
-   "only_found_here": 10
+   "items": 19,
+   "only_found_here": 9
   },
   {
    "source": "int-press4",
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 50,
-   "only_found_here": 10
+   "items": 54,
+   "only_found_here": 12
   }
  ],
  "extra_google_news": [
@@ -2510,9 +2529,9 @@
     "https://news.google.com/rss/search?q=site:pse.pl+(plan+rozwoju+OR+adekwatność+OR+przyłączenie)&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 6,
+   "items": 5,
    "out_of_scope": 1,
-   "new_items": 2
+   "new_items": 1
   },
   {
    "source": "GAZ-SYSTEM",
@@ -2546,8 +2565,8 @@
     "https://news.google.com/rss/search?q=site:bgk.pl+(energ+OR+fundusz+transformacji+OR+modernizacyjny)&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 3,
-   "out_of_scope": 16,
+   "items": 2,
+   "out_of_scope": 15,
    "new_items": 0
   },
   {
@@ -2727,7 +2746,7 @@
    ],
    "status": "ok",
    "items": 3,
-   "out_of_scope": 2,
+   "out_of_scope": 3,
    "new_items": 1
   },
   {
@@ -2848,7 +2867,7 @@
    "status": "ok",
    "items": 15,
    "out_of_scope": 85,
-   "new_items": 7
+   "new_items": 8
   },
   {
    "source": "Money.pl",
@@ -2931,7 +2950,7 @@
    ],
    "status": "ok",
    "items": 7,
-   "out_of_scope": 61,
+   "out_of_scope": 60,
    "new_items": 1
   },
   {
@@ -3039,7 +3058,7 @@
    ],
    "status": "ok",
    "items": 8,
-   "out_of_scope": 46,
+   "out_of_scope": 45,
    "new_items": 1
   },
   {
@@ -3100,7 +3119,7 @@
    "status": "ok",
    "items": 3,
    "out_of_scope": 7,
-   "new_items": 1
+   "new_items": 0
   },
   {
    "source": "KGHM — SMR / own generation",
@@ -3122,7 +3141,7 @@
     "https://news.google.com/rss/search?q=Orlen+Synthos+Green+Energy+BWRX-300&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 4,
+   "items": 5,
    "out_of_scope": 1,
    "new_items": 0
   },
@@ -3315,7 +3334,7 @@
    ],
    "status": "ok",
    "items": 1,
-   "out_of_scope": 4,
+   "out_of_scope": 5,
    "new_items": 1
   },
   {
@@ -3365,8 +3384,8 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 37,
-   "out_of_scope": 7
+   "items": 36,
+   "out_of_scope": 8
   },
   {
    "source": "Scope search [en] Poland (\"capacity market\" OR \"energy law\" OR \"RES ",
@@ -3374,7 +3393,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 6,
-   "out_of_scope": 16
+   "out_of_scope": 15
   },
   {
    "source": "Scope search [pl] (elektrownia OR \"blok gazowo-parowy\" OR kogeneracj",
@@ -3389,7 +3408,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 25,
+   "items": 26,
    "out_of_scope": 10
   },
   {
@@ -3398,7 +3417,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 16,
-   "out_of_scope": 44
+   "out_of_scope": 43
   },
   {
    "source": "Scope search [pl] (\"magazyn energii\" OR \"magazyny energii\" OR fotowo",
@@ -3406,15 +3425,15 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 50,
-   "out_of_scope": 10
+   "out_of_scope": 11
   },
   {
    "source": "Scope search [en] Poland (\"battery storage\" OR BESS OR \"offshore win",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 43,
-   "out_of_scope": 17
+   "items": 44,
+   "out_of_scope": 18
   },
   {
    "source": "Scope search [pl] (PGE OR Tauron OR Enea OR Energa OR Orlen OR PGNiG",
@@ -3422,15 +3441,15 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 10,
-   "out_of_scope": 28
+   "out_of_scope": 29
   },
   {
    "source": "Scope search [en] Poland (PGE OR Tauron OR Enea OR Energa OR Orlen O",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 28,
-   "out_of_scope": 25
+   "items": 29,
+   "out_of_scope": 23
   },
   {
    "source": "Scope search [pl] (\"przyłączenie do sieci\" OR \"sieć przesyłowa\" OR \"",
@@ -3445,7 +3464,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 37,
+   "items": 39,
    "out_of_scope": 14
   },
   {
@@ -3454,7 +3473,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 20,
-   "out_of_scope": 31
+   "out_of_scope": 30
   },
   {
    "source": "Scope search [en] Poland (\"data centre\" OR \"data center\" OR \"smart m",
@@ -3462,7 +3481,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 3,
-   "out_of_scope": 10
+   "out_of_scope": 11
   },
   {
    "source": "Scope search [pl] (górnictwo OR kopalnia OR \"sprawiedliwa transforma",
@@ -3478,7 +3497,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 9,
-   "out_of_scope": 8
+   "out_of_scope": 6
   },
   {
    "source": "Scope search [pl] (PSE OR TGE) (\"ceny energii\" OR rekord OR \"okres p",
@@ -3510,18 +3529,18 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 16,
-   "out_of_scope": 45
+   "out_of_scope": 44
   }
  ],
  "earliest_item": "2020-01-02",
  "items_by_year": {
   "2020": 846,
   "2021": 1115,
-  "2022": 38,
+  "2022": 39,
   "2023": 43,
   "2024": 88,
   "2025": 468,
-  "2026": 1772
+  "2026": 1773
  },
  "not_monitored": [
   {
@@ -3872,7 +3891,7 @@
     "ok": 2,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 26,
+    "items_found_this_run": 25,
     "items_in_feed_under_this_name": 0,
     "note": ""
    },
@@ -3928,7 +3947,7 @@
     "errors": [
      "site could not be opened: https://www.bgk.pl/: HTTP Error 403: Forbidden; https://www.bgk.pl/: HTTP Error 403: Forbidden; https://bgk.pl/: HTTP Error 403: Forbidden"
     ],
-    "items_found_this_run": 3,
+    "items_found_this_run": 2,
     "items_in_feed_under_this_name": 5,
     "note": ""
    },
@@ -4338,7 +4357,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 15,
-    "items_in_feed_under_this_name": 88,
+    "items_in_feed_under_this_name": 89,
     "note": ""
    },
    {
@@ -4488,7 +4507,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 10,
-    "items_in_feed_under_this_name": 35,
+    "items_in_feed_under_this_name": 34,
     "note": ""
    },
    {
@@ -4751,7 +4770,7 @@
     "ok": 2,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 14,
+    "items_found_this_run": 15,
     "items_in_feed_under_this_name": 0,
     "note": ""
    },
@@ -5255,14 +5274,12 @@
     "lang": "en",
     "checked_this_run": true,
     "methods": [
-     "",
-     "Google News search (additional source)"
+     "Google News search (additional source)",
+     "news page"
     ],
-    "ok": 1,
-    "failed": 1,
-    "errors": [
-     "site could not be opened: https://tradersunion.com/news/companies/: HTTP Error 403: Forbidden; https://www.tradersunion.com/news: HTTP Error 403: Forbidden; https://tradersunion.com/news: HTTP Error 4"
-    ],
+    "ok": 2,
+    "failed": 0,
+    "errors": [],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
     "note": ""
