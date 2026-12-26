@@ -1,13 +1,13 @@
 {
- "run_started_utc": "2026-12-26T00:01:04+00:00",
- "run_finished_utc": "2026-12-26T00:08:32+00:00",
+ "run_started_utc": "2026-12-26T00:21:37+00:00",
+ "run_finished_utc": "2026-12-26T00:28:30+00:00",
  "fetcher": "v13.4",
  "translation": "OFF",
  "scope_filter": "v13 scope.py (Poland AND power-sector topic) + AI judge",
  "items_with_article_summary": 74,
  "registry_sources": 224,
  "websites_read_directly": 174,
- "websites_ok": 143,
+ "websites_ok": 144,
  "websites_failed": [
   "BGK — Modernisation / Energy Transformation Fund",
   "Bloomberg",
@@ -17,7 +17,6 @@
   "Dziennik Ustaw",
   "EC DG COMP — State Aid Register",
   "GDOŚ",
-  "Gramwzielone.pl",
   "ISBnews",
   "Ministry of Climate and Environment",
   "Ministry of Energy",
@@ -44,22 +43,16 @@
  "read_by_site_feed": 39,
  "read_by_news_page": 93,
  "google_news_safety_net": "on",
- "new_items_this_run": 12,
+ "new_items_this_run": 6,
  "new_item_ids": [
-  "live-832766e02b",
-  "live-3be90f16bc",
-  "live-54b3f9dc56",
-  "live-eb7ae4fe16",
-  "live-c36f1ad29b",
-  "live-b1cc231214",
-  "live-444fcd95f1",
-  "live-2e8d1a6cdd",
-  "live-6f3e7ee13c",
-  "live-eee39eec62",
-  "live-52017ae7e8",
-  "live-16be10475f"
+  "live-c3b0a821ce",
+  "live-a8af8b3c3f",
+  "live-a3788297f5",
+  "live-248840a2e4",
+  "live-3abd3b9467",
+  "live-9f35208089"
  ],
- "items_in_feed": 4361,
+ "items_in_feed": 4352,
  "max_items": 0,
  "max_per_year": 0,
  "history_years": [
@@ -72,7 +65,7 @@
   2026
  ],
  "skipped_years": [],
- "polish_items_waiting_for_translation": 791,
+ "polish_items_waiting_for_translation": 757,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -342,7 +335,7 @@
     "https://www.bankier.pl/wiadomosc/"
    ],
    "items": 0,
-   "links_on_page": 105,
+   "links_on_page": 140,
    "status": "ok"
   },
   {
@@ -975,13 +968,8 @@
     "https://www.gramwzielone.pl/aktualnosci"
    ],
    "items": 0,
-   "page_errors": [
-    "https://www.gramwzielone.pl/: The read operation timed out",
-    "https://www.gramwzielone.pl/gielda-oze: The read operation timed out",
-    "https://www.gramwzielone.pl/aktualnosci: The read operation timed out"
-   ],
-   "status": "error",
-   "error": "https://www.gramwzielone.pl/: The read operation timed out; https://www.gramwzielone.pl/gielda-oze: The read operation timed out; https://www.gramwzielone.pl/aktualnosci: The read operation timed out"
+   "links_on_page": 241,
+   "status": "ok"
   },
   {
    "source": "Greenvolt",
@@ -1306,7 +1294,10 @@
     "https://www.orlen.pl/pl/o-firmie/media/press-pack"
    ],
    "items": 0,
-   "links_on_page": 112,
+   "links_on_page": 79,
+   "page_errors": [
+    "https://www.orlen.pl/pl/kariera/aktualnosci: Remote end closed connection without response"
+   ],
    "status": "ok"
   },
   {
@@ -2157,7 +2148,7 @@
     "https://tech.yahoo.com/news/"
    ],
    "items": 0,
-   "links_on_page": 192,
+   "links_on_page": 191,
    "status": "ok"
   },
   {
@@ -2280,9 +2271,9 @@
    "source": "int-law",
    "checked": true,
    "method": "Google News safety net",
-   "status": "error",
-   "error": "HTTP Error 429: Too Many Requests",
-   "items": 0
+   "status": "ok",
+   "items": 58,
+   "only_found_here": 10
   },
   {
    "source": "pl-official3",
@@ -2304,9 +2295,9 @@
    "source": "pl-gov3",
    "checked": true,
    "method": "Google News safety net",
-   "status": "error",
-   "error": "HTTP Error 429: Too Many Requests",
-   "items": 0
+   "status": "ok",
+   "items": 67,
+   "only_found_here": 25
   },
   {
    "source": "pl-assoc",
@@ -2321,8 +2312,8 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 63,
-   "only_found_here": 22
+   "items": 61,
+   "only_found_here": 21
   },
   {
    "source": "int-official4",
@@ -2337,16 +2328,16 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 84,
-   "only_found_here": 22
+   "items": 83,
+   "only_found_here": 20
   },
   {
    "source": "pl-press4",
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 18,
-   "only_found_here": 8
+   "items": 15,
+   "only_found_here": 6
   },
   {
    "source": "int-press4",
@@ -2379,7 +2370,7 @@
    ],
    "status": "ok",
    "items": 3,
-   "out_of_scope": 32,
+   "out_of_scope": 33,
    "new_items": 1
   },
   {
@@ -2558,7 +2549,7 @@
     "https://news.google.com/rss/search?q=site:bgk.pl+(energ+OR+fundusz+transformacji+OR+modernizacyjny)&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 2,
+   "items": 4,
    "out_of_scope": 15,
    "new_items": 0
   },
@@ -2860,7 +2851,7 @@
    "status": "ok",
    "items": 14,
    "out_of_scope": 86,
-   "new_items": 9
+   "new_items": 7
   },
   {
    "source": "Money.pl",
@@ -2870,8 +2861,8 @@
     "https://news.google.com/rss/search?q=site:money.pl+(energ+OR+PGE+OR+Tauron+OR+Enea)&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 18,
-   "out_of_scope": 82,
+   "items": 17,
+   "out_of_scope": 83,
    "new_items": 5
   },
   {
@@ -2906,8 +2897,8 @@
     "https://news.google.com/rss/search?q=site:rp.pl+(energ+OR+jądrow+OR+PGE)&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 13,
-   "out_of_scope": 20,
+   "items": 12,
+   "out_of_scope": 21,
    "new_items": 3
   },
   {
@@ -2942,7 +2933,7 @@
     "https://news.google.com/rss/search?q=site:renews.biz+(Poland)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
    "status": "ok",
-   "items": 7,
+   "items": 6,
    "out_of_scope": 61,
    "new_items": 2
   },
@@ -2955,7 +2946,7 @@
    ],
    "status": "ok",
    "items": 1,
-   "out_of_scope": 14,
+   "out_of_scope": 13,
    "new_items": 0
   },
   {
@@ -3112,7 +3103,7 @@
    "status": "ok",
    "items": 3,
    "out_of_scope": 7,
-   "new_items": 0
+   "new_items": 1
   },
   {
    "source": "KGHM — SMR / own generation",
@@ -3386,7 +3377,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 3,
-   "out_of_scope": 17
+   "out_of_scope": 16
   },
   {
    "source": "Scope search [pl] (elektrownia OR \"blok gazowo-parowy\" OR kogeneracj",
@@ -3433,7 +3424,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 11,
+   "items": 10,
    "out_of_scope": 32
   },
   {
@@ -3441,8 +3432,8 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 29,
-   "out_of_scope": 26
+   "items": 30,
+   "out_of_scope": 25
   },
   {
    "source": "Scope search [pl] (\"przyłączenie do sieci\" OR \"sieć przesyłowa\" OR \"",
@@ -3457,7 +3448,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 38,
+   "items": 37,
    "out_of_scope": 14
   },
   {
@@ -3466,7 +3457,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 21,
-   "out_of_scope": 28
+   "out_of_scope": 27
   },
   {
    "source": "Scope search [en] Poland (\"data centre\" OR \"data center\" OR \"smart m",
@@ -3497,7 +3488,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 6,
+   "items": 5,
    "out_of_scope": 0
   },
   {
@@ -3506,14 +3497,14 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 5,
-   "out_of_scope": 12
+   "out_of_scope": 11
   },
   {
    "source": "Scope search [pl] (wodór OR \"pompy ciepła\" OR LNG OR \"rynek gazu\" OR",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 21,
+   "items": 20,
    "out_of_scope": 7
   },
   {
@@ -3522,18 +3513,18 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 13,
-   "out_of_scope": 48
+   "out_of_scope": 47
   }
  ],
  "earliest_item": "2020-01-02",
  "items_by_year": {
-  "2020": 856,
-  "2021": 1127,
+  "2020": 855,
+  "2021": 1125,
   "2022": 36,
   "2023": 41,
   "2024": 87,
   "2025": 468,
-  "2026": 1746
+  "2026": 1740
  },
  "not_monitored": [
   {
@@ -3940,7 +3931,7 @@
     "errors": [
      "site could not be opened: https://www.bgk.pl/: HTTP Error 403: Forbidden; https://www.bgk.pl/: HTTP Error 403: Forbidden; https://bgk.pl/: HTTP Error 403: Forbidden"
     ],
-    "items_found_this_run": 2,
+    "items_found_this_run": 4,
     "items_in_feed_under_this_name": 5,
     "note": ""
    },
@@ -4350,7 +4341,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 14,
-    "items_in_feed_under_this_name": 91,
+    "items_in_feed_under_this_name": 87,
     "note": ""
    },
    {
@@ -4365,7 +4356,7 @@
     "ok": 1,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 18,
+    "items_found_this_run": 17,
     "items_in_feed_under_this_name": 96,
     "note": ""
    },
@@ -4414,7 +4405,7 @@
     "ok": 2,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 13,
+    "items_found_this_run": 12,
     "items_in_feed_under_this_name": 0,
     "note": ""
    },
@@ -4499,8 +4490,8 @@
     "ok": 2,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 10,
-    "items_in_feed_under_this_name": 35,
+    "items_found_this_run": 9,
+    "items_in_feed_under_this_name": 34,
     "note": ""
    },
    {
