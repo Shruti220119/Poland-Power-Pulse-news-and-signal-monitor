@@ -1,13 +1,13 @@
 {
- "run_started_utc": "2026-12-26T09:33:31+00:00",
- "run_finished_utc": "2026-12-26T09:40:49+00:00",
+ "run_started_utc": "2026-12-26T09:50:28+00:00",
+ "run_finished_utc": "2026-12-26T09:58:03+00:00",
  "fetcher": "v13.4",
  "translation": "OFF",
  "scope_filter": "v13 scope.py (Poland AND power-sector topic) + AI judge",
  "items_with_article_summary": 74,
  "registry_sources": 224,
  "websites_read_directly": 174,
- "websites_ok": 142,
+ "websites_ok": 143,
  "websites_failed": [
   "BGK — Modernisation / Energy Transformation Fund",
   "Bloomberg",
@@ -16,14 +16,13 @@
   "DRI",
   "Dziennik Ustaw",
   "EC DG COMP — State Aid Register",
-  "Energa Storage",
-  "European Energy",
   "GDOŚ",
   "ISBnews",
   "Ministry of Climate and Environment",
   "Ministry of Energy",
   "NFOŚiGW",
   "NFOŚiGW — National Fund for Environmental Protection",
+  "ORLEN",
   "PAA",
   "PGE Dystrybucja",
   "Polish Government",
@@ -45,20 +44,18 @@
  "read_by_site_feed": 39,
  "read_by_news_page": 93,
  "google_news_safety_net": "on",
- "new_items_this_run": 10,
+ "new_items_this_run": 8,
  "new_item_ids": [
-  "live-f3fd24897a",
-  "live-832766e02b",
-  "live-c3b0a821ce",
-  "live-54b3f9dc56",
-  "live-eb7ae4fe16",
-  "live-a3788297f5",
-  "live-46e2ec17de",
-  "live-3abd3b9467",
-  "live-52017ae7e8",
-  "live-16be10475f"
+  "live-3be90f16bc",
+  "live-c36f1ad29b",
+  "live-b1cc231214",
+  "live-4f51b938ea",
+  "live-248840a2e4",
+  "live-2e8d1a6cdd",
+  "live-4aeef484a7",
+  "live-eee39eec62"
  ],
- "items_in_feed": 4370,
+ "items_in_feed": 4366,
  "max_items": 0,
  "max_per_year": 0,
  "history_years": [
@@ -71,7 +68,7 @@
   2026
  ],
  "skipped_years": [],
- "polish_items_waiting_for_translation": 631,
+ "polish_items_waiting_for_translation": 611,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -666,11 +663,8 @@
     "https://energastorage.pl/"
    ],
    "items": 0,
-   "page_errors": [
-    "https://energastorage.pl/: Remote end closed connection without response"
-   ],
-   "status": "error",
-   "error": "https://energastorage.pl/: Remote end closed connection without response"
+   "links_on_page": 3,
+   "status": "ok"
   },
   {
    "source": "Energa-Operator",
@@ -836,12 +830,8 @@
     "https://pl.europeanenergy.com/"
    ],
    "items": 0,
-   "links_on_page": 0,
-   "page_errors": [
-    "https://pl.europeanenergy.com/: The read operation timed out"
-   ],
-   "status": "error",
-   "error": "https://pl.europeanenergy.com/: The read operation timed out"
+   "links_on_page": 2,
+   "status": "ok"
   },
   {
    "source": "EXIM",
@@ -1305,8 +1295,11 @@
     "https://www.orlen.pl/pl"
    ],
    "items": 0,
-   "links_on_page": 45,
-   "status": "ok"
+   "page_errors": [
+    "https://www.orlen.pl/pl: Remote end closed connection without response"
+   ],
+   "status": "error",
+   "error": "https://www.orlen.pl/pl: Remote end closed connection without response"
   },
   {
    "source": "OSGE (ORLEN Synthos Green Energy)",
@@ -2216,8 +2209,8 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 78,
-   "only_found_here": 10
+   "items": 79,
+   "only_found_here": 11
   },
   {
    "source": "int-official",
@@ -2248,8 +2241,8 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 33,
-   "only_found_here": 7
+   "items": 34,
+   "only_found_here": 9
   },
   {
    "source": "pl-press2",
@@ -2257,7 +2250,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 53,
-   "only_found_here": 23
+   "only_found_here": 24
   },
   {
    "source": "int-press",
@@ -2280,7 +2273,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 58,
+   "items": 57,
    "only_found_here": 10
   },
   {
@@ -2289,7 +2282,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 37,
-   "only_found_here": 4
+   "only_found_here": 5
   },
   {
    "source": "pl-gov2",
@@ -2304,15 +2297,15 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 68,
-   "only_found_here": 24
+   "items": 67,
+   "only_found_here": 26
   },
   {
    "source": "pl-assoc",
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 8,
+   "items": 10,
    "only_found_here": 1
   },
   {
@@ -2328,8 +2321,8 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 11,
-   "only_found_here": 4
+   "items": 6,
+   "only_found_here": 2
   },
   {
    "source": "int-press3",
@@ -2337,7 +2330,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 85,
-   "only_found_here": 21
+   "only_found_here": 20
   },
   {
    "source": "pl-press4",
@@ -2486,7 +2479,7 @@
    ],
    "status": "ok",
    "items": 0,
-   "out_of_scope": 4,
+   "out_of_scope": 6,
    "new_items": 0
   },
   {
@@ -2859,7 +2852,7 @@
    "status": "ok",
    "items": 15,
    "out_of_scope": 85,
-   "new_items": 7
+   "new_items": 8
   },
   {
    "source": "Money.pl",
@@ -2942,8 +2935,8 @@
    ],
    "status": "ok",
    "items": 7,
-   "out_of_scope": 60,
-   "new_items": 2
+   "out_of_scope": 61,
+   "new_items": 1
   },
   {
    "source": "NucNet",
@@ -2954,7 +2947,7 @@
    ],
    "status": "ok",
    "items": 1,
-   "out_of_scope": 10,
+   "out_of_scope": 12,
    "new_items": 0
   },
   {
@@ -2966,7 +2959,7 @@
    ],
    "status": "ok",
    "items": 1,
-   "out_of_scope": 26,
+   "out_of_scope": 25,
    "new_items": 0
   },
   {
@@ -3111,7 +3104,7 @@
    "status": "ok",
    "items": 3,
    "out_of_scope": 7,
-   "new_items": 1
+   "new_items": 0
   },
   {
    "source": "KGHM — SMR / own generation",
@@ -3134,7 +3127,7 @@
    ],
    "status": "ok",
    "items": 5,
-   "out_of_scope": 2,
+   "out_of_scope": 1,
    "new_items": 0
   },
   {
@@ -3326,7 +3319,7 @@
    ],
    "status": "ok",
    "items": 1,
-   "out_of_scope": 7,
+   "out_of_scope": 6,
    "new_items": 1
   },
   {
@@ -3424,7 +3417,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 41,
+   "items": 42,
    "out_of_scope": 17
   },
   {
@@ -3457,15 +3450,15 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 39,
-   "out_of_scope": 16
+   "out_of_scope": 15
   },
   {
    "source": "Scope search [pl] (\"centra danych\" OR \"liczniki zdalnego odczytu\" OR",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 19,
-   "out_of_scope": 28
+   "items": 20,
+   "out_of_scope": 31
   },
   {
    "source": "Scope search [en] Poland (\"data centre\" OR \"data center\" OR \"smart m",
@@ -3489,7 +3482,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 9,
-   "out_of_scope": 7
+   "out_of_scope": 6
   },
   {
    "source": "Scope search [pl] (PSE OR TGE) (\"ceny energii\" OR rekord OR \"okres p",
@@ -3527,12 +3520,12 @@
  "earliest_item": "2020-01-02",
  "items_by_year": {
   "2020": 847,
-  "2021": 1120,
+  "2021": 1119,
   "2022": 38,
   "2023": 43,
   "2024": 88,
   "2025": 468,
-  "2026": 1766
+  "2026": 1763
  },
  "not_monitored": [
   {
@@ -4349,7 +4342,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 15,
-    "items_in_feed_under_this_name": 88,
+    "items_in_feed_under_this_name": 89,
     "note": ""
    },
    {
@@ -4499,7 +4492,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 10,
-    "items_in_feed_under_this_name": 35,
+    "items_in_feed_under_this_name": 34,
     "note": ""
    },
    {
@@ -5088,11 +5081,9 @@
     "methods": [
      "news page"
     ],
-    "ok": 1,
-    "failed": 1,
-    "errors": [
-     "https://pl.europeanenergy.com/: The read operation timed out"
-    ],
+    "ok": 2,
+    "failed": 0,
+    "errors": [],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 4,
     "note": ""
