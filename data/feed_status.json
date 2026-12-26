@@ -1,6 +1,6 @@
 {
- "run_started_utc": "2026-12-26T18:16:50+00:00",
- "run_finished_utc": "2026-12-26T18:22:02+00:00",
+ "run_started_utc": "2026-12-26T18:33:47+00:00",
+ "run_finished_utc": "2026-12-26T18:39:07+00:00",
  "fetcher": "v13.4",
  "translation": "OFF",
  "scope_filter": "v13 scope.py (Poland AND power-sector topic) + AI judge",
@@ -44,25 +44,26 @@
   "Offshore Energy"
  ],
  "read_by_site_feed": 36,
- "read_by_news_page": 95,
+ "read_by_news_page": 94,
  "google_news_safety_net": "on",
- "new_items_this_run": 13,
+ "new_items_this_run": 14,
  "new_item_ids": [
-  "live-b7691d5d55",
-  "live-c982828ce6",
-  "live-c719464d1d",
-  "live-a5faa53e6d",
-  "live-57846ced93",
-  "live-f8df735377",
-  "live-b292e538ad",
-  "live-52eb7027e9",
-  "live-1bedff4800",
-  "live-087cbae9f0",
-  "live-a873649237",
-  "live-aec3487d61",
-  "live-6dd59046c8"
+  "live-3348ca3e50",
+  "live-3be90f16bc",
+  "live-c3b0a821ce",
+  "live-54b3f9dc56",
+  "live-eb7ae4fe16",
+  "live-b1cc231214",
+  "live-a3788297f5",
+  "live-56c9d86788",
+  "live-248840a2e4",
+  "live-2e8d1a6cdd",
+  "live-eee39eec62",
+  "live-52017ae7e8",
+  "live-1e5935920b",
+  "live-16be10475f"
  ],
- "items_in_feed": 4413,
+ "items_in_feed": 4416,
  "max_items": 0,
  "max_per_year": 0,
  "history_years": [
@@ -75,7 +76,7 @@
   2026
  ],
  "skipped_years": [],
- "polish_items_waiting_for_translation": 501,
+ "polish_items_waiting_for_translation": 497,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -239,8 +240,8 @@
     "https://energetyka24.com/_rss"
    ],
    "status": "ok",
-   "items": 21,
-   "out_of_scope": 29
+   "items": 22,
+   "out_of_scope": 28
   },
   {
    "source": "Offshore Energy",
@@ -1298,18 +1299,11 @@
    "source": "ORLEN",
    "site": "orlen.pl",
    "checked": true,
-   "method": "news page",
-   "read": [
-    "https://www.orlen.pl/en/about-the-company/media/press-releases-categories/all",
-    "https://www.orlen.pl/pl"
-   ],
+   "method": "",
+   "read": [],
    "items": 0,
-   "page_errors": [
-    "https://www.orlen.pl/en/about-the-company/media/press-releases-categories/all: Remote end closed connection without response",
-    "https://www.orlen.pl/pl: Remote end closed connection without response"
-   ],
    "status": "error",
-   "error": "https://www.orlen.pl/en/about-the-company/media/press-releases-categories/all: Remote end closed connection without response; https://www.orlen.pl/pl: Remote end closed connection without response"
+   "error": "site could not be opened: https://www.orlen.pl/en/about-the-company/media/press-releases: Remote end closed connection without response; https://www.orlen.pl/: Remote end closed connection without res"
   },
   {
    "source": "OSGE (ORLEN Synthos Green Energy)",
@@ -1949,7 +1943,7 @@
     "https://tradersunion.com/"
    ],
    "items": 0,
-   "links_on_page": 72,
+   "links_on_page": 71,
    "status": "ok"
   },
   {
@@ -2235,7 +2229,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 40,
+   "items": 41,
    "only_found_here": 13
   },
   {
@@ -2252,15 +2246,15 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 30,
-   "only_found_here": 8
+   "only_found_here": 7
   },
   {
    "source": "pl-press2",
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 51,
-   "only_found_here": 24
+   "items": 52,
+   "only_found_here": 23
   },
   {
    "source": "int-press",
@@ -2268,14 +2262,14 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 49,
-   "only_found_here": 20
+   "only_found_here": 22
   },
   {
    "source": "int-press2",
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 38,
+   "items": 39,
    "only_found_here": 8
   },
   {
@@ -2291,7 +2285,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 36,
+   "items": 37,
    "only_found_here": 4
   },
   {
@@ -2308,7 +2302,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 69,
-   "only_found_here": 26
+   "only_found_here": 25
   },
   {
    "source": "pl-assoc",
@@ -2324,7 +2318,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 62,
-   "only_found_here": 20
+   "only_found_here": 22
   },
   {
    "source": "int-official4",
@@ -2340,7 +2334,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 87,
-   "only_found_here": 20
+   "only_found_here": 21
   },
   {
    "source": "pl-press4",
@@ -2524,9 +2518,9 @@
     "https://news.google.com/rss/search?q=site:pse.pl+(plan+rozwoju+OR+adekwatność+OR+przyłączenie)&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 6,
+   "items": 5,
    "out_of_scope": 1,
-   "new_items": 1
+   "new_items": 0
   },
   {
    "source": "GAZ-SYSTEM",
@@ -2645,7 +2639,7 @@
    ],
    "status": "ok",
    "items": 2,
-   "out_of_scope": 2,
+   "out_of_scope": 4,
    "new_items": 1
   },
   {
@@ -2730,7 +2724,7 @@
    "status": "ok",
    "items": 5,
    "out_of_scope": 2,
-   "new_items": 3
+   "new_items": 2
   },
   {
    "source": "Instrat Foundation",
@@ -2862,7 +2856,7 @@
    "status": "ok",
    "items": 13,
    "out_of_scope": 87,
-   "new_items": 6
+   "new_items": 7
   },
   {
    "source": "Money.pl",
@@ -2909,7 +2903,7 @@
    ],
    "status": "ok",
    "items": 10,
-   "out_of_scope": 19,
+   "out_of_scope": 20,
    "new_items": 2
   },
   {
@@ -2920,8 +2914,8 @@
     "https://news.google.com/rss/search?q=site:parkiet.com+(PGE+OR+Tauron+OR+Enea+OR+Orlen+OR+energ)&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 13,
-   "out_of_scope": 87,
+   "items": 12,
+   "out_of_scope": 88,
    "new_items": 6
   },
   {
@@ -3040,8 +3034,8 @@
     "https://news.google.com/rss/search?q=site:intellinews.com+(Poland+energy)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
    "status": "ok",
-   "items": 7,
-   "out_of_scope": 90,
+   "items": 8,
+   "out_of_scope": 88,
    "new_items": 3
   },
   {
@@ -3114,7 +3108,7 @@
    "status": "ok",
    "items": 2,
    "out_of_scope": 8,
-   "new_items": 0
+   "new_items": 1
   },
   {
    "source": "KGHM — SMR / own generation",
@@ -3306,7 +3300,7 @@
    "status": "ok",
    "items": 9,
    "out_of_scope": 91,
-   "new_items": 4
+   "new_items": 3
   },
   {
    "source": "Poland-24",
@@ -3329,7 +3323,7 @@
    ],
    "status": "ok",
    "items": 1,
-   "out_of_scope": 6,
+   "out_of_scope": 5,
    "new_items": 1
   },
   {
@@ -3371,7 +3365,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 0,
+   "items": 1,
    "out_of_scope": 3
   },
   {
@@ -3388,22 +3382,22 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 7,
-   "out_of_scope": 15
+   "out_of_scope": 16
   },
   {
    "source": "Scope search [pl] (elektrownia OR \"blok gazowo-parowy\" OR kogeneracj",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 40,
-   "out_of_scope": 19
+   "items": 39,
+   "out_of_scope": 20
   },
   {
    "source": "Scope search [pl] (\"elektrownia jądrowa\" OR SMR OR \"Polskie Elektrow",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 24,
+   "items": 25,
    "out_of_scope": 11
   },
   {
@@ -3436,22 +3430,22 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 10,
-   "out_of_scope": 25
+   "out_of_scope": 28
   },
   {
    "source": "Scope search [en] Poland (PGE OR Tauron OR Enea OR Energa OR Orlen O",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 26,
-   "out_of_scope": 21
+   "items": 27,
+   "out_of_scope": 20
   },
   {
    "source": "Scope search [pl] (\"przyłączenie do sieci\" OR \"sieć przesyłowa\" OR \"",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 3,
+   "items": 6,
    "out_of_scope": 0
   },
   {
@@ -3483,8 +3477,8 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 53,
-   "out_of_scope": 47
+   "items": 55,
+   "out_of_scope": 45
   },
   {
    "source": "Scope search [en] Poland (\"just transition\" OR \"coal mining\" OR mine",
@@ -3523,19 +3517,19 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 15,
-   "out_of_scope": 45
+   "items": 14,
+   "out_of_scope": 46
   }
  ],
  "earliest_item": "2020-01-02",
  "items_by_year": {
   "2020": 846,
-  "2021": 1108,
+  "2021": 1109,
   "2022": 39,
   "2023": 44,
   "2024": 89,
-  "2025": 471,
-  "2026": 1816
+  "2025": 472,
+  "2026": 1817
  },
  "not_monitored": [
   {
@@ -3890,7 +3884,7 @@
     "errors": [
      "HTTP Error 503: Service Unavailable"
     ],
-    "items_found_this_run": 6,
+    "items_found_this_run": 5,
     "items_in_feed_under_this_name": 0,
     "note": ""
    },
@@ -4356,7 +4350,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 13,
-    "items_in_feed_under_this_name": 87,
+    "items_in_feed_under_this_name": 90,
     "note": ""
    },
    {
@@ -4436,7 +4430,7 @@
     "ok": 1,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 13,
+    "items_found_this_run": 12,
     "items_in_feed_under_this_name": 16,
     "note": ""
    },
@@ -4506,7 +4500,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 10,
-    "items_in_feed_under_this_name": 34,
+    "items_in_feed_under_this_name": 35,
     "note": ""
    },
    {
@@ -4635,7 +4629,7 @@
     "ok": 1,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 7,
+    "items_found_this_run": 8,
     "items_in_feed_under_this_name": 7,
     "note": ""
    },
@@ -5229,7 +5223,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 9,
-    "items_in_feed_under_this_name": 28,
+    "items_in_feed_under_this_name": 27,
     "note": ""
    },
    {
