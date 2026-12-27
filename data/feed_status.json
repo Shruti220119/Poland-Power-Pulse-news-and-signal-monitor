@@ -1,13 +1,13 @@
 {
- "run_started_utc": "2026-12-27T06:03:38+00:00",
- "run_finished_utc": "2026-12-27T06:11:04+00:00",
+ "run_started_utc": "2026-12-27T06:33:47+00:00",
+ "run_finished_utc": "2026-12-27T06:42:12+00:00",
  "fetcher": "v13.4",
  "translation": "OFF",
  "scope_filter": "v13 scope.py (Poland AND power-sector topic) + AI judge",
  "items_with_article_summary": 74,
  "registry_sources": 224,
  "websites_read_directly": 174,
- "websites_ok": 143,
+ "websites_ok": 142,
  "websites_failed": [
   "BGK — Modernisation / Energy Transformation Fund",
   "Bloomberg",
@@ -32,6 +32,7 @@
   "RES contact point",
   "Reuters",
   "SeeNews",
+  "Sejm",
   "TotalEnergies",
   "Traders Union — Companies (EN)",
   "Utility Dive",
@@ -44,25 +45,16 @@
  "read_by_site_feed": 36,
  "read_by_news_page": 96,
  "google_news_safety_net": "on",
- "new_items_this_run": 15,
+ "new_items_this_run": 6,
  "new_item_ids": [
-  "live-528babf854",
-  "live-3b8189e6fa",
-  "live-a8f3bf85af",
-  "live-c3b0a821ce",
-  "live-54b3f9dc56",
-  "live-2cf9b18976",
-  "live-eb7ae4fe16",
-  "live-b1cc231214",
-  "live-a3788297f5",
-  "live-efe4815aa9",
-  "live-c2ce30b543",
-  "live-aec3487d61",
-  "live-eee39eec62",
-  "live-52017ae7e8",
-  "live-96243b5ec0"
+  "live-eb4ee660ab",
+  "live-832766e02b",
+  "live-3be90f16bc",
+  "live-2e8d1a6cdd",
+  "live-6ef063c415",
+  "live-2020aef053"
  ],
- "items_in_feed": 4410,
+ "items_in_feed": 4407,
  "max_items": 0,
  "max_per_year": 0,
  "history_years": [
@@ -75,7 +67,7 @@
   2026
  ],
  "skipped_years": [],
- "polish_items_waiting_for_translation": 290,
+ "polish_items_waiting_for_translation": 289,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -555,7 +547,7 @@
     "https://edp.com/en/media/news"
    ],
    "items": 0,
-   "links_on_page": 37,
+   "links_on_page": 39,
    "status": "ok"
   },
   {
@@ -977,7 +969,7 @@
     "https://www.gramwzielone.pl/gielda-oze",
     "https://www.gramwzielone.pl/aktualnosci"
    ],
-   "items": 0,
+   "items": 2,
    "links_on_page": 245,
    "status": "ok"
   },
@@ -1300,14 +1292,14 @@
    "checked": true,
    "method": "news page",
    "read": [
-    "https://www.orlen.pl/pl"
+    "https://www.orlen.pl/en/about-the-company/media/press-releases-categories/all"
    ],
    "items": 0,
    "page_errors": [
-    "https://www.orlen.pl/pl: Remote end closed connection without response"
+    "https://www.orlen.pl/en/about-the-company/media/press-releases-categories/all: Remote end closed connection without response"
    ],
    "status": "error",
-   "error": "https://www.orlen.pl/pl: Remote end closed connection without response"
+   "error": "https://www.orlen.pl/en/about-the-company/media/press-releases-categories/all: Remote end closed connection without response"
   },
   {
    "source": "OSGE (ORLEN Synthos Green Energy)",
@@ -1774,8 +1766,9 @@
    "read": [
     "https://www.sejm.gov.pl/rss.nsf/feed.xsp?symbol=NEWS"
    ],
-   "items": 2,
-   "status": "ok"
+   "items": 0,
+   "status": "error",
+   "error": "The read operation timed out"
   },
   {
    "source": "Senate of Poland",
@@ -1948,7 +1941,7 @@
     "https://tradersunion.com/"
    ],
    "items": 0,
-   "links_on_page": 69,
+   "links_on_page": 70,
    "status": "ok"
   },
   {
@@ -2158,7 +2151,7 @@
     "https://tech.yahoo.com/news/"
    ],
    "items": 0,
-   "links_on_page": 187,
+   "links_on_page": 185,
    "status": "ok"
   },
   {
@@ -2250,15 +2243,15 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 31,
-   "only_found_here": 10
+   "items": 30,
+   "only_found_here": 9
   },
   {
    "source": "pl-press2",
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 49,
+   "items": 48,
    "only_found_here": 24
   },
   {
@@ -2266,8 +2259,8 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 23,
-   "only_found_here": 14
+   "items": 22,
+   "only_found_here": 12
   },
   {
    "source": "int-press2",
@@ -2283,14 +2276,14 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 57,
-   "only_found_here": 10
+   "only_found_here": 9
   },
   {
    "source": "pl-official3",
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 36,
+   "items": 37,
    "only_found_here": 5
   },
   {
@@ -2307,7 +2300,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 71,
-   "only_found_here": 25
+   "only_found_here": 22
   },
   {
    "source": "pl-assoc",
@@ -2322,8 +2315,8 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 61,
-   "only_found_here": 19
+   "items": 62,
+   "only_found_here": 18
   },
   {
    "source": "int-official4",
@@ -2339,7 +2332,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 87,
-   "only_found_here": 21
+   "only_found_here": 20
   },
   {
    "source": "pl-press4",
@@ -2347,7 +2340,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 12,
-   "only_found_here": 7
+   "only_found_here": 6
   },
   {
    "source": "int-press4",
@@ -2462,10 +2455,10 @@
    "read": [
     "https://news.google.com/rss/search?q=pełnomocnik+rządu+strategiczna+infrastruktura+energetyczna&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "error",
-   "error": "HTTP Error 429: Too Many Requests",
-   "items": 0,
-   "new_items": 0
+   "status": "ok",
+   "items": 1,
+   "out_of_scope": 0,
+   "new_items": 1
   },
   {
    "source": "Maritime Offices — Gdynia, Słupsk, Szczecin",
@@ -2570,9 +2563,9 @@
    "read": [
     "https://news.google.com/rss/search?q=site:ebrd.com+(Poland+energy+OR+wind+OR+solar)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "error",
-   "error": "HTTP Error 429: Too Many Requests",
+   "status": "ok",
    "items": 0,
+   "out_of_scope": 1,
    "new_items": 0
   },
   {
@@ -2594,9 +2587,9 @@
    "read": [
     "https://news.google.com/rss/search?q=site:ekf.dk+(Poland+offshore)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "error",
-   "error": "HTTP Error 429: Too Many Requests",
+   "status": "ok",
    "items": 0,
+   "out_of_scope": 0,
    "new_items": 0
   },
   {
@@ -2668,7 +2661,7 @@
    ],
    "status": "ok",
    "items": 5,
-   "out_of_scope": 9,
+   "out_of_scope": 8,
    "new_items": 2
   },
   {
@@ -2738,10 +2731,10 @@
    "read": [
     "https://news.google.com/rss/search?q=site:instrat.pl&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "error",
-   "error": "HTTP Error 429: Too Many Requests",
-   "items": 0,
-   "new_items": 0
+   "status": "ok",
+   "items": 3,
+   "out_of_scope": 2,
+   "new_items": 1
   },
   {
    "source": "WiseEuropa",
@@ -2786,9 +2779,9 @@
    "read": [
     "https://news.google.com/rss/search?q=site:windeurope.org+(Poland)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "error",
-   "error": "HTTP Error 429: Too Many Requests",
+   "status": "ok",
    "items": 0,
+   "out_of_scope": 0,
    "new_items": 0
   },
   {
@@ -2810,9 +2803,9 @@
    "read": [
     "https://news.google.com/rss/search?q=site:foratom.org+(Poland)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "error",
-   "error": "HTTP Error 429: Too Many Requests",
+   "status": "ok",
    "items": 0,
+   "out_of_scope": 0,
    "new_items": 0
   },
   {
@@ -2861,7 +2854,7 @@
    "status": "ok",
    "items": 10,
    "out_of_scope": 90,
-   "new_items": 5
+   "new_items": 6
   },
   {
    "source": "Money.pl",
@@ -2871,9 +2864,9 @@
     "https://news.google.com/rss/search?q=site:money.pl+(energ+OR+PGE+OR+Tauron+OR+Enea)&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 22,
+   "items": 21,
    "out_of_scope": 78,
-   "new_items": 7
+   "new_items": 6
   },
   {
    "source": "Interia Biznes",
@@ -2885,7 +2878,7 @@
    "status": "ok",
    "items": 10,
    "out_of_scope": 90,
-   "new_items": 3
+   "new_items": 2
   },
   {
    "source": "TVN24 Biznes",
@@ -2921,7 +2914,7 @@
    "status": "ok",
    "items": 9,
    "out_of_scope": 91,
-   "new_items": 5
+   "new_items": 6
   },
   {
    "source": "Nowa Energia",
@@ -2968,7 +2961,7 @@
    ],
    "status": "ok",
    "items": 1,
-   "out_of_scope": 25,
+   "out_of_scope": 24,
    "new_items": 0
   },
   {
@@ -3050,10 +3043,10 @@
    "read": [
     "https://news.google.com/rss/search?q=site:tvpworld.com+(energy+OR+nuclear)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
-   "status": "error",
-   "error": "HTTP Error 429: Too Many Requests",
-   "items": 0,
-   "new_items": 0
+   "status": "ok",
+   "items": 6,
+   "out_of_scope": 40,
+   "new_items": 1
   },
   {
    "source": "Poland In",
@@ -3113,7 +3106,7 @@
    "status": "ok",
    "items": 2,
    "out_of_scope": 8,
-   "new_items": 1
+   "new_items": 0
   },
   {
    "source": "KGHM — SMR / own generation",
@@ -3171,9 +3164,9 @@
     "https://news.google.com/rss/search?q=(Siemens+Energy+OR+%22GE+Vernova%22+OR+%22Mitsubishi+Power%22+OR+Wärtsilä+OR+INNIO)+Poland+(CCGT+OR+gas+OR+turbine+OR+engine)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
    "status": "ok",
-   "items": 1,
+   "items": 0,
    "out_of_scope": 1,
-   "new_items": 1
+   "new_items": 0
   },
   {
    "source": "Vestas · Nordex · Siemens Gamesa · Enercon",
@@ -3184,7 +3177,7 @@
    ],
    "status": "ok",
    "items": 2,
-   "out_of_scope": 7,
+   "out_of_scope": 8,
    "new_items": 1
   },
   {
@@ -3221,7 +3214,7 @@
    "status": "ok",
    "items": 8,
    "out_of_scope": 3,
-   "new_items": 0
+   "new_items": 1
   },
   {
    "source": "Ports: Gdańsk · Baltic Hub · Szczecin-Świnoujście",
@@ -3340,7 +3333,7 @@
    ],
    "status": "ok",
    "items": 0,
-   "out_of_scope": 1,
+   "out_of_scope": 2,
    "new_items": 0
   }
  ],
@@ -3378,7 +3371,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 40,
+   "items": 39,
    "out_of_scope": 5
   },
   {
@@ -3394,7 +3387,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 38,
+   "items": 39,
    "out_of_scope": 21
   },
   {
@@ -3410,8 +3403,8 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 11,
-   "out_of_scope": 47
+   "items": 10,
+   "out_of_scope": 48
   },
   {
    "source": "Scope search [pl] (\"magazyn energii\" OR \"magazyny energii\" OR fotowo",
@@ -3426,8 +3419,8 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 44,
-   "out_of_scope": 17
+   "items": 43,
+   "out_of_scope": 20
   },
   {
    "source": "Scope search [pl] (PGE OR Tauron OR Enea OR Energa OR Orlen OR PGNiG",
@@ -3442,7 +3435,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 27,
+   "items": 28,
    "out_of_scope": 20
   },
   {
@@ -3466,8 +3459,8 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 17,
-   "out_of_scope": 29
+   "items": 16,
+   "out_of_scope": 30
   },
   {
    "source": "Scope search [en] Poland (\"data centre\" OR \"data center\" OR \"smart m",
@@ -3528,13 +3521,13 @@
  ],
  "earliest_item": "2020-01-02",
  "items_by_year": {
-  "2020": 838,
+  "2020": 839,
   "2021": 1088,
   "2022": 40,
   "2023": 48,
   "2024": 89,
   "2025": 477,
-  "2026": 1830
+  "2026": 1826
  },
  "not_monitored": [
   {
@@ -3553,7 +3546,7 @@
  "additional_sources": {
   "live_sources": 103,
   "checked_this_run": 101,
-  "with_at_least_one_ok_read": 92,
+  "with_at_least_one_ok_read": 96,
   "not_fetched": [
    {
     "source": "Sejm API — committees (Energy, Climate & State Assets)",
@@ -3749,12 +3742,10 @@
     "methods": [
      "Google News search (additional source)"
     ],
-    "ok": 0,
-    "failed": 1,
-    "errors": [
-     "HTTP Error 429: Too Many Requests"
-    ],
-    "items_found_this_run": 0,
+    "ok": 1,
+    "failed": 0,
+    "errors": [],
+    "items_found_this_run": 1,
     "items_in_feed_under_this_name": 0,
     "note": ""
    },
@@ -3957,11 +3948,9 @@
      "Google News search (additional source)",
      "news page"
     ],
-    "ok": 1,
-    "failed": 1,
-    "errors": [
-     "HTTP Error 429: Too Many Requests"
-    ],
+    "ok": 2,
+    "failed": 0,
+    "errors": [],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 1,
     "note": ""
@@ -3991,11 +3980,9 @@
     "methods": [
      "Google News search (additional source)"
     ],
-    "ok": 0,
-    "failed": 1,
-    "errors": [
-     "HTTP Error 429: Too Many Requests"
-    ],
+    "ok": 1,
+    "failed": 0,
+    "errors": [],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
     "note": ""
@@ -4191,12 +4178,10 @@
      "Google News search (additional source)",
      "site RSS/Atom feed"
     ],
-    "ok": 1,
-    "failed": 1,
-    "errors": [
-     "HTTP Error 429: Too Many Requests"
-    ],
-    "items_found_this_run": 8,
+    "ok": 2,
+    "failed": 0,
+    "errors": [],
+    "items_found_this_run": 11,
     "items_in_feed_under_this_name": 0,
     "note": ""
    },
@@ -4258,11 +4243,9 @@
     "methods": [
      "Google News search (additional source)"
     ],
-    "ok": 0,
-    "failed": 1,
-    "errors": [
-     "HTTP Error 429: Too Many Requests"
-    ],
+    "ok": 1,
+    "failed": 0,
+    "errors": [],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 1,
     "note": ""
@@ -4292,11 +4275,9 @@
     "methods": [
      "Google News search (additional source)"
     ],
-    "ok": 0,
-    "failed": 1,
-    "errors": [
-     "HTTP Error 429: Too Many Requests"
-    ],
+    "ok": 1,
+    "failed": 0,
+    "errors": [],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
     "note": ""
@@ -4363,7 +4344,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 10,
-    "items_in_feed_under_this_name": 87,
+    "items_in_feed_under_this_name": 88,
     "note": ""
    },
    {
@@ -4378,7 +4359,7 @@
     "ok": 1,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 22,
+    "items_found_this_run": 21,
     "items_in_feed_under_this_name": 97,
     "note": ""
    },
@@ -4513,7 +4494,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 10,
-    "items_in_feed_under_this_name": 35,
+    "items_in_feed_under_this_name": 34,
     "note": ""
    },
    {
@@ -4656,12 +4637,10 @@
      "Google News search (additional source)",
      "news page"
     ],
-    "ok": 1,
-    "failed": 1,
-    "errors": [
-     "HTTP Error 429: Too Many Requests"
-    ],
-    "items_found_this_run": 0,
+    "ok": 2,
+    "failed": 0,
+    "errors": [],
+    "items_found_this_run": 6,
     "items_in_feed_under_this_name": 9,
     "note": ""
    },
@@ -4828,7 +4807,7 @@
     "ok": 2,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 1,
+    "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
     "note": ""
    },
