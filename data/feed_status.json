@@ -1,13 +1,13 @@
 {
- "run_started_utc": "2026-12-27T19:55:33+00:00",
- "run_finished_utc": "2026-12-27T20:01:01+00:00",
+ "run_started_utc": "2026-12-27T20:14:01+00:00",
+ "run_finished_utc": "2026-12-27T20:19:43+00:00",
  "fetcher": "v13.4",
  "translation": "OFF",
  "scope_filter": "v13 scope.py (Poland AND power-sector topic) + AI judge",
  "items_with_article_summary": 74,
  "registry_sources": 224,
  "websites_read_directly": 174,
- "websites_ok": 144,
+ "websites_ok": 143,
  "websites_failed": [
   "BGK — Modernisation / Energy Transformation Fund",
   "Bloomberg",
@@ -16,6 +16,7 @@
   "DRI",
   "Dziennik Ustaw",
   "EC DG COMP — State Aid Register",
+  "EIB",
   "GDOŚ",
   "ISBnews",
   "Ministry of Climate and Environment",
@@ -43,27 +44,16 @@
  "read_by_site_feed": 36,
  "read_by_news_page": 96,
  "google_news_safety_net": "on",
- "new_items_this_run": 17,
+ "new_items_this_run": 6,
  "new_item_ids": [
-  "live-3be90f16bc",
-  "live-c719464d1d",
-  "live-c3b0a821ce",
-  "live-a5faa53e6d",
-  "live-54b3f9dc56",
-  "live-3a79e9432c",
-  "live-f8df735377",
-  "live-ded025fd9e",
-  "live-b292e538ad",
-  "live-1bedff4800",
-  "live-087cbae9f0",
-  "live-a873649237",
-  "live-aec3487d61",
-  "live-6dd59046c8",
-  "live-6e61ba9d6e",
-  "live-16be10475f",
-  "live-6c35df96e8"
+  "live-eb7ae4fe16",
+  "live-b1cc231214",
+  "live-a3788297f5",
+  "live-c2ce30b543",
+  "live-2e8d1a6cdd",
+  "live-eee39eec62"
  ],
- "items_in_feed": 4496,
+ "items_in_feed": 4488,
  "max_items": 0,
  "max_per_year": 0,
  "history_years": [
@@ -76,7 +66,7 @@
   2026
  ],
  "skipped_years": [],
- "polish_items_waiting_for_translation": 221,
+ "polish_items_waiting_for_translation": 212,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -595,8 +585,13 @@
     "https://www.eib.org/en/press/all/index"
    ],
    "items": 0,
-   "links_on_page": 97,
-   "status": "ok"
+   "page_errors": [
+    "https://www.eib.org/en/index: HTTP Error 403: Forbidden",
+    "https://www.eib.org/en/press/index: HTTP Error 403: Forbidden",
+    "https://www.eib.org/en/press/all/index: HTTP Error 403: Forbidden"
+   ],
+   "status": "error",
+   "error": "https://www.eib.org/en/index: HTTP Error 403: Forbidden; https://www.eib.org/en/press/index: HTTP Error 403: Forbidden; https://www.eib.org/en/press/all/index: HTTP Error 403: Forbidden"
   },
   {
    "source": "EkoPortal — environmental information register",
@@ -1305,7 +1300,10 @@
     "https://www.orlen.pl/pl"
    ],
    "items": 0,
-   "links_on_page": 59,
+   "page_errors": [
+    "https://www.orlen.pl/en/about-the-company/media/press-releases-categories/all: Remote end closed connection without response"
+   ],
+   "links_on_page": 45,
    "status": "ok"
   },
   {
@@ -1947,7 +1945,7 @@
     "https://tradersunion.com/"
    ],
    "items": 0,
-   "links_on_page": 70,
+   "links_on_page": 69,
    "status": "ok"
   },
   {
@@ -2258,7 +2256,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 49,
-   "only_found_here": 25
+   "only_found_here": 24
   },
   {
    "source": "int-press",
@@ -2289,7 +2287,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 37,
+   "items": 36,
    "only_found_here": 4
   },
   {
@@ -2306,7 +2304,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 69,
-   "only_found_here": 21
+   "only_found_here": 19
   },
   {
    "source": "pl-assoc",
@@ -2322,7 +2320,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 64,
-   "only_found_here": 17
+   "only_found_here": 19
   },
   {
    "source": "int-official4",
@@ -2338,7 +2336,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 89,
-   "only_found_here": 22
+   "only_found_here": 21
   },
   {
    "source": "pl-press4",
@@ -2523,8 +2521,8 @@
    ],
    "status": "ok",
    "items": 5,
-   "out_of_scope": 1,
-   "new_items": 2
+   "out_of_scope": 0,
+   "new_items": 1
   },
   {
    "source": "GAZ-SYSTEM",
@@ -2630,8 +2628,8 @@
     "https://news.google.com/rss/search?q=(Fitch+OR+Moody%27s+OR+%22S%26P%22)+(PGE+OR+Enea+OR+Tauron+OR+Orlen+OR+Energa)+rating&hl=en-GB&gl=PL&ceid=PL:en"
    ],
    "status": "ok",
-   "items": 2,
-   "out_of_scope": 9,
+   "items": 1,
+   "out_of_scope": 2,
    "new_items": 0
   },
   {
@@ -2728,7 +2726,7 @@
    "status": "ok",
    "items": 4,
    "out_of_scope": 1,
-   "new_items": 2
+   "new_items": 1
   },
   {
    "source": "Instrat Foundation",
@@ -2858,9 +2856,9 @@
     "https://news.google.com/rss/search?q=site:businessinsider.com.pl+(energ+OR+PGE+OR+Tauron+OR+Orlen)&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 8,
-   "out_of_scope": 92,
-   "new_items": 5
+   "items": 9,
+   "out_of_scope": 91,
+   "new_items": 4
   },
   {
    "source": "Money.pl",
@@ -2870,8 +2868,8 @@
     "https://news.google.com/rss/search?q=site:money.pl+(energ+OR+PGE+OR+Tauron+OR+Enea)&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 25,
-   "out_of_scope": 72,
+   "items": 26,
+   "out_of_scope": 71,
    "new_items": 4
   },
   {
@@ -2918,9 +2916,9 @@
     "https://news.google.com/rss/search?q=site:parkiet.com+(PGE+OR+Tauron+OR+Enea+OR+Orlen+OR+energ)&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 11,
-   "out_of_scope": 89,
-   "new_items": 7
+   "items": 9,
+   "out_of_scope": 91,
+   "new_items": 5
   },
   {
    "source": "Nowa Energia",
@@ -2943,7 +2941,7 @@
    ],
    "status": "ok",
    "items": 7,
-   "out_of_scope": 52,
+   "out_of_scope": 51,
    "new_items": 1
   },
   {
@@ -3038,8 +3036,8 @@
     "https://news.google.com/rss/search?q=site:intellinews.com+(Poland+energy)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
    "status": "ok",
-   "items": 7,
-   "out_of_scope": 92,
+   "items": 6,
+   "out_of_scope": 93,
    "new_items": 4
   },
   {
@@ -3051,7 +3049,7 @@
    ],
    "status": "ok",
    "items": 6,
-   "out_of_scope": 34,
+   "out_of_scope": 33,
    "new_items": 1
   },
   {
@@ -3112,7 +3110,7 @@
    "status": "ok",
    "items": 2,
    "out_of_scope": 8,
-   "new_items": 0
+   "new_items": 1
   },
   {
    "source": "KGHM — SMR / own generation",
@@ -3134,7 +3132,7 @@
     "https://news.google.com/rss/search?q=Orlen+Synthos+Green+Energy+BWRX-300&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 5,
+   "items": 4,
    "out_of_scope": 2,
    "new_items": 0
   },
@@ -3183,7 +3181,7 @@
    ],
    "status": "ok",
    "items": 2,
-   "out_of_scope": 6,
+   "out_of_scope": 5,
    "new_items": 1
   },
   {
@@ -3220,7 +3218,7 @@
    "status": "ok",
    "items": 8,
    "out_of_scope": 3,
-   "new_items": 1
+   "new_items": 0
   },
   {
    "source": "Ports: Gdańsk · Baltic Hub · Szczecin-Świnoujście",
@@ -3302,9 +3300,9 @@
     "https://news.google.com/rss/search?q=site:tradersunion.com+(Polska+OR+Poland)+(energia+OR+prąd+OR+energy+OR+electricity+OR+PGE+OR+Tauron+OR+Enea+OR+Orlen)&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 9,
-   "out_of_scope": 91,
-   "new_items": 4
+   "items": 8,
+   "out_of_scope": 92,
+   "new_items": 2
   },
   {
    "source": "Poland-24",
@@ -3315,7 +3313,7 @@
    ],
    "status": "ok",
    "items": 1,
-   "out_of_scope": 8,
+   "out_of_scope": 10,
    "new_items": 0
   },
   {
@@ -3378,7 +3376,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 40,
-   "out_of_scope": 4
+   "out_of_scope": 3
   },
   {
    "source": "Scope search [en] Poland (\"capacity market\" OR \"energy law\" OR \"RES ",
@@ -3401,8 +3399,8 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 27,
-   "out_of_scope": 9
+   "items": 28,
+   "out_of_scope": 10
   },
   {
    "source": "Scope search [en] Poland (\"power plant\" OR CCGT OR \"coal plant\" OR l",
@@ -3417,7 +3415,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 50,
+   "items": 51,
    "out_of_scope": 10
   },
   {
@@ -3425,24 +3423,24 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 42,
-   "out_of_scope": 21
+   "items": 44,
+   "out_of_scope": 19
   },
   {
    "source": "Scope search [pl] (PGE OR Tauron OR Enea OR Energa OR Orlen OR PGNiG",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 16,
-   "out_of_scope": 33
+   "items": 15,
+   "out_of_scope": 30
   },
   {
    "source": "Scope search [en] Poland (PGE OR Tauron OR Enea OR Energa OR Orlen O",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 26,
-   "out_of_scope": 19
+   "items": 27,
+   "out_of_scope": 20
   },
   {
    "source": "Scope search [pl] (\"przyłączenie do sieci\" OR \"sieć przesyłowa\" OR \"",
@@ -3466,7 +3464,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 21,
-   "out_of_scope": 29
+   "out_of_scope": 30
   },
   {
    "source": "Scope search [en] Poland (\"data centre\" OR \"data center\" OR \"smart m",
@@ -3481,8 +3479,8 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 52,
-   "out_of_scope": 48
+   "items": 53,
+   "out_of_scope": 47
   },
   {
    "source": "Scope search [en] Poland (\"just transition\" OR \"coal mining\" OR mine",
@@ -3490,7 +3488,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 7,
-   "out_of_scope": 9
+   "out_of_scope": 8
   },
   {
    "source": "Scope search [pl] (PSE OR TGE) (\"ceny energii\" OR rekord OR \"okres p",
@@ -3528,12 +3526,12 @@
  "earliest_item": "2020-01-02",
  "items_by_year": {
   "2020": 835,
-  "2021": 1089,
+  "2021": 1088,
   "2022": 41,
   "2023": 50,
   "2024": 92,
   "2025": 478,
-  "2026": 1911
+  "2026": 1904
  },
  "not_monitored": [
   {
@@ -4037,7 +4035,7 @@
     "ok": 1,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 2,
+    "items_found_this_run": 1,
     "items_in_feed_under_this_name": 0,
     "note": ""
    },
@@ -4349,8 +4347,8 @@
     "ok": 2,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 8,
-    "items_in_feed_under_this_name": 87,
+    "items_found_this_run": 9,
+    "items_in_feed_under_this_name": 86,
     "note": ""
    },
    {
@@ -4365,7 +4363,7 @@
     "ok": 1,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 25,
+    "items_found_this_run": 26,
     "items_in_feed_under_this_name": 100,
     "note": ""
    },
@@ -4430,7 +4428,7 @@
     "ok": 1,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 11,
+    "items_found_this_run": 9,
     "items_in_feed_under_this_name": 18,
     "note": ""
    },
@@ -4629,7 +4627,7 @@
     "ok": 1,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 7,
+    "items_found_this_run": 6,
     "items_in_feed_under_this_name": 7,
     "note": ""
    },
@@ -4763,7 +4761,7 @@
     "ok": 2,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 15,
+    "items_found_this_run": 14,
     "items_in_feed_under_this_name": 0,
     "note": ""
    },
@@ -5222,8 +5220,8 @@
     "ok": 2,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 9,
-    "items_in_feed_under_this_name": 34,
+    "items_found_this_run": 8,
+    "items_in_feed_under_this_name": 33,
     "note": ""
    },
    {
