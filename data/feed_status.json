@@ -1,13 +1,13 @@
 {
- "run_started_utc": "2026-12-27T22:03:33+00:00",
- "run_finished_utc": "2026-12-27T22:12:15+00:00",
+ "run_started_utc": "2026-12-27T22:24:54+00:00",
+ "run_finished_utc": "2026-12-27T22:32:37+00:00",
  "fetcher": "v13.4",
  "translation": "OFF",
  "scope_filter": "v13 scope.py (Poland AND power-sector topic) + AI judge",
- "items_with_article_summary": 74,
+ "items_with_article_summary": 73,
  "registry_sources": 224,
  "websites_read_directly": 174,
- "websites_ok": 144,
+ "websites_ok": 143,
  "websites_failed": [
   "BGK — Modernisation / Energy Transformation Fund",
   "Bloomberg",
@@ -31,6 +31,7 @@
   "RES contact point",
   "Reuters",
   "SeeNews",
+  "Stockwatch.pl",
   "TotalEnergies",
   "Traders Union — Companies (EN)",
   "Utility Dive",
@@ -43,19 +44,17 @@
  "read_by_site_feed": 36,
  "read_by_news_page": 96,
  "google_news_safety_net": "on",
- "new_items_this_run": 9,
+ "new_items_this_run": 7,
  "new_item_ids": [
-  "live-832766e02b",
-  "live-eb7ae4fe16",
-  "live-a3788297f5",
-  "live-46e2ec17de",
-  "live-c2ce30b543",
-  "live-2e8d1a6cdd",
-  "live-aec3487d61",
-  "live-eee39eec62",
-  "live-16be10475f"
+  "live-3be90f16bc",
+  "live-c3b0a821ce",
+  "live-54b3f9dc56",
+  "live-2973426600",
+  "live-4f51b938ea",
+  "live-fa86bc0c8d",
+  "live-6e61ba9d6e"
  ],
- "items_in_feed": 4479,
+ "items_in_feed": 4472,
  "max_items": 0,
  "max_per_year": 0,
  "history_years": [
@@ -68,7 +67,7 @@
   2026
  ],
  "skipped_years": [],
- "polish_items_waiting_for_translation": 181,
+ "polish_items_waiting_for_translation": 174,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -776,7 +775,7 @@
     "https://www.euronews.com/live"
    ],
    "items": 0,
-   "links_on_page": 123,
+   "links_on_page": 122,
    "status": "ok"
   },
   {
@@ -1297,7 +1296,10 @@
     "https://www.orlen.pl/pl"
    ],
    "items": 0,
-   "links_on_page": 59,
+   "page_errors": [
+    "https://www.orlen.pl/en/about-the-company/media/press-releases-categories/all: Remote end closed connection without response"
+   ],
+   "links_on_page": 45,
    "status": "ok"
   },
   {
@@ -1345,7 +1347,7 @@
     "https://biznes.pap.pl/"
    ],
    "items": 0,
-   "links_on_page": 96,
+   "links_on_page": 97,
    "status": "ok"
   },
   {
@@ -1816,8 +1818,13 @@
     "https://www.stockwatch.pl/wiadomosci/najnowsze"
    ],
    "items": 0,
-   "links_on_page": 192,
-   "status": "ok"
+   "page_errors": [
+    "https://www.stockwatch.pl/: <urlopen error timed out>",
+    "https://www.stockwatch.pl/w-mediach/: <urlopen error timed out>",
+    "https://www.stockwatch.pl/wiadomosci/najnowsze: <urlopen error timed out>"
+   ],
+   "status": "error",
+   "error": "https://www.stockwatch.pl/: <urlopen error timed out>; https://www.stockwatch.pl/w-mediach/: <urlopen error timed out>; https://www.stockwatch.pl/wiadomosci/najnowsze: <urlopen error timed out>"
   },
   {
    "source": "StrefaInwestorow.pl (PAP Biznes)",
@@ -2149,7 +2156,7 @@
     "https://tech.yahoo.com/news/"
    ],
    "items": 0,
-   "links_on_page": 185,
+   "links_on_page": 183,
    "status": "ok"
   },
   {
@@ -2194,7 +2201,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 18,
-   "only_found_here": 5
+   "only_found_here": 7
   },
   {
    "source": "pl-official2",
@@ -2249,7 +2256,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 49,
+   "items": 50,
    "only_found_here": 25
   },
   {
@@ -2257,8 +2264,8 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 46,
-   "only_found_here": 20
+   "items": 48,
+   "only_found_here": 18
   },
   {
    "source": "int-press2",
@@ -2282,7 +2289,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 36,
-   "only_found_here": 4
+   "only_found_here": 5
   },
   {
    "source": "pl-gov2",
@@ -2298,7 +2305,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 71,
-   "only_found_here": 21
+   "only_found_here": 20
   },
   {
    "source": "pl-assoc",
@@ -2314,7 +2321,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 64,
-   "only_found_here": 20
+   "only_found_here": 17
   },
   {
    "source": "int-official4",
@@ -2329,8 +2336,8 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 89,
-   "only_found_here": 21
+   "items": 88,
+   "only_found_here": 22
   },
   {
    "source": "pl-press4",
@@ -2344,9 +2351,9 @@
    "source": "int-press4",
    "checked": true,
    "method": "Google News safety net",
-   "status": "ok",
-   "items": 54,
-   "only_found_here": 11
+   "status": "error",
+   "error": "HTTP Error 429: Too Many Requests",
+   "items": 0
   }
  ],
  "extra_google_news": [
@@ -2372,7 +2379,7 @@
    "status": "ok",
    "items": 3,
    "out_of_scope": 31,
-   "new_items": 0
+   "new_items": 1
   },
   {
    "source": "Senate of Poland",
@@ -2516,7 +2523,7 @@
    "status": "ok",
    "items": 5,
    "out_of_scope": 1,
-   "new_items": 2
+   "new_items": 3
   },
   {
    "source": "GAZ-SYSTEM",
@@ -2550,8 +2557,8 @@
     "https://news.google.com/rss/search?q=site:bgk.pl+(energ+OR+fundusz+transformacji+OR+modernizacyjny)&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 2,
-   "out_of_scope": 11,
+   "items": 4,
+   "out_of_scope": 17,
    "new_items": 0
   },
   {
@@ -2660,7 +2667,7 @@
    "status": "ok",
    "items": 5,
    "out_of_scope": 8,
-   "new_items": 1
+   "new_items": 2
   },
   {
    "source": "PKEE — Polish Electricity Committee",
@@ -2840,7 +2847,7 @@
    "status": "ok",
    "items": 2,
    "out_of_scope": 18,
-   "new_items": 0
+   "new_items": 1
   },
   {
    "source": "Business Insider Polska",
@@ -2852,7 +2859,7 @@
    "status": "ok",
    "items": 8,
    "out_of_scope": 92,
-   "new_items": 4
+   "new_items": 5
   },
   {
    "source": "Money.pl",
@@ -2864,7 +2871,7 @@
    "status": "ok",
    "items": 25,
    "out_of_scope": 72,
-   "new_items": 4
+   "new_items": 6
   },
   {
    "source": "Interia Biznes",
@@ -3079,7 +3086,7 @@
    ],
    "status": "ok",
    "items": 0,
-   "out_of_scope": 2,
+   "out_of_scope": 1,
    "new_items": 0
   },
   {
@@ -3104,7 +3111,7 @@
    "status": "ok",
    "items": 2,
    "out_of_scope": 8,
-   "new_items": 1
+   "new_items": 0
   },
   {
    "source": "KGHM — SMR / own generation",
@@ -3401,8 +3408,8 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 10,
-   "out_of_scope": 48
+   "items": 9,
+   "out_of_scope": 49
   },
   {
    "source": "Scope search [pl] (\"magazyn energii\" OR \"magazyny energii\" OR fotowo",
@@ -3434,7 +3441,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 27,
-   "out_of_scope": 27
+   "out_of_scope": 20
   },
   {
    "source": "Scope search [pl] (\"przyłączenie do sieci\" OR \"sieć przesyłowa\" OR \"",
@@ -3514,18 +3521,18 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 13,
-   "out_of_scope": 47
+   "out_of_scope": 46
   }
  ],
  "earliest_item": "2020-01-02",
  "items_by_year": {
-  "2020": 836,
-  "2021": 1088,
+  "2020": 835,
+  "2021": 1087,
   "2022": 42,
   "2023": 51,
   "2024": 91,
-  "2025": 478,
-  "2026": 1893
+  "2025": 476,
+  "2026": 1890
  },
  "not_monitored": [
   {
@@ -3932,7 +3939,7 @@
     "errors": [
      "site could not be opened: https://www.bgk.pl/: HTTP Error 403: Forbidden; https://www.bgk.pl/: HTTP Error 403: Forbidden; https://bgk.pl/: HTTP Error 403: Forbidden"
     ],
-    "items_found_this_run": 2,
+    "items_found_this_run": 4,
     "items_in_feed_under_this_name": 5,
     "note": ""
    },
@@ -4342,7 +4349,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 8,
-    "items_in_feed_under_this_name": 86,
+    "items_in_feed_under_this_name": 87,
     "note": ""
    },
    {
