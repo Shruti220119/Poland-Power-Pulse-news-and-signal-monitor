@@ -1,6 +1,6 @@
 {
- "run_started_utc": "2026-12-27T23:59:26+00:00",
- "run_finished_utc": "2026-12-28T00:06:23+00:00",
+ "run_started_utc": "2026-12-28T00:18:24+00:00",
+ "run_finished_utc": "2026-12-28T00:25:42+00:00",
  "fetcher": "v13.4",
  "translation": "OFF",
  "scope_filter": "v13 scope.py (Poland AND power-sector topic) + AI judge",
@@ -45,16 +45,16 @@
  "google_news_safety_net": "on",
  "new_items_this_run": 8,
  "new_item_ids": [
-  "live-d399a3e6e6",
-  "live-832766e02b",
-  "live-eb7ae4fe16",
-  "live-a3788297f5",
-  "live-1d1b49cd03",
-  "live-c2ce30b543",
-  "live-2e8d1a6cdd",
-  "live-eee39eec62"
+  "live-1779d70137",
+  "live-3be90f16bc",
+  "live-c3b0a821ce",
+  "live-54b3f9dc56",
+  "live-46e2ec17de",
+  "live-6e61ba9d6e",
+  "live-11072f404c",
+  "live-6e7fe43362"
  ],
- "items_in_feed": 4475,
+ "items_in_feed": 4474,
  "max_items": 0,
  "max_per_year": 0,
  "history_years": [
@@ -337,7 +337,7 @@
     "https://www.bankier.pl/wiadomosc/"
    ],
    "items": 0,
-   "links_on_page": 131,
+   "links_on_page": 49,
    "status": "ok"
   },
   {
@@ -547,7 +547,7 @@
     "https://edp.com/en/media/news"
    ],
    "items": 0,
-   "links_on_page": 38,
+   "links_on_page": 39,
    "status": "ok"
   },
   {
@@ -723,7 +723,7 @@
     "https://www.enlit.world/insights"
    ],
    "items": 0,
-   "links_on_page": 47,
+   "links_on_page": 46,
    "status": "ok"
   },
   {
@@ -956,10 +956,7 @@
     "https://www.gpw.pl/"
    ],
    "items": 0,
-   "links_on_page": 1,
-   "page_errors": [
-    "https://www.gpw.pl/: The read operation timed out"
-   ],
+   "links_on_page": 2,
    "status": "ok"
   },
   {
@@ -1944,7 +1941,7 @@
     "https://tradersunion.com/"
    ],
    "items": 1,
-   "links_on_page": 69,
+   "links_on_page": 70,
    "status": "ok"
   },
   {
@@ -2222,8 +2219,8 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 0,
-   "only_found_here": 0
+   "items": 1,
+   "only_found_here": 1
   },
   {
    "source": "int-official2",
@@ -2238,7 +2235,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 8,
+   "items": 7,
    "only_found_here": 0
   },
   {
@@ -2246,7 +2243,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 27,
+   "items": 26,
    "only_found_here": 7
   },
   {
@@ -2263,7 +2260,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 47,
-   "only_found_here": 20
+   "only_found_here": 18
   },
   {
    "source": "int-press2",
@@ -2302,7 +2299,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 70,
+   "items": 69,
    "only_found_here": 23
   },
   {
@@ -2319,7 +2316,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 65,
-   "only_found_here": 21
+   "only_found_here": 19
   },
   {
    "source": "int-official4",
@@ -2334,8 +2331,8 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 88,
-   "only_found_here": 21
+   "items": 89,
+   "only_found_here": 22
   },
   {
    "source": "pl-press4",
@@ -2350,7 +2347,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 53,
+   "items": 54,
    "only_found_here": 11
   }
  ],
@@ -2508,7 +2505,7 @@
    ],
    "status": "ok",
    "items": 0,
-   "out_of_scope": 2,
+   "out_of_scope": 1,
    "new_items": 0
   },
   {
@@ -2843,7 +2840,7 @@
     "https://news.google.com/rss/search?q=site:gazetaprawna.pl+(energ+OR+jądrow+OR+OZE)&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 2,
+   "items": 1,
    "out_of_scope": 18,
    "new_items": 1
   },
@@ -2857,7 +2854,7 @@
    "status": "ok",
    "items": 8,
    "out_of_scope": 92,
-   "new_items": 4
+   "new_items": 5
   },
   {
    "source": "Money.pl",
@@ -2868,7 +2865,7 @@
    ],
    "status": "ok",
    "items": 25,
-   "out_of_scope": 73,
+   "out_of_scope": 72,
    "new_items": 6
   },
   {
@@ -3109,7 +3106,7 @@
    "status": "ok",
    "items": 2,
    "out_of_scope": 8,
-   "new_items": 1
+   "new_items": 0
   },
   {
    "source": "KGHM — SMR / own generation",
@@ -3168,7 +3165,7 @@
    ],
    "status": "ok",
    "items": 0,
-   "out_of_scope": 1,
+   "out_of_scope": 0,
    "new_items": 0
   },
   {
@@ -3180,7 +3177,7 @@
    ],
    "status": "ok",
    "items": 2,
-   "out_of_scope": 5,
+   "out_of_scope": 6,
    "new_items": 1
   },
   {
@@ -3217,7 +3214,7 @@
    "status": "ok",
    "items": 8,
    "out_of_scope": 3,
-   "new_items": 2
+   "new_items": 1
   },
   {
    "source": "Ports: Gdańsk · Baltic Hub · Szczecin-Świnoujście",
@@ -3299,8 +3296,8 @@
     "https://news.google.com/rss/search?q=site:tradersunion.com+(Polska+OR+Poland)+(energia+OR+prąd+OR+energy+OR+electricity+OR+PGE+OR+Tauron+OR+Enea+OR+Orlen)&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 8,
-   "out_of_scope": 92,
+   "items": 9,
+   "out_of_scope": 91,
    "new_items": 3
   },
   {
@@ -3366,7 +3363,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 1,
+   "items": 2,
    "out_of_scope": 3
   },
   {
@@ -3390,7 +3387,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 41,
+   "items": 42,
    "out_of_scope": 15
   },
   {
@@ -3398,7 +3395,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 28,
+   "items": 29,
    "out_of_scope": 9
   },
   {
@@ -3407,15 +3404,15 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 9,
-   "out_of_scope": 49
+   "out_of_scope": 48
   },
   {
    "source": "Scope search [pl] (\"magazyn energii\" OR \"magazyny energii\" OR fotowo",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "error",
-   "error": "HTTP Error 429: Too Many Requests",
-   "items": 0
+   "status": "ok",
+   "items": 51,
+   "out_of_scope": 11
   },
   {
    "source": "Scope search [en] Poland (\"battery storage\" OR BESS OR \"offshore win",
@@ -3439,7 +3436,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 26,
-   "out_of_scope": 29
+   "out_of_scope": 21
   },
   {
    "source": "Scope search [pl] (\"przyłączenie do sieci\" OR \"sieć przesyłowa\" OR \"",
@@ -3454,8 +3451,8 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 31,
-   "out_of_scope": 22
+   "items": 30,
+   "out_of_scope": 23
   },
   {
    "source": "Scope search [pl] (\"centra danych\" OR \"liczniki zdalnego odczytu\" OR",
@@ -3463,30 +3460,30 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 21,
-   "out_of_scope": 28
+   "out_of_scope": 30
   },
   {
    "source": "Scope search [en] Poland (\"data centre\" OR \"data center\" OR \"smart m",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "error",
-   "error": "HTTP Error 429: Too Many Requests",
-   "items": 0
+   "status": "ok",
+   "items": 4,
+   "out_of_scope": 9
   },
   {
    "source": "Scope search [pl] (górnictwo OR kopalnia OR \"sprawiedliwa transforma",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 53,
-   "out_of_scope": 47
+   "items": 54,
+   "out_of_scope": 46
   },
   {
    "source": "Scope search [en] Poland (\"just transition\" OR \"coal mining\" OR mine",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 6,
+   "items": 7,
    "out_of_scope": 8
   },
   {
@@ -3519,18 +3516,18 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 13,
-   "out_of_scope": 46
+   "out_of_scope": 47
   }
  ],
  "earliest_item": "2020-01-02",
  "items_by_year": {
   "2020": 835,
-  "2021": 1088,
+  "2021": 1087,
   "2022": 42,
   "2023": 51,
-  "2024": 91,
+  "2024": 93,
   "2025": 476,
-  "2026": 1892
+  "2026": 1890
  },
  "not_monitored": [
   {
@@ -4329,7 +4326,7 @@
     "ok": 1,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 2,
+    "items_found_this_run": 1,
     "items_in_feed_under_this_name": 25,
     "note": ""
    },
@@ -4347,7 +4344,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 8,
-    "items_in_feed_under_this_name": 86,
+    "items_in_feed_under_this_name": 87,
     "note": ""
    },
    {
@@ -5219,7 +5216,7 @@
     "ok": 2,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 9,
+    "items_found_this_run": 10,
     "items_in_feed_under_this_name": 34,
     "note": ""
    },
