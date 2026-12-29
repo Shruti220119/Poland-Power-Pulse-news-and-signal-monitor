@@ -1,13 +1,13 @@
 {
- "run_started_utc": "2026-12-29T22:26:05+00:00",
- "run_finished_utc": "2026-12-29T22:31:52+00:00",
+ "run_started_utc": "2026-12-29T22:56:26+00:00",
+ "run_finished_utc": "2026-12-29T23:01:25+00:00",
  "fetcher": "v13.4",
- "translation": "mymemory",
+ "translation": "OFF",
  "scope_filter": "v13 scope.py (Poland AND power-sector topic) + AI judge",
  "items_with_article_summary": 72,
  "registry_sources": 224,
  "websites_read_directly": 174,
- "websites_ok": 156,
+ "websites_ok": 155,
  "websites_failed": [
   "BGK — Modernisation / Energy Transformation Fund",
   "Bloomberg",
@@ -19,6 +19,7 @@
   "R.Power",
   "Reuters",
   "SeeNews",
+  "Stockwatch.pl",
   "TotalEnergies",
   "Traders Union — Companies (EN)",
   "Utility Dive",
@@ -31,19 +32,31 @@
  "read_by_site_feed": 39,
  "read_by_news_page": 105,
  "google_news_safety_net": "on",
- "new_items_this_run": 9,
+ "new_items_this_run": 21,
  "new_item_ids": [
-  "live-e9811f66a8",
-  "live-d4bc9457af",
-  "live-7cea451060",
-  "live-6d88ad41fc",
-  "live-3373dfef9d",
-  "live-d2ac52d9c5",
-  "live-a8af8b3c3f",
-  "live-69da4834a3",
-  "live-6e61ba9d6e"
+  "live-d8dbe79f43",
+  "live-cdf41eac9e",
+  "live-addc9ef635",
+  "live-9770de828c",
+  "live-7a98440f22",
+  "live-e8e0f5f75d",
+  "live-bf593debac",
+  "live-7602da5e90",
+  "live-3be90f16bc",
+  "live-54b3f9dc56",
+  "live-a3788297f5",
+  "live-c2ce30b543",
+  "live-f991671133",
+  "live-cc6a92ffc6",
+  "live-1330bc63fb",
+  "live-4bdf25bc81",
+  "live-96243b5ec0",
+  "live-f76a7e7851",
+  "live-dd0aba61bf",
+  "live-0b4d271aef",
+  "live-df6343df11"
  ],
- "items_in_feed": 4770,
+ "items_in_feed": 4783,
  "max_items": 0,
  "max_per_year": 0,
  "history_years": [
@@ -56,7 +69,7 @@
   2026
  ],
  "skipped_years": [],
- "polish_items_waiting_for_translation": 50,
+ "polish_items_waiting_for_translation": 55,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -961,10 +974,7 @@
     "https://www.gpw.pl/aktualnosc?cmn_id=119530&title=Kepler+Cheuvreux+nowym+Cz%C5%82onkiem+Gie%C5%82dy"
    ],
    "items": 0,
-   "page_errors": [
-    "https://www.gpw.pl/: The read operation timed out"
-   ],
-   "links_on_page": 2,
+   "links_on_page": 3,
    "status": "ok"
   },
   {
@@ -1312,10 +1322,7 @@
     "https://www.orlen.pl/pl"
    ],
    "items": 0,
-   "links_on_page": 14,
-   "page_errors": [
-    "https://www.orlen.pl/pl: Remote end closed connection without response"
-   ],
+   "links_on_page": 59,
    "status": "ok"
   },
   {
@@ -1848,8 +1855,13 @@
     "https://www.stockwatch.pl/wiadomosci/najnowsze"
    ],
    "items": 0,
-   "links_on_page": 192,
-   "status": "ok"
+   "page_errors": [
+    "https://www.stockwatch.pl/: <urlopen error timed out>",
+    "https://www.stockwatch.pl/w-mediach/: <urlopen error timed out>",
+    "https://www.stockwatch.pl/wiadomosci/najnowsze: <urlopen error timed out>"
+   ],
+   "status": "error",
+   "error": "https://www.stockwatch.pl/: <urlopen error timed out>; https://www.stockwatch.pl/w-mediach/: <urlopen error timed out>; https://www.stockwatch.pl/wiadomosci/najnowsze: <urlopen error timed out>"
   },
   {
    "source": "StrefaInwestorow.pl (PAP Biznes)",
@@ -1973,7 +1985,7 @@
     "https://tradersunion.com/"
    ],
    "items": 0,
-   "links_on_page": 68,
+   "links_on_page": 71,
    "status": "ok"
   },
   {
@@ -2182,7 +2194,7 @@
     "https://tech.yahoo.com/news/"
    ],
    "items": 0,
-   "links_on_page": 186,
+   "links_on_page": 187,
    "status": "ok"
   },
   {
@@ -2274,7 +2286,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 27,
+   "items": 28,
    "only_found_here": 5
   },
   {
@@ -2282,16 +2294,16 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 53,
-   "only_found_here": 25
+   "items": 44,
+   "only_found_here": 23
   },
   {
    "source": "int-press",
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 61,
-   "only_found_here": 26
+   "items": 62,
+   "only_found_here": 27
   },
   {
    "source": "int-press2",
@@ -2370,8 +2382,8 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 21,
-   "only_found_here": 13
+   "items": 22,
+   "only_found_here": 14
   },
   {
    "source": "int-press4",
@@ -2584,7 +2596,7 @@
    ],
    "status": "ok",
    "items": 4,
-   "out_of_scope": 13,
+   "out_of_scope": 12,
    "new_items": 0
   },
   {
@@ -2885,7 +2897,7 @@
    "status": "ok",
    "items": 7,
    "out_of_scope": 93,
-   "new_items": 2
+   "new_items": 3
   },
   {
    "source": "Money.pl",
@@ -2968,7 +2980,7 @@
    ],
    "status": "ok",
    "items": 6,
-   "out_of_scope": 47,
+   "out_of_scope": 48,
    "new_items": 2
   },
   {
@@ -3137,7 +3149,7 @@
    "status": "ok",
    "items": 2,
    "out_of_scope": 6,
-   "new_items": 0
+   "new_items": 1
   },
   {
    "source": "KGHM — SMR / own generation",
@@ -3327,9 +3339,9 @@
     "https://news.google.com/rss/search?q=site:tradersunion.com+(Polska+OR+Poland)+(energia+OR+prąd+OR+energy+OR+electricity+OR+PGE+OR+Tauron+OR+Enea+OR+Orlen)&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 8,
-   "out_of_scope": 92,
-   "new_items": 4
+   "items": 7,
+   "out_of_scope": 93,
+   "new_items": 3
   },
   {
    "source": "Poland-24",
@@ -3341,7 +3353,7 @@
    "status": "ok",
    "items": 3,
    "out_of_scope": 14,
-   "new_items": 2
+   "new_items": 1
   },
   {
    "source": "Energy Drink (BiznesAlert) — Polish edition",
@@ -3410,7 +3422,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 5,
+   "items": 6,
    "out_of_scope": 9
   },
   {
@@ -3434,8 +3446,8 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 6,
-   "out_of_scope": 49
+   "items": 7,
+   "out_of_scope": 51
   },
   {
    "source": "Scope search [pl] (\"magazyn energii\" OR \"magazyny energii\" OR fotowo",
@@ -3458,16 +3470,16 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 37,
-   "out_of_scope": 17
+   "items": 36,
+   "out_of_scope": 16
   },
   {
    "source": "Scope search [en] Poland (PGE OR Tauron OR Enea OR Energa OR Orlen O",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 19,
-   "out_of_scope": 26
+   "items": 20,
+   "out_of_scope": 25
   },
   {
    "source": "Scope search [pl] (\"przyłączenie do sieci\" OR \"sieć przesyłowa\" OR \"",
@@ -3483,7 +3495,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 13,
-   "out_of_scope": 27
+   "out_of_scope": 28
   },
   {
    "source": "Scope search [pl] (\"centra danych\" OR \"liczniki zdalnego odczytu\" OR",
@@ -3491,7 +3503,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 24,
-   "out_of_scope": 22
+   "out_of_scope": 23
   },
   {
    "source": "Scope search [en] Poland (\"data centre\" OR \"data center\" OR \"smart m",
@@ -3514,8 +3526,8 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 6,
-   "out_of_scope": 9
+   "items": 5,
+   "out_of_scope": 8
   },
   {
    "source": "Scope search [pl] (PSE OR TGE) (\"ceny energii\" OR rekord OR \"okres p",
@@ -3547,18 +3559,18 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 9,
-   "out_of_scope": 42
+   "out_of_scope": 41
   }
  ],
  "earliest_item": "2020-01-02",
  "items_by_year": {
   "2020": 824,
   "2021": 1091,
-  "2022": 54,
-  "2023": 66,
-  "2024": 104,
-  "2025": 489,
-  "2026": 2142
+  "2022": 56,
+  "2023": 67,
+  "2024": 105,
+  "2025": 491,
+  "2026": 2149
  },
  "not_monitored": [
   {
@@ -4373,7 +4385,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 9,
-    "items_in_feed_under_this_name": 91,
+    "items_in_feed_under_this_name": 93,
     "note": ""
    },
    {
@@ -5241,7 +5253,7 @@
     "ok": 2,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 8,
+    "items_found_this_run": 7,
     "items_in_feed_under_this_name": 39,
     "note": ""
    },
