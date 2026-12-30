@@ -2020,49 +2020,6 @@
    "enriched_at": "2026-12-29T09:36:49+00:00"
   },
   {
-   "id": "live-cdf41eac9e",
-   "date": "2026-12-29",
-   "title": "Kacper Tomasiak finishes sixth in Four Hills opener as Lindvik wins in Oberstdorf",
-   "summary": "Poland-24.com is your go-to source for news from Poland. We provide the latest news from the country, as well as insights on the people, culture, and politics. Poland’s Kacper Tomasiak finished sixth in Tuesday’s opening event of the 75th Four Hills Tournament in Oberstdorf, Germany, falling less than five points short of the podium as Norway’s Marius Lindvik claimed victory. According to RMF24, citing the Polish Press Agency (PAP), Lindvik followed up his qualifying win by topping the podium ahead of Slovenia’s Domen Prevc in second place and Austria’s Stephan Embacher in third.",
-   "links": [
-    {
-     "label": "Poland-24 — article",
-     "url": "https://poland-24.com/kacper-tomasiak-sixth-four-hills-opener-oberstdorf/",
-     "type": "press"
-    }
-   ],
-   "source_url": "",
-   "tier": "general",
-   "cos": [
-    "ALL"
-   ],
-   "publisher": "Poland-24",
-   "lang": "en",
-   "region": "National",
-   "priority": "High",
-   "scope_sections": [
-    "C"
-   ],
-   "scope_status": "unsure",
-   "scope_by": "rule",
-   "scope_why": "Poland only mentioned in the summary",
-   "detected": "site-feed",
-   "change": "According to RMF24, citing the Polish Press Agency (PAP), Lindvik followed up his qualifying win by topping the podium ahead of Slovenia’s Domen Prevc in second place and Austria’s Stephan Embacher in third.",
-   "display_title": "Kacper Tomasiak finishes sixth in Four Hills opener as Lindvik wins in Oberstdorf",
-   "display_method": "rule-clean",
-   "cos_headline": [],
-   "summary_status": "ready",
-   "source_text": "Poland-24.com is your go-to source for news from Poland. We provide the latest news from the country, as well as insights on the people, culture, and politics. Poland’s Kacper Tomasiak finished sixth in Tuesday’s opening event of the 75th Four Hills Tournament in Oberstdorf, Germany, falling less than five points short of the podium as Norway’s Marius Lindvik claimed victory. According to RMF24, citing the Polish Press Agency (PAP), Lindvik followed up his qualifying win by topping the podium ahead of Slovenia’s Domen Prevc in second place and Austria’s Stephan Embacher in third. Tomasiak posted jumps of 132 metres in the opening round and 124.5 metres in the final round to finish just behind Embacher, in a second round marked by very difficult conditions that forced organisers to pause the competition for several minutes. All five Polish entrants had cleared Monday’s qualifying round on the Schattenbergschanze, as Poland 24 reported ahead of the event . In Tuesday’s main competition, however, only two advanced beyond the opening knockout round: Tomasiak’s progression—combined with Żyła’s exit in 46th place—saw the 19-year-old come out on top in their all-Polish opening knockout pairing against his 39-year-old teammate, after finishing second behind Lindvik in Monday’s qualifying round with a field-best 137.0 metres. Sixth place keeps Tomasiak firmly in the upper tier of the standings heading into the second leg of the tournament, building on a breakout 2026 in which he won three medals at the Milano Cortina Winter Olympics—as documented by the Polish Olympic Committee —and claimed his first World Cup podium in Engelberg on 19 December. The 75th Four Hills Tournament resumes on New Year’s Day (1 January) in Garmisch-Partenkirchen , before moving on to Innsbruck (3 January) and Bischofshofen (6 January). Breaking news, stories, and insights from Poland, the Heart of Europe, and the wider region, as well as world news seen from Polish perspective",
-   "source_basis": "article",
-   "source_via": "publisher",
-   "source_text_full": true,
-   "summary_method": "extract",
-   "summary_src": "https://poland-24.com/kacper-tomasiak-sixth-four-hills-opener-oberstdorf/",
-   "change_src": "https://poland-24.com/kacper-tomasiak-sixth-four-hills-opener-oberstdorf/",
-   "facts_done": true,
-   "enriched_at": "2026-12-29T23:39:25+00:00"
-  },
-  {
    "id": "live-cafc15e77d",
    "date": "2026-12-29",
    "title": "Polskie farmy wiatrowe z rekordem 9366 MW — RMF24",
@@ -5547,7 +5504,8 @@
    "title_pl": "TSA Power Group Sp. z o.o. 28-12-2026",
    "translated": true,
    "display_title": "TSA Power Group is building large-scale photovoltaic farms in Poland and Italy",
-   "display_method": "rule-lead"
+   "display_method": "rule-lead",
+   "article_url": "https://www.gramwzielone.pl/baza-firm/fotowoltaika/20392378/tsa-power-group-sp-z-o-o"
   },
   {
    "id": "live-53eaae05a4",
@@ -6752,7 +6710,8 @@
    "summary_status": "thin",
    "display_title": "Mazda is preparing surprises for the fair near Tokyo",
    "display_method": "rule-clean",
-   "cos_headline": []
+   "cos_headline": [],
+   "article_url": "https://moto.rp.pl/premiery/art45690401-mazda-szykuje-niespodzianki-na-targi-pod-tokio-najciekawsza-kryje-sie-w-wydechu"
   },
   {
    "id": "live-15679193ab",
@@ -39709,9 +39668,9 @@
    "region": "National",
    "priority": "Low",
    "scope_sections": [],
-   "scope_status": "unsure",
+   "scope_status": "keep",
    "scope_by": "rule",
-   "scope_why": "only generic energy wording",
+   "scope_why": "",
    "change": "Read more about EU approves €670 million Polish energy aid scheme on Devdiscourse ​The European ​Commission said on Monday ‌it had ​approved a €670 million Polish state ‌aid scheme to lower electricity rates for energy-intensive companies.",
    "display_title": "EU approves EUR670 million Polish energy aid scheme",
    "display_method": "rule-clean",
