@@ -1,29 +1,42 @@
 {
- "run_started_utc": "2026-12-31T15:02:56+00:00",
- "run_finished_utc": "2026-12-31T15:10:34+00:00",
+ "run_started_utc": "2026-12-31T15:33:15+00:00",
+ "run_finished_utc": "2026-12-31T15:36:22+00:00",
  "fetcher": "v13.4",
- "translation": "mymemory",
+ "translation": "OFF",
  "scope_filter": "v13 scope.py (Poland AND power-sector topic) + AI judge",
  "items_with_article_summary": 71,
  "registry_sources": 224,
  "websites_read_directly": 174,
- "websites_ok": 154,
+ "websites_ok": 141,
  "websites_failed": [
+  "ACER",
+  "Actis",
+  "Best Magazine",
   "BGK — Modernisation / Energy Transformation Fund",
   "Bloomberg",
+  "Budimex",
   "Dentons",
   "EC DG COMP — State Aid Register",
+  "GPW (ESPI/EBI)",
   "Industry Alarm",
   "ISBnews",
+  "LG Energy Solution Wrocław",
+  "Montel",
   "NFOŚiGW — National Fund for Environmental Protection",
   "PGE Dystrybucja",
+  "Poland Insight",
+  "PSF (Polish PV Association)",
   "R.Power",
   "Reuters",
+  "Riviera",
   "SeeNews",
+  "Senate of Poland",
   "Stockwatch.pl",
+  "Teraz Środowisko",
   "TotalEnergies",
   "Traders Union — Companies (EN)",
   "Utility Dive",
+  "WiseEuropa",
   "Ørsted",
   "CEEnergyNews",
   "Renewables Now",
@@ -31,22 +44,62 @@
   "Offshore Energy"
  ],
  "read_by_site_feed": 39,
- "read_by_news_page": 105,
+ "read_by_news_page": 104,
  "google_news_safety_net": "on",
- "new_items_this_run": 10,
+ "new_items_this_run": 56,
  "new_item_ids": [
-  "live-f52497732b",
-  "live-1e75cd0660",
-  "live-e9811f66a8",
-  "live-d6e7d838ee",
-  "live-6d88ad41fc",
-  "live-32246cb131",
-  "live-3373dfef9d",
-  "live-b292e538ad",
-  "live-eee39eec62",
-  "live-6e61ba9d6e"
+  "live-da00a4a035",
+  "live-c2f9dc34b5",
+  "live-a7b6c1a9e1",
+  "live-9dbfa331c6",
+  "live-8654736b6d",
+  "live-56d4bd940b",
+  "live-4cb1c07413",
+  "live-438e463c18",
+  "live-3331dfe8c0",
+  "live-1df9aa2914",
+  "live-c9c86b456e",
+  "live-c6bc3f2c10",
+  "live-6a3eb2b488",
+  "live-4faa0ae8dc",
+  "live-478a84adc6",
+  "live-3ed6c3abd1",
+  "live-2e0348a267",
+  "live-2a64d20d42",
+  "live-060a32a60b",
+  "live-f2cc122cec",
+  "live-eb542053ef",
+  "live-e09b7b56b8",
+  "live-da8e52db6b",
+  "live-8103a4823c",
+  "live-7e96d67199",
+  "live-7cea451060",
+  "live-712736e92f",
+  "live-4748a3679a",
+  "live-443d8e0c1b",
+  "live-337a79a8a3",
+  "live-12a406ba1b",
+  "live-f3ddce90f3",
+  "live-f3b8bf5263",
+  "live-d7d0af09b5",
+  "live-a231ba39a0",
+  "live-29d1213144",
+  "live-1a862a4da0",
+  "live-bf593debac",
+  "live-ff1e0a1727",
+  "live-a3788297f5",
+  "live-889f6a5ab3",
+  "live-c040d0e3da",
+  "live-087cbae9f0",
+  "live-d97f16301e",
+  "live-a873649237",
+  "live-2201bc4241",
+  "live-a92929271c",
+  "live-cf71a47906",
+  "live-aec3487d61",
+  "live-6dcffc24a2"
  ],
- "items_in_feed": 5028,
+ "items_in_feed": 5074,
  "max_items": 0,
  "max_per_year": 0,
  "history_years": [
@@ -59,7 +112,7 @@
   2026
  ],
  "skipped_years": [],
- "polish_items_waiting_for_translation": 50,
+ "polish_items_waiting_for_translation": 101,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -250,8 +303,13 @@
     "https://acer.europa.eu/"
    ],
    "items": 0,
-   "links_on_page": 221,
-   "status": "ok"
+   "page_errors": [
+    "https://acer.europa.eu/electricity/security-of-supply/capacity-mechanisms: <urlopen error timed out>",
+    "https://www.acer.europa.eu/monitoring/security-of-eu-electricity-supply-2026: <urlopen error timed out>",
+    "https://acer.europa.eu/: <urlopen error timed out>"
+   ],
+   "status": "error",
+   "error": "https://acer.europa.eu/electricity/security-of-supply/capacity-mechanisms: <urlopen error timed out>; https://www.acer.europa.eu/monitoring/security-of-eu-electricity-supply-2026: <urlopen error timed"
   },
   {
    "source": "Actis",
@@ -261,8 +319,9 @@
    "read": [
     "https://www.act.is/feed/"
    ],
-   "items": 2,
-   "status": "ok"
+   "items": 0,
+   "status": "error",
+   "error": "not well-formed (invalid token): line 1, column 119"
   },
   {
    "source": "ARE",
@@ -328,7 +387,7 @@
     "https://media.bankier.pl",
     "https://www.bankier.pl/wiadomosc/"
    ],
-   "items": 1,
+   "items": 0,
    "links_on_page": 122,
    "page_errors": [
     "https://www.bankier.pl/wiadomosc/: HTTP Error 403: Forbidden"
@@ -346,8 +405,13 @@
     "https://www.bestmag.co.uk/technology/corporate-news/"
    ],
    "items": 0,
-   "links_on_page": 5,
-   "status": "ok"
+   "page_errors": [
+    "https://www.bestmag.co.uk/: HTTP Error 400: Bad Request",
+    "https://www.bestmag.co.uk/type/news/: HTTP Error 400: Bad Request",
+    "https://www.bestmag.co.uk/technology/corporate-news/: HTTP Error 400: Bad Request"
+   ],
+   "status": "error",
+   "error": "https://www.bestmag.co.uk/: HTTP Error 400: Bad Request; https://www.bestmag.co.uk/type/news/: HTTP Error 400: Bad Request; https://www.bestmag.co.uk/technology/corporate-news/: HTTP Error 400: Bad Re"
   },
   {
    "source": "Better Energy",
@@ -415,8 +479,13 @@
     "https://budimex.pl/o-nas/aktualnosci/"
    ],
    "items": 0,
-   "links_on_page": 79,
-   "status": "ok"
+   "page_errors": [
+    "https://budimex.pl/: <urlopen error timed out>",
+    "https://budimex.pl/media/kalendarium/: <urlopen error timed out>",
+    "https://budimex.pl/o-nas/aktualnosci/: <urlopen error timed out>"
+   ],
+   "status": "error",
+   "error": "https://budimex.pl/: <urlopen error timed out>; https://budimex.pl/media/kalendarium/: <urlopen error timed out>; https://budimex.pl/o-nas/aktualnosci/: <urlopen error timed out>"
   },
   {
    "source": "Business Insider Polska",
@@ -426,7 +495,7 @@
    "read": [
     "https://businessinsider.com.pl/.feed"
    ],
-   "items": 2,
+   "items": 1,
    "status": "ok"
   },
   {
@@ -551,7 +620,7 @@
     "https://edp.com/en/media/news"
    ],
    "items": 0,
-   "links_on_page": 38,
+   "links_on_page": 39,
    "status": "ok"
   },
   {
@@ -889,7 +958,8 @@
     "https://www.gaz-system.pl/pl"
    ],
    "items": 0,
-   "links_on_page": 58,
+   "links_on_page": 0,
+   "note": "pages gave no article links (they may need JavaScript) - Google News safety net covers it",
    "status": "ok"
   },
   {
@@ -963,8 +1033,12 @@
     "https://www.gpw.pl/"
    ],
    "items": 0,
-   "links_on_page": 2,
-   "status": "ok"
+   "page_errors": [
+    "https://www.gpw.pl/komunikaty: The read operation timed out",
+    "https://www.gpw.pl/: The read operation timed out"
+   ],
+   "status": "error",
+   "error": "https://www.gpw.pl/komunikaty: The read operation timed out; https://www.gpw.pl/: The read operation timed out"
   },
   {
    "source": "Gramwzielone.pl",
@@ -1049,7 +1123,7 @@
    ],
    "items": 0,
    "status": "error",
-   "error": "junk after document element: line 149, column 0"
+   "error": "junk after document element: line 148, column 0"
   },
   {
    "source": "inspiratia",
@@ -1134,8 +1208,13 @@
     "https://lgensol.pl/agenda-spotkania-z-mediami-open-media-day-2026/"
    ],
    "items": 0,
-   "links_on_page": 3,
-   "status": "ok"
+   "page_errors": [
+    "https://lgensol.pl/: HTTP Error 429: Too Many Requests",
+    "https://lgensol.pl/aktualnosci/: HTTP Error 429: Too Many Requests",
+    "https://lgensol.pl/agenda-spotkania-z-mediami-open-media-day-2026/: HTTP Error 429: Too Many Requests"
+   ],
+   "status": "error",
+   "error": "https://lgensol.pl/: HTTP Error 429: Too Many Requests; https://lgensol.pl/aktualnosci/: HTTP Error 429: Too Many Requests; https://lgensol.pl/agenda-spotkania-z-mediami-open-media-day-2026/: HTTP Err"
   },
   {
    "source": "Lightsource bp",
@@ -1223,8 +1302,11 @@
     "https://www.montelnews.com/"
    ],
    "items": 0,
-   "links_on_page": 16,
-   "status": "ok"
+   "page_errors": [
+    "https://www.montelnews.com/: HTTP Error 403: Forbidden"
+   ],
+   "status": "error",
+   "error": "https://www.montelnews.com/: HTTP Error 403: Forbidden"
   },
   {
    "source": "NFOŚiGW",
@@ -1312,7 +1394,10 @@
     "https://www.orlen.pl/pl"
    ],
    "items": 0,
-   "links_on_page": 59,
+   "page_errors": [
+    "https://www.orlen.pl/en/about-the-company/media/press-releases-categories/all: Remote end closed connection without response"
+   ],
+   "links_on_page": 45,
    "status": "ok"
   },
   {
@@ -1363,7 +1448,7 @@
     "https://biznes.pap.pl/"
    ],
    "items": 0,
-   "links_on_page": 128,
+   "links_on_page": 103,
    "status": "ok"
   },
   {
@@ -1438,8 +1523,9 @@
    "read": [
     "https://polandinsight.com/feed/"
    ],
-   "items": 1,
-   "status": "ok"
+   "items": 0,
+   "status": "error",
+   "error": "HTTP Error 429: Too Many Requests"
   },
   {
    "source": "Poland-24",
@@ -1563,7 +1649,7 @@
    "read": [
     "https://www.pse.pl/aktualnosci-rynku-mocy"
    ],
-   "items": 7,
+   "items": 0,
    "links_on_page": 86,
    "status": "ok"
   },
@@ -1586,8 +1672,9 @@
    "read": [
     "https://stowarzyszeniepv.pl/kategoria/aktualnosci/feed/"
    ],
-   "items": 25,
-   "status": "ok"
+   "items": 0,
+   "status": "error",
+   "error": "mismatched tag: line 93, column 2"
   },
   {
    "source": "PSME",
@@ -1748,8 +1835,13 @@
     "https://www.rivieramm.com/enewsletters"
    ],
    "items": 0,
-   "links_on_page": 191,
-   "status": "ok"
+   "page_errors": [
+    "https://www.rivieramm.com/: HTTP Error 429: ",
+    "https://www.rivieramm.com/event-news: HTTP Error 429: ",
+    "https://www.rivieramm.com/enewsletters: HTTP Error 429: "
+   ],
+   "status": "error",
+   "error": "https://www.rivieramm.com/: HTTP Error 429: ; https://www.rivieramm.com/event-news: HTTP Error 429: ; https://www.rivieramm.com/enewsletters: HTTP Error 429: "
   },
   {
    "source": "RWE",
@@ -1806,8 +1898,11 @@
     "https://www.senat.gov.pl/"
    ],
    "items": 0,
-   "links_on_page": 35,
-   "status": "ok"
+   "page_errors": [
+    "https://www.senat.gov.pl/: HTTP Error 403: Forbidden"
+   ],
+   "status": "error",
+   "error": "https://www.senat.gov.pl/: HTTP Error 403: Forbidden"
   },
   {
    "source": "SSW",
@@ -1838,20 +1933,11 @@
    "source": "Stockwatch.pl",
    "site": "stockwatch.pl",
    "checked": true,
-   "method": "news page",
-   "read": [
-    "https://www.stockwatch.pl/",
-    "https://www.stockwatch.pl/w-mediach/",
-    "https://www.stockwatch.pl/wiadomosci/najnowsze"
-   ],
+   "method": "",
+   "read": [],
    "items": 0,
-   "page_errors": [
-    "https://www.stockwatch.pl/: <urlopen error timed out>",
-    "https://www.stockwatch.pl/w-mediach/: <urlopen error timed out>",
-    "https://www.stockwatch.pl/wiadomosci/najnowsze: <urlopen error timed out>"
-   ],
    "status": "error",
-   "error": "https://www.stockwatch.pl/: <urlopen error timed out>; https://www.stockwatch.pl/w-mediach/: <urlopen error timed out>; https://www.stockwatch.pl/wiadomosci/najnowsze: <urlopen error timed out>"
+   "error": "site could not be opened: https://www.stockwatch.pl/: HTTP Error 403: Forbidden; https://stockwatch.pl/: HTTP Error 403: Forbidden"
   },
   {
    "source": "StrefaInwestorow.pl (PAP Biznes)",
@@ -1878,7 +1964,8 @@
     "https://www.synthosgroup.com/ogloszenia-sprzedazy/"
    ],
    "items": 0,
-   "links_on_page": 40,
+   "links_on_page": 0,
+   "note": "pages gave no article links (they may need JavaScript) - Google News safety net covers it",
    "status": "ok"
   },
   {
@@ -1929,8 +2016,9 @@
    "read": [
     "https://www.teraz-srodowisko.pl/rss.php"
    ],
-   "items": 2,
-   "status": "ok"
+   "items": 0,
+   "status": "error",
+   "error": "<urlopen error timed out>"
   },
   {
    "source": "TGE",
@@ -1975,7 +2063,7 @@
     "https://tradersunion.com/"
    ],
    "items": 1,
-   "links_on_page": 71,
+   "links_on_page": 72,
    "status": "ok"
   },
   {
@@ -2148,8 +2236,9 @@
    "read": [
     "https://wise-europa.eu/feed/"
    ],
-   "items": 2,
-   "status": "ok"
+   "items": 0,
+   "status": "error",
+   "error": "mismatched tag: line 93, column 2"
   },
   {
    "source": "wnp.pl",
@@ -2184,7 +2273,7 @@
     "https://tech.yahoo.com/news/"
    ],
    "items": 0,
-   "links_on_page": 181,
+   "links_on_page": 182,
    "status": "ok"
   },
   {
@@ -2228,7 +2317,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 17,
+   "items": 18,
    "only_found_here": 7
   },
   {
@@ -2277,7 +2366,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 36,
-   "only_found_here": 11
+   "only_found_here": 12
   },
   {
    "source": "pl-press2",
@@ -2292,16 +2381,16 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 31,
+   "items": 33,
    "only_found_here": 15
   },
   {
    "source": "int-press2",
    "checked": true,
    "method": "Google News safety net",
-   "status": "ok",
-   "items": 40,
-   "only_found_here": 7
+   "status": "error",
+   "error": "HTTP Error 429: Too Many Requests",
+   "items": 0
   },
   {
    "source": "int-law",
@@ -2349,7 +2438,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 62,
-   "only_found_here": 17
+   "only_found_here": 16
   },
   {
    "source": "int-official4",
@@ -2365,22 +2454,22 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 87,
-   "only_found_here": 17
+   "only_found_here": 16
   },
   {
    "source": "pl-press4",
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 21,
-   "only_found_here": 10
+   "items": 20,
+   "only_found_here": 9
   },
   {
    "source": "int-press4",
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 50,
+   "items": 49,
    "only_found_here": 9
   }
  ],
@@ -2911,7 +3000,7 @@
    "status": "ok",
    "items": 6,
    "out_of_scope": 94,
-   "new_items": 1
+   "new_items": 0
   },
   {
    "source": "TVN24 Biznes",
@@ -2934,8 +3023,8 @@
    ],
    "status": "ok",
    "items": 4,
-   "out_of_scope": 6,
-   "new_items": 2
+   "out_of_scope": 5,
+   "new_items": 1
   },
   {
    "source": "Parkiet",
@@ -2946,7 +3035,7 @@
    ],
    "status": "ok",
    "items": 10,
-   "out_of_scope": 87,
+   "out_of_scope": 85,
    "new_items": 8
   },
   {
@@ -2982,7 +3071,7 @@
    ],
    "status": "ok",
    "items": 0,
-   "out_of_scope": 2,
+   "out_of_scope": 3,
    "new_items": 0
   },
   {
@@ -3065,9 +3154,9 @@
     "https://news.google.com/rss/search?q=site:intellinews.com+(Poland+energy)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
    "status": "ok",
-   "items": 8,
-   "out_of_scope": 92,
-   "new_items": 1
+   "items": 7,
+   "out_of_scope": 93,
+   "new_items": 2
   },
   {
    "source": "TVP World",
@@ -3139,7 +3228,7 @@
    "status": "ok",
    "items": 1,
    "out_of_scope": 4,
-   "new_items": 0
+   "new_items": 1
   },
   {
    "source": "KGHM — SMR / own generation",
@@ -3343,7 +3432,7 @@
    "status": "ok",
    "items": 3,
    "out_of_scope": 21,
-   "new_items": 2
+   "new_items": 1
   },
   {
    "source": "Energy Drink (BiznesAlert) — Polish edition",
@@ -3404,7 +3493,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 42,
+   "items": 43,
    "out_of_scope": 7
   },
   {
@@ -3412,16 +3501,16 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 5,
-   "out_of_scope": 5
+   "items": 4,
+   "out_of_scope": 6
   },
   {
    "source": "Scope search [pl] (elektrownia OR \"blok gazowo-parowy\" OR kogeneracj",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 43,
-   "out_of_scope": 19
+   "items": 42,
+   "out_of_scope": 20
   },
   {
    "source": "Scope search [pl] (\"elektrownia jądrowa\" OR SMR OR \"Polskie Elektrow",
@@ -3444,7 +3533,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 51,
+   "items": 52,
    "out_of_scope": 14
   },
   {
@@ -3453,7 +3542,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 27,
-   "out_of_scope": 26
+   "out_of_scope": 27
   },
   {
    "source": "Scope search [pl] (PGE OR Tauron OR Enea OR Energa OR Orlen OR PGNiG",
@@ -3485,14 +3574,14 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 14,
-   "out_of_scope": 24
+   "out_of_scope": 26
   },
   {
    "source": "Scope search [pl] (\"centra danych\" OR \"liczniki zdalnego odczytu\" OR",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 27,
+   "items": 28,
    "out_of_scope": 26
   },
   {
@@ -3524,8 +3613,8 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 34,
-   "out_of_scope": 3
+   "items": 35,
+   "out_of_scope": 2
   },
   {
    "source": "Scope search [en] Poland (\"electricity prices\" OR \"power prices\" OR ",
@@ -3540,7 +3629,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 10,
+   "items": 11,
    "out_of_scope": 19
   },
   {
@@ -3549,18 +3638,18 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 9,
-   "out_of_scope": 49
+   "out_of_scope": 48
   }
  ],
  "earliest_item": "2020-01-02",
  "items_by_year": {
-  "2020": 825,
-  "2021": 1091,
+  "2020": 826,
+  "2021": 1092,
   "2022": 57,
   "2023": 70,
-  "2024": 106,
+  "2024": 107,
   "2025": 493,
-  "2026": 2386
+  "2026": 2429
  },
  "not_monitored": [
   {
@@ -3635,7 +3724,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 2,
-    "items_in_feed_under_this_name": 4,
+    "items_in_feed_under_this_name": 5,
     "note": ""
    },
    {
@@ -3648,9 +3737,11 @@
      "Google News search (additional source)",
      "news page"
     ],
-    "ok": 2,
-    "failed": 0,
-    "errors": [],
+    "ok": 1,
+    "failed": 1,
+    "errors": [
+     "https://www.senat.gov.pl/: HTTP Error 403: Forbidden"
+    ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
     "note": ""
@@ -3823,9 +3914,11 @@
      "Google News search (additional source)",
      "news page"
     ],
-    "ok": 2,
-    "failed": 0,
-    "errors": [],
+    "ok": 1,
+    "failed": 1,
+    "errors": [
+     "https://acer.europa.eu/electricity/security-of-supply/capacity-mechanisms: <urlopen error timed out>; https://www.acer.europa.eu/monitoring/security-of-eu-electricity-supply-2026: <urlopen error timed"
+    ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
     "note": ""
@@ -3892,7 +3985,7 @@
     "ok": 1,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 7,
+    "items_found_this_run": 0,
     "items_in_feed_under_this_name": 2,
     "note": ""
    },
@@ -4112,7 +4205,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 4,
-    "items_in_feed_under_this_name": 4,
+    "items_in_feed_under_this_name": 5,
     "note": ""
    },
    {
@@ -4141,10 +4234,12 @@
      "Google News search (additional source)",
      "site RSS/Atom feed"
     ],
-    "ok": 2,
-    "failed": 0,
-    "errors": [],
-    "items_found_this_run": 25,
+    "ok": 1,
+    "failed": 1,
+    "errors": [
+     "mismatched tag: line 93, column 2"
+    ],
+    "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
     "note": ""
    },
@@ -4226,10 +4321,12 @@
      "Google News search (additional source)",
      "site RSS/Atom feed"
     ],
-    "ok": 2,
-    "failed": 0,
-    "errors": [],
-    "items_found_this_run": 2,
+    "ok": 1,
+    "failed": 1,
+    "errors": [
+     "mismatched tag: line 93, column 2"
+    ],
+    "items_found_this_run": 0,
     "items_in_feed_under_this_name": 2,
     "note": ""
    },
@@ -4358,7 +4455,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 3,
-    "items_in_feed_under_this_name": 26,
+    "items_in_feed_under_this_name": 27,
     "note": ""
    },
    {
@@ -4374,7 +4471,7 @@
     "ok": 2,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 3,
+    "items_found_this_run": 2,
     "items_in_feed_under_this_name": 93,
     "note": ""
    },
@@ -4391,7 +4488,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 20,
-    "items_in_feed_under_this_name": 102,
+    "items_in_feed_under_this_name": 103,
     "note": ""
    },
    {
@@ -4407,7 +4504,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 6,
-    "items_in_feed_under_this_name": 34,
+    "items_in_feed_under_this_name": 33,
     "note": ""
    },
    {
@@ -4654,8 +4751,8 @@
     "ok": 1,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 8,
-    "items_in_feed_under_this_name": 12,
+    "items_found_this_run": 7,
+    "items_in_feed_under_this_name": 13,
     "note": ""
    },
    {
@@ -4717,9 +4814,11 @@
      "Google News search (additional source)",
      "news page"
     ],
-    "ok": 2,
-    "failed": 0,
-    "errors": [],
+    "ok": 1,
+    "failed": 1,
+    "errors": [
+     "https://www.montelnews.com/: HTTP Error 403: Forbidden"
+    ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
     "note": ""
@@ -4883,9 +4982,11 @@
     "methods": [
      "news page"
     ],
-    "ok": 3,
-    "failed": 0,
-    "errors": [],
+    "ok": 2,
+    "failed": 1,
+    "errors": [
+     "https://www.gpw.pl/komunikaty: The read operation timed out; https://www.gpw.pl/: The read operation timed out"
+    ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
     "note": ""
@@ -5244,7 +5345,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 8,
-    "items_in_feed_under_this_name": 50,
+    "items_in_feed_under_this_name": 52,
     "note": ""
    },
    {
@@ -5261,7 +5362,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 3,
-    "items_in_feed_under_this_name": 7,
+    "items_in_feed_under_this_name": 6,
     "note": ""
    },
    {
