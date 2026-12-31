@@ -1,8 +1,8 @@
 {
- "run_started_utc": "2026-12-31T20:18:50+00:00",
- "run_finished_utc": "2026-12-31T20:26:59+00:00",
+ "run_started_utc": "2026-12-31T20:49:03+00:00",
+ "run_finished_utc": "2026-12-31T20:57:04+00:00",
  "fetcher": "v13.4",
- "translation": "OFF",
+ "translation": "mymemory",
  "scope_filter": "v13 scope.py (Poland AND power-sector topic) + AI judge",
  "items_with_article_summary": 71,
  "registry_sources": 224,
@@ -43,18 +43,19 @@
  "read_by_site_feed": 36,
  "read_by_news_page": 97,
  "google_news_safety_net": "on",
- "new_items_this_run": 8,
+ "new_items_this_run": 9,
  "new_item_ids": [
-  "live-85121fb52f",
-  "live-7cea451060",
-  "live-32246cb131",
-  "live-0fa5015ece",
-  "live-7602da5e90",
-  "live-832766e02b",
-  "live-a3788297f5",
-  "live-c2ce30b543"
+  "live-4faa0ae8dc",
+  "live-e9811f66a8",
+  "live-d6e7d838ee",
+  "live-6d88ad41fc",
+  "live-3373dfef9d",
+  "live-03445bdc5f",
+  "live-b292e538ad",
+  "live-eee39eec62",
+  "live-6e61ba9d6e"
  ],
- "items_in_feed": 5052,
+ "items_in_feed": 5054,
  "max_items": 0,
  "max_per_year": 0,
  "history_years": [
@@ -782,7 +783,7 @@
     "https://www.euronews.com/live"
    ],
    "items": 0,
-   "links_on_page": 116,
+   "links_on_page": 118,
    "status": "ok"
   },
   {
@@ -1948,7 +1949,7 @@
     "https://tradersunion.com/"
    ],
    "items": 0,
-   "links_on_page": 71,
+   "links_on_page": 68,
    "status": "ok"
   },
   {
@@ -2158,7 +2159,7 @@
     "https://tech.yahoo.com/news/"
    ],
    "items": 0,
-   "links_on_page": 183,
+   "links_on_page": 188,
    "status": "ok"
   },
   {
@@ -2258,15 +2259,15 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 53,
-   "only_found_here": 23
+   "items": 55,
+   "only_found_here": 25
   },
   {
    "source": "int-press",
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 47,
+   "items": 46,
    "only_found_here": 19
   },
   {
@@ -2282,7 +2283,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 58,
+   "items": 57,
    "only_found_here": 10
   },
   {
@@ -2323,22 +2324,22 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 60,
-   "only_found_here": 15
+   "only_found_here": 16
   },
   {
    "source": "int-official4",
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 11,
-   "only_found_here": 4
+   "items": 10,
+   "only_found_here": 3
   },
   {
    "source": "int-press3",
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 88,
+   "items": 86,
    "only_found_here": 17
   },
   {
@@ -2346,8 +2347,8 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 24,
-   "only_found_here": 13
+   "items": 23,
+   "only_found_here": 12
   },
   {
    "source": "int-press4",
@@ -2402,9 +2403,9 @@
    "read": [
     "https://news.google.com/rss/search?q=site:gov.pl/web/premier+(Rada+Ministrów+energ+OR+energii+OR+jądrow)&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "error",
-   "error": "HTTP Error 429: Too Many Requests",
-   "items": 0,
+   "status": "ok",
+   "items": 4,
+   "out_of_scope": 0,
    "new_items": 0
   },
   {
@@ -2546,9 +2547,9 @@
    "read": [
     "https://news.google.com/rss/search?q=site:nfosigw.gov.pl+(magazyn+OR+kogeneracja+OR+ciepłownictwo+OR+energii)&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "error",
-   "error": "HTTP Error 429: Too Many Requests",
+   "status": "ok",
    "items": 0,
+   "out_of_scope": 0,
    "new_items": 0
   },
   {
@@ -2560,7 +2561,7 @@
    ],
    "status": "ok",
    "items": 2,
-   "out_of_scope": 15,
+   "out_of_scope": 14,
    "new_items": 0
   },
   {
@@ -2871,8 +2872,8 @@
     "https://news.google.com/rss/search?q=site:money.pl+(energ+OR+PGE+OR+Tauron+OR+Enea)&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 20,
-   "out_of_scope": 47,
+   "items": 19,
+   "out_of_scope": 45,
    "new_items": 6
   },
   {
@@ -2907,8 +2908,8 @@
     "https://news.google.com/rss/search?q=site:rp.pl+(energ+OR+jądrow+OR+PGE)&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 4,
-   "out_of_scope": 8,
+   "items": 5,
+   "out_of_scope": 7,
    "new_items": 2
   },
   {
@@ -2919,9 +2920,9 @@
     "https://news.google.com/rss/search?q=site:parkiet.com+(PGE+OR+Tauron+OR+Enea+OR+Orlen+OR+energ)&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 8,
-   "out_of_scope": 90,
-   "new_items": 6
+   "items": 10,
+   "out_of_scope": 87,
+   "new_items": 8
   },
   {
    "source": "Nowa Energia",
@@ -3039,9 +3040,9 @@
     "https://news.google.com/rss/search?q=site:intellinews.com+(Poland+energy)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
    "status": "ok",
-   "items": 7,
-   "out_of_scope": 92,
-   "new_items": 2
+   "items": 8,
+   "out_of_scope": 91,
+   "new_items": 3
   },
   {
    "source": "TVP World",
@@ -3052,7 +3053,7 @@
    ],
    "status": "ok",
    "items": 2,
-   "out_of_scope": 41,
+   "out_of_scope": 40,
    "new_items": 0
   },
   {
@@ -3076,7 +3077,7 @@
    ],
    "status": "ok",
    "items": 1,
-   "out_of_scope": 3,
+   "out_of_scope": 2,
    "new_items": 1
   },
   {
@@ -3113,7 +3114,7 @@
    "status": "ok",
    "items": 1,
    "out_of_scope": 3,
-   "new_items": 1
+   "new_items": 0
   },
   {
    "source": "KGHM — SMR / own generation",
@@ -3316,8 +3317,8 @@
    ],
    "status": "ok",
    "items": 3,
-   "out_of_scope": 22,
-   "new_items": 1
+   "out_of_scope": 21,
+   "new_items": 2
   },
   {
    "source": "Energy Drink (BiznesAlert) — Polish edition",
@@ -3370,7 +3371,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 6,
+   "items": 5,
    "out_of_scope": 1
   },
   {
@@ -3387,7 +3388,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 5,
-   "out_of_scope": 8
+   "out_of_scope": 33
   },
   {
    "source": "Scope search [pl] (elektrownia OR \"blok gazowo-parowy\" OR kogeneracj",
@@ -3418,7 +3419,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 51,
+   "items": 50,
    "out_of_scope": 15
   },
   {
@@ -3427,7 +3428,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 25,
-   "out_of_scope": 28
+   "out_of_scope": 29
   },
   {
    "source": "Scope search [pl] (PGE OR Tauron OR Enea OR Energa OR Orlen OR PGNiG",
@@ -3435,7 +3436,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 15,
-   "out_of_scope": 37
+   "out_of_scope": 36
   },
   {
    "source": "Scope search [en] Poland (PGE OR Tauron OR Enea OR Energa OR Orlen O",
@@ -3459,14 +3460,14 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 14,
-   "out_of_scope": 32
+   "out_of_scope": 33
   },
   {
    "source": "Scope search [pl] (\"centra danych\" OR \"liczniki zdalnego odczytu\" OR",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 26,
+   "items": 25,
    "out_of_scope": 28
   },
   {
@@ -3482,8 +3483,8 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 31,
-   "out_of_scope": 69
+   "items": 32,
+   "out_of_scope": 68
   },
   {
    "source": "Scope search [en] Poland (\"just transition\" OR \"coal mining\" OR mine",
@@ -3507,7 +3508,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 1,
-   "out_of_scope": 7
+   "out_of_scope": 8
   },
   {
    "source": "Scope search [pl] (wodór OR \"pompy ciepła\" OR LNG OR \"rynek gazu\" OR",
@@ -3534,7 +3535,7 @@
   "2023": 71,
   "2024": 106,
   "2025": 495,
-  "2026": 2406
+  "2026": 2408
  },
  "not_monitored": [
   {
@@ -3553,7 +3554,7 @@
  "additional_sources": {
   "live_sources": 103,
   "checked_this_run": 101,
-  "with_at_least_one_ok_read": 94,
+  "with_at_least_one_ok_read": 96,
   "not_fetched": [
    {
     "source": "Sejm API — committees (Energy, Climate & State Assets)",
@@ -3667,13 +3668,12 @@
      "",
      "Google News search (additional source)"
     ],
-    "ok": 0,
-    "failed": 2,
+    "ok": 1,
+    "failed": 1,
     "errors": [
-     "HTTP Error 429: Too Many Requests",
      "site could not be opened: https://www.gov.pl/web/premier/wydarzenia: <urlopen error [Errno 101] Network is unreachable>; https://www.gov.pl/web/premier: <urlopen error [Errno 101] Network is unreachab"
     ],
-    "items_found_this_run": 0,
+    "items_found_this_run": 4,
     "items_in_feed_under_this_name": 0,
     "note": ""
    },
@@ -3917,11 +3917,10 @@
      "",
      "Google News search (additional source)"
     ],
-    "ok": 0,
-    "failed": 3,
+    "ok": 1,
+    "failed": 2,
     "errors": [
      "site could not be opened: https://nfosigw.gov.pl/: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unabl; https://www.nfosigw.gov.pl/: <urlopen error [SSL: CERTIFICATE_VERIF",
-     "HTTP Error 429: Too Many Requests",
      "site could not be opened: https://www.gov.pl/web/nfosigw/wiadomosci: <urlopen error [Errno 101] Network is unreachable>; https://www.gov.pl/web/nfosigw/magazyny-energii-elektrycznej-i-zwiazana-z-nimi-"
     ],
     "items_found_this_run": 0,
@@ -4368,7 +4367,7 @@
     "ok": 1,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 20,
+    "items_found_this_run": 19,
     "items_in_feed_under_this_name": 103,
     "note": ""
    },
@@ -4385,7 +4384,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 6,
-    "items_in_feed_under_this_name": 33,
+    "items_in_feed_under_this_name": 34,
     "note": ""
    },
    {
@@ -4417,7 +4416,7 @@
     "ok": 2,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 5,
+    "items_found_this_run": 6,
     "items_in_feed_under_this_name": 0,
     "note": ""
    },
@@ -4433,7 +4432,7 @@
     "ok": 1,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 8,
+    "items_found_this_run": 10,
     "items_in_feed_under_this_name": 19,
     "note": ""
    },
@@ -4632,8 +4631,8 @@
     "ok": 1,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 7,
-    "items_in_feed_under_this_name": 12,
+    "items_found_this_run": 8,
+    "items_in_feed_under_this_name": 13,
     "note": ""
    },
    {
@@ -5243,7 +5242,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 3,
-    "items_in_feed_under_this_name": 6,
+    "items_in_feed_under_this_name": 7,
     "note": ""
    },
    {
