@@ -1,14 +1,15 @@
 {
- "run_started_utc": "2027-01-01T19:12:19+00:00",
- "run_finished_utc": "2027-01-01T19:19:32+00:00",
+ "run_started_utc": "2027-01-01T19:33:17+00:00",
+ "run_finished_utc": "2027-01-01T19:40:32+00:00",
  "fetcher": "v13.4",
  "translation": "OFF",
  "scope_filter": "v13 scope.py (Poland AND power-sector topic) + AI judge",
  "items_with_article_summary": 71,
  "registry_sources": 224,
  "websites_read_directly": 174,
- "websites_ok": 144,
+ "websites_ok": 143,
  "websites_failed": [
+  "Best Magazine",
   "BGK — Modernisation / Energy Transformation Fund",
   "Bloomberg",
   "Chancellery of the Prime Minister (KPRM)",
@@ -43,44 +44,14 @@
  "read_by_site_feed": 40,
  "read_by_news_page": 93,
  "google_news_safety_net": "on",
- "new_items_this_run": 34,
+ "new_items_this_run": 4,
  "new_item_ids": [
-  "live-ec80bcc875",
-  "live-762199fed6",
-  "live-f2b3aea18a",
-  "live-9006fc74fc",
-  "live-4cb1c07413",
-  "live-3331dfe8c0",
-  "live-6e00a8fbff",
-  "live-6a3eb2b488",
-  "live-478a84adc6",
-  "live-3ed6c3abd1",
-  "live-2a64d20d42",
-  "live-f2cc122cec",
-  "live-da8e52db6b",
-  "live-8103a4823c",
-  "live-712736e92f",
-  "live-67fd368d08",
-  "live-443d8e0c1b",
-  "live-337a79a8a3",
-  "live-12a406ba1b",
-  "live-f3ddce90f3",
-  "live-d7d0af09b5",
-  "live-29d1213144",
-  "live-bf593debac",
-  "live-889f6a5ab3",
-  "live-c040d0e3da",
-  "live-087cbae9f0",
-  "live-aec3487d61",
-  "live-6dcffc24a2",
-  "live-6649b6484a",
-  "live-b08060ab39",
-  "live-1c02c4f7ef",
-  "live-968051f77b",
-  "live-6c35df96e8",
-  "live-2020aef053"
+  "live-795e9a2608",
+  "live-1d9c512fc2",
+  "live-07ad61a347",
+  "live-2cca0afd75"
  ],
- "items_in_feed": 17206,
+ "items_in_feed": 17202,
  "max_items": 0,
  "max_per_year": 0,
  "history_years": [
@@ -94,7 +65,7 @@
   2027
  ],
  "skipped_years": [],
- "polish_items_waiting_for_translation": 10160,
+ "polish_items_waiting_for_translation": 10156,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -364,7 +335,7 @@
     "https://www.bankier.pl/wiadomosc/"
    ],
    "items": 0,
-   "links_on_page": 93,
+   "links_on_page": 124,
    "page_errors": [
     "https://www.bankier.pl/wiadomosc/: HTTP Error 403: Forbidden"
    ],
@@ -381,8 +352,13 @@
     "https://www.bestmag.co.uk/technology/corporate-news/"
    ],
    "items": 0,
-   "links_on_page": 5,
-   "status": "ok"
+   "page_errors": [
+    "https://www.bestmag.co.uk/: HTTP Error 400: Bad Request",
+    "https://www.bestmag.co.uk/type/news/: HTTP Error 400: Bad Request",
+    "https://www.bestmag.co.uk/technology/corporate-news/: HTTP Error 400: Bad Request"
+   ],
+   "status": "error",
+   "error": "https://www.bestmag.co.uk/: HTTP Error 400: Bad Request; https://www.bestmag.co.uk/type/news/: HTTP Error 400: Bad Request; https://www.bestmag.co.uk/technology/corporate-news/: HTTP Error 400: Bad Re"
   },
   {
    "source": "Better Energy",
@@ -1328,10 +1304,7 @@
     "https://www.orlen.pl/pl/o-firmie/media/press-pack"
    ],
    "items": 0,
-   "page_errors": [
-    "https://www.orlen.pl/pl: Remote end closed connection without response"
-   ],
-   "links_on_page": 67,
+   "links_on_page": 112,
    "status": "ok"
   },
   {
@@ -2001,7 +1974,7 @@
     "https://ua.news/ua/ukraine/druzi-redaktsiia-ua-news-shchiro-vitaie-vas-z-novim-2027-rokom"
    ],
    "items": 0,
-   "links_on_page": 40,
+   "links_on_page": 42,
    "status": "ok"
   },
   {
@@ -2184,7 +2157,7 @@
     "https://tech.yahoo.com/news/"
    ],
    "items": 0,
-   "links_on_page": 187,
+   "links_on_page": 184,
    "status": "ok"
   },
   {
@@ -2229,7 +2202,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 21,
-   "only_found_here": 4
+   "only_found_here": 1
   },
   {
    "source": "pl-official2",
@@ -2237,7 +2210,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 5,
-   "only_found_here": 1
+   "only_found_here": 0
   },
   {
    "source": "pl-gov",
@@ -2252,7 +2225,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 1,
+   "items": 0,
    "only_found_here": 0
   },
   {
@@ -2285,15 +2258,15 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 54,
-   "only_found_here": 23
+   "only_found_here": 22
   },
   {
    "source": "int-press",
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 38,
-   "only_found_here": 16
+   "items": 37,
+   "only_found_here": 15
   },
   {
    "source": "int-press2",
@@ -2317,7 +2290,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 35,
-   "only_found_here": 6
+   "only_found_here": 5
   },
   {
    "source": "pl-gov2",
@@ -2333,7 +2306,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 67,
-   "only_found_here": 28
+   "only_found_here": 24
   },
   {
    "source": "pl-assoc",
@@ -2348,16 +2321,16 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 64,
-   "only_found_here": 17
+   "items": 63,
+   "only_found_here": 16
   },
   {
    "source": "int-official4",
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 8,
-   "only_found_here": 2
+   "items": 9,
+   "only_found_here": 3
   },
   {
    "source": "int-press3",
@@ -2372,8 +2345,8 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 26,
-   "only_found_here": 19
+   "items": 25,
+   "only_found_here": 17
   },
   {
    "source": "int-press4",
@@ -2406,8 +2379,8 @@
    ],
    "status": "ok",
    "items": 2,
-   "out_of_scope": 16,
-   "new_items": 1
+   "out_of_scope": 15,
+   "new_items": 0
   },
   {
    "source": "Senate of Poland",
@@ -2418,7 +2391,7 @@
    ],
    "status": "ok",
    "items": 0,
-   "out_of_scope": 2,
+   "out_of_scope": 1,
    "new_items": 0
   },
   {
@@ -2550,7 +2523,7 @@
    ],
    "status": "ok",
    "items": 4,
-   "out_of_scope": 0,
+   "out_of_scope": 1,
    "new_items": 0
   },
   {
@@ -2693,9 +2666,9 @@
     "https://news.google.com/rss/search?q=site:ptpiree.pl&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 3,
+   "items": 4,
    "out_of_scope": 7,
-   "new_items": 2
+   "new_items": 1
   },
   {
    "source": "PKEE — Polish Electricity Committee",
@@ -2899,7 +2872,7 @@
    "status": "ok",
    "items": 12,
    "out_of_scope": 34,
-   "new_items": 5
+   "new_items": 4
   },
   {
    "source": "Interia Biznes",
@@ -2946,7 +2919,7 @@
    ],
    "status": "ok",
    "items": 12,
-   "out_of_scope": 87,
+   "out_of_scope": 86,
    "new_items": 10
   },
   {
@@ -3054,7 +3027,7 @@
    ],
    "status": "ok",
    "items": 0,
-   "out_of_scope": 8,
+   "out_of_scope": 7,
    "new_items": 0
   },
   {
@@ -3065,9 +3038,9 @@
     "https://news.google.com/rss/search?q=site:intellinews.com+(Poland+energy)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
    "status": "ok",
-   "items": 9,
-   "out_of_scope": 90,
-   "new_items": 2
+   "items": 10,
+   "out_of_scope": 89,
+   "new_items": 3
   },
   {
    "source": "TVP World",
@@ -3077,7 +3050,7 @@
     "https://news.google.com/rss/search?q=site:tvpworld.com+(energy+OR+nuclear)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
    "status": "ok",
-   "items": 2,
+   "items": 1,
    "out_of_scope": 41,
    "new_items": 0
   },
@@ -3247,7 +3220,7 @@
    "status": "ok",
    "items": 6,
    "out_of_scope": 2,
-   "new_items": 2
+   "new_items": 1
   },
   {
    "source": "Ports: Gdańsk · Baltic Hub · Szczecin-Świnoujście",
@@ -3331,7 +3304,7 @@
    "status": "ok",
    "items": 7,
    "out_of_scope": 93,
-   "new_items": 4
+   "new_items": 3
   },
   {
    "source": "Poland-24",
@@ -3413,8 +3386,8 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 2,
-   "out_of_scope": 53
+   "items": 3,
+   "out_of_scope": 54
   },
   {
    "source": "Scope search [pl] (elektrownia OR \"blok gazowo-parowy\" OR kogeneracj",
@@ -3429,8 +3402,8 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 15,
-   "out_of_scope": 15
+   "items": 14,
+   "out_of_scope": 16
   },
   {
    "source": "Scope search [en] Poland (\"power plant\" OR CCGT OR \"coal plant\" OR l",
@@ -3438,15 +3411,15 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 7,
-   "out_of_scope": 47
+   "out_of_scope": 48
   },
   {
    "source": "Scope search [pl] (\"magazyn energii\" OR \"magazyny energii\" OR fotowo",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 47,
-   "out_of_scope": 18
+   "items": 48,
+   "out_of_scope": 17
   },
   {
    "source": "Scope search [en] Poland (\"battery storage\" OR BESS OR \"offshore win",
@@ -3454,7 +3427,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 20,
-   "out_of_scope": 29
+   "out_of_scope": 28
   },
   {
    "source": "Scope search [pl] (PGE OR Tauron OR Enea OR Energa OR Orlen OR PGNiG",
@@ -3469,7 +3442,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 20,
+   "items": 19,
    "out_of_scope": 22
   },
   {
@@ -3494,7 +3467,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 24,
-   "out_of_scope": 27
+   "out_of_scope": 28
   },
   {
    "source": "Scope search [en] Poland (\"data centre\" OR \"data center\" OR \"smart m",
@@ -3509,8 +3482,8 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 29,
-   "out_of_scope": 71
+   "items": 30,
+   "out_of_scope": 70
   },
   {
    "source": "Scope search [en] Poland (\"just transition\" OR \"coal mining\" OR mine",
@@ -3518,7 +3491,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 1,
-   "out_of_scope": 9
+   "out_of_scope": 10
   },
   {
    "source": "Scope search [pl] (PSE OR TGE) (\"ceny energii\" OR rekord OR \"okres p",
@@ -3541,7 +3514,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 11,
+   "items": 9,
    "out_of_scope": 24
   },
   {
@@ -3550,7 +3523,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 7,
-   "out_of_scope": 41
+   "out_of_scope": 39
   }
  ],
  "earliest_item": "2020-01-02",
@@ -3561,8 +3534,8 @@
   "2023": 1605,
   "2024": 2153,
   "2025": 3250,
-  "2026": 6286,
-  "2027": 39
+  "2026": 6281,
+  "2027": 40
  },
  "not_monitored": [
   {
@@ -4115,7 +4088,7 @@
     "ok": 1,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 3,
+    "items_found_this_run": 4,
     "items_in_feed_under_this_name": 5,
     "note": ""
    },
@@ -4658,8 +4631,8 @@
     "ok": 1,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 9,
-    "items_in_feed_under_this_name": 15,
+    "items_found_this_run": 10,
+    "items_in_feed_under_this_name": 16,
     "note": ""
    },
    {
@@ -4675,7 +4648,7 @@
     "ok": 2,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 2,
+    "items_found_this_run": 1,
     "items_in_feed_under_this_name": 47,
     "note": ""
    },
