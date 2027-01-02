@@ -1,13 +1,13 @@
 {
- "run_started_utc": "2027-01-02T02:46:59+00:00",
- "run_finished_utc": "2027-01-02T02:56:47+00:00",
+ "run_started_utc": "2027-01-02T03:10:42+00:00",
+ "run_finished_utc": "2027-01-02T03:21:07+00:00",
  "fetcher": "v13.4",
  "translation": "OFF",
  "scope_filter": "v13 scope.py (Poland AND power-sector topic) + AI judge",
  "items_with_article_summary": 71,
  "registry_sources": 224,
  "websites_read_directly": 174,
- "websites_ok": 142,
+ "websites_ok": 143,
  "websites_failed": [
   "BGK — Modernisation / Energy Transformation Fund",
   "Bloomberg",
@@ -32,7 +32,6 @@
   "Reuters",
   "SeeNews",
   "Sejm",
-  "Stockwatch.pl",
   "TotalEnergies",
   "Traders Union — Companies (EN)",
   "Utility Dive",
@@ -45,9 +44,11 @@
  "read_by_site_feed": 40,
  "read_by_news_page": 93,
  "google_news_safety_net": "on",
- "new_items_this_run": 0,
- "new_item_ids": [],
- "items_in_feed": 17159,
+ "new_items_this_run": 1,
+ "new_item_ids": [
+  "live-50f58a3c1b"
+ ],
+ "items_in_feed": 17125,
  "max_items": 0,
  "max_per_year": 0,
  "history_years": [
@@ -61,7 +62,7 @@
   2027
  ],
  "skipped_years": [],
- "polish_items_waiting_for_translation": 9877,
+ "polish_items_waiting_for_translation": 9748,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -955,7 +956,10 @@
     "https://www.gpw.pl/"
    ],
    "items": 0,
-   "links_on_page": 2,
+   "page_errors": [
+    "https://www.gpw.pl/komunikaty: <urlopen error timed out>"
+   ],
+   "links_on_page": 1,
    "status": "ok"
   },
   {
@@ -1040,7 +1044,7 @@
    ],
    "items": 0,
    "status": "error",
-   "error": "The read operation timed out"
+   "error": "junk after document element: line 150, column 0"
   },
   {
    "source": "inspiratia",
@@ -1295,7 +1299,11 @@
     "https://www.orlen.pl/pl/o-firmie/media/press-pack"
    ],
    "items": 0,
-   "links_on_page": 112,
+   "links_on_page": 45,
+   "page_errors": [
+    "https://www.orlen.pl/pl/kariera/aktualnosci: Remote end closed connection without response",
+    "https://www.orlen.pl/pl/o-firmie/media/press-pack: Remote end closed connection without response"
+   ],
    "status": "ok"
   },
   {
@@ -1814,13 +1822,8 @@
     "https://www.stockwatch.pl/wiadomosci/najnowsze"
    ],
    "items": 0,
-   "page_errors": [
-    "https://www.stockwatch.pl/: <urlopen error timed out>",
-    "https://www.stockwatch.pl/w-mediach/: <urlopen error timed out>",
-    "https://www.stockwatch.pl/wiadomosci/najnowsze: <urlopen error timed out>"
-   ],
-   "status": "error",
-   "error": "https://www.stockwatch.pl/: <urlopen error timed out>; https://www.stockwatch.pl/w-mediach/: <urlopen error timed out>; https://www.stockwatch.pl/wiadomosci/najnowsze: <urlopen error timed out>"
+   "links_on_page": 187,
+   "status": "ok"
   },
   {
    "source": "StrefaInwestorow.pl (PAP Biznes)",
@@ -1944,7 +1947,7 @@
     "https://tradersunion.com/"
    ],
    "items": 0,
-   "links_on_page": 71,
+   "links_on_page": 70,
    "status": "ok"
   },
   {
@@ -2154,7 +2157,7 @@
     "https://tech.yahoo.com/news/"
    ],
    "items": 0,
-   "links_on_page": 188,
+   "links_on_page": 184,
    "status": "ok"
   },
   {
@@ -2222,7 +2225,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 0,
+   "items": 1,
    "only_found_here": 0
   },
   {
@@ -2270,24 +2273,24 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 42,
-   "only_found_here": 12
+   "items": 44,
+   "only_found_here": 14
   },
   {
    "source": "int-law",
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 56,
-   "only_found_here": 10
+   "items": 57,
+   "only_found_here": 9
   },
   {
    "source": "pl-official3",
    "checked": true,
    "method": "Google News safety net",
-   "status": "error",
-   "error": "HTTP Error 429: Too Many Requests",
-   "items": 0
+   "status": "ok",
+   "items": 35,
+   "only_found_here": 5
   },
   {
    "source": "pl-gov2",
@@ -2302,7 +2305,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 68,
+   "items": 67,
    "only_found_here": 27
   },
   {
@@ -2318,7 +2321,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 65,
+   "items": 66,
    "only_found_here": 16
   },
   {
@@ -2342,7 +2345,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 25,
+   "items": 24,
    "only_found_here": 19
   },
   {
@@ -2663,8 +2666,8 @@
     "https://news.google.com/rss/search?q=site:ptpiree.pl&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 3,
-   "out_of_scope": 4,
+   "items": 4,
+   "out_of_scope": 5,
    "new_items": 2
   },
   {
@@ -2868,7 +2871,7 @@
    ],
    "status": "ok",
    "items": 12,
-   "out_of_scope": 35,
+   "out_of_scope": 34,
    "new_items": 5
   },
   {
@@ -2904,7 +2907,7 @@
    ],
    "status": "ok",
    "items": 3,
-   "out_of_scope": 6,
+   "out_of_scope": 7,
    "new_items": 0
   },
   {
@@ -2964,7 +2967,7 @@
    ],
    "status": "ok",
    "items": 1,
-   "out_of_scope": 10,
+   "out_of_scope": 9,
    "new_items": 0
   },
   {
@@ -3024,7 +3027,7 @@
    ],
    "status": "ok",
    "items": 0,
-   "out_of_scope": 7,
+   "out_of_scope": 6,
    "new_items": 0
   },
   {
@@ -3383,16 +3386,16 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 1,
-   "out_of_scope": 49
+   "items": 2,
+   "out_of_scope": 50
   },
   {
    "source": "Scope search [pl] (elektrownia OR \"blok gazowo-parowy\" OR kogeneracj",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 41,
-   "out_of_scope": 23
+   "items": 42,
+   "out_of_scope": 22
   },
   {
    "source": "Scope search [pl] (\"elektrownia jądrowa\" OR SMR OR \"Polskie Elektrow",
@@ -3408,7 +3411,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 9,
-   "out_of_scope": 46
+   "out_of_scope": 45
   },
   {
    "source": "Scope search [pl] (\"magazyn energii\" OR \"magazyny energii\" OR fotowo",
@@ -3423,7 +3426,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 20,
+   "items": 19,
    "out_of_scope": 28
   },
   {
@@ -3431,15 +3434,15 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 9,
-   "out_of_scope": 41
+   "items": 10,
+   "out_of_scope": 40
   },
   {
    "source": "Scope search [en] Poland (PGE OR Tauron OR Enea OR Energa OR Orlen O",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 20,
+   "items": 19,
    "out_of_scope": 20
   },
   {
@@ -3447,8 +3450,8 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 33,
-   "out_of_scope": 15
+   "items": 35,
+   "out_of_scope": 14
   },
   {
    "source": "Scope search [en] Poland (grid OR transmission OR interconnector OR ",
@@ -3456,14 +3459,14 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 14,
-   "out_of_scope": 28
+   "out_of_scope": 26
   },
   {
    "source": "Scope search [pl] (\"centra danych\" OR \"liczniki zdalnego odczytu\" OR",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 25,
+   "items": 26,
    "out_of_scope": 28
   },
   {
@@ -3487,7 +3490,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 1,
+   "items": 2,
    "out_of_scope": 11
   },
   {
@@ -3519,19 +3522,19 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 7,
+   "items": 8,
    "out_of_scope": 40
   }
  ],
  "earliest_item": "2020-01-02",
  "items_by_year": {
-  "2020": 1090,
-  "2021": 1397,
-  "2022": 1375,
-  "2023": 1602,
-  "2024": 2151,
-  "2025": 3241,
-  "2026": 6252,
+  "2020": 1082,
+  "2021": 1391,
+  "2022": 1372,
+  "2023": 1597,
+  "2024": 2149,
+  "2025": 3230,
+  "2026": 6253,
   "2027": 51
  },
  "not_monitored": [
@@ -4085,7 +4088,7 @@
     "ok": 1,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 3,
+    "items_found_this_run": 4,
     "items_in_feed_under_this_name": 4,
     "note": ""
    },
@@ -4349,7 +4352,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 4,
-    "items_in_feed_under_this_name": 333,
+    "items_in_feed_under_this_name": 331,
     "note": ""
    },
    {
@@ -4365,7 +4368,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 12,
-    "items_in_feed_under_this_name": 409,
+    "items_in_feed_under_this_name": 408,
     "note": ""
    },
    {
@@ -4381,7 +4384,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 5,
-    "items_in_feed_under_this_name": 112,
+    "items_in_feed_under_this_name": 111,
     "note": ""
    },
    {
@@ -4430,7 +4433,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 13,
-    "items_in_feed_under_this_name": 44,
+    "items_in_feed_under_this_name": 43,
     "note": ""
    },
    {
@@ -5172,7 +5175,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 0,
-    "items_in_feed_under_this_name": 70,
+    "items_in_feed_under_this_name": 69,
     "note": ""
    },
    {
