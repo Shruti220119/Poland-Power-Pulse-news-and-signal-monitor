@@ -1,6 +1,6 @@
 {
- "run_started_utc": "2027-01-02T19:00:22+00:00",
- "run_finished_utc": "2027-01-02T19:09:14+00:00",
+ "run_started_utc": "2027-01-02T19:22:59+00:00",
+ "run_finished_utc": "2027-01-02T19:31:34+00:00",
  "fetcher": "v13.4",
  "translation": "OFF",
  "scope_filter": "v13 scope.py (Poland AND power-sector topic) + AI judge",
@@ -41,14 +41,16 @@
   "Offshore Energy"
  ],
  "read_by_site_feed": 38,
- "read_by_news_page": 96,
+ "read_by_news_page": 95,
  "google_news_safety_net": "on",
- "new_items_this_run": 2,
+ "new_items_this_run": 4,
  "new_item_ids": [
-  "live-d7487f2495",
-  "live-95b07d4d39"
+  "live-edbd16964a",
+  "live-b71caee0db",
+  "live-87ecd5e319",
+  "live-1a2e8c8d6d"
  ],
- "items_in_feed": 17093,
+ "items_in_feed": 17095,
  "max_items": 0,
  "max_per_year": 0,
  "history_years": [
@@ -62,7 +64,7 @@
   2027
  ],
  "skipped_years": [],
- "polish_items_waiting_for_translation": 9321,
+ "polish_items_waiting_for_translation": 9308,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -1745,7 +1747,7 @@
    "read": [
     "https://www.rp.pl/rss_main"
    ],
-   "items": 1,
+   "items": 2,
    "status": "ok"
   },
   {
@@ -1927,18 +1929,11 @@
    "source": "Traders Union — Companies (EN)",
    "site": "tradersunion.com/news",
    "checked": true,
-   "method": "news page",
-   "read": [
-    "https://tradersunion.com/news/business-wealth/companies/",
-    "https://tradersunion.com/news/"
-   ],
+   "method": "",
+   "read": [],
    "items": 0,
-   "page_errors": [
-    "https://tradersunion.com/news/business-wealth/companies/: HTTP Error 403: Forbidden",
-    "https://tradersunion.com/news/: HTTP Error 403: Forbidden"
-   ],
    "status": "error",
-   "error": "https://tradersunion.com/news/business-wealth/companies/: HTTP Error 403: Forbidden; https://tradersunion.com/news/: HTTP Error 403: Forbidden"
+   "error": "site could not be opened: https://tradersunion.com/news/companies/: HTTP Error 403: Forbidden; https://www.tradersunion.com/news: HTTP Error 403: Forbidden; https://tradersunion.com/news: HTTP Error 4"
   },
   {
    "source": "Traders Union — Energy",
@@ -1948,8 +1943,8 @@
    "read": [
     "https://tradersunion.com/"
    ],
-   "items": 1,
-   "links_on_page": 71,
+   "items": 0,
+   "links_on_page": 70,
    "status": "ok"
   },
   {
@@ -2134,7 +2129,7 @@
    "read": [
     "https://www.wnp.pl/rss/serwis_rss.xml"
    ],
-   "items": 90,
+   "items": 91,
    "status": "ok"
   },
   {
@@ -2243,7 +2238,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 8,
+   "items": 6,
    "only_found_here": 0
   },
   {
@@ -2259,7 +2254,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 51,
+   "items": 52,
    "only_found_here": 22
   },
   {
@@ -2267,7 +2262,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 27,
+   "items": 28,
    "only_found_here": 14
   },
   {
@@ -2275,7 +2270,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 44,
+   "items": 45,
    "only_found_here": 12
   },
   {
@@ -2307,7 +2302,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 66,
+   "items": 67,
    "only_found_here": 25
   },
   {
@@ -2489,7 +2484,7 @@
    ],
    "status": "ok",
    "items": 0,
-   "out_of_scope": 3,
+   "out_of_scope": 4,
    "new_items": 0
   },
   {
@@ -2547,9 +2542,9 @@
    "read": [
     "https://news.google.com/rss/search?q=site:nfosigw.gov.pl+(magazyn+OR+kogeneracja+OR+ciepłownictwo+OR+energii)&hl=pl&gl=PL&ceid=PL:pl"
    ],
-   "status": "ok",
+   "status": "error",
+   "error": "HTTP Error 429: Too Many Requests",
    "items": 0,
-   "out_of_scope": 0,
    "new_items": 0
   },
   {
@@ -2849,7 +2844,7 @@
    ],
    "status": "ok",
    "items": 2,
-   "out_of_scope": 54,
+   "out_of_scope": 53,
    "new_items": 0
   },
   {
@@ -2860,8 +2855,8 @@
     "https://news.google.com/rss/search?q=site:businessinsider.com.pl+(energ+OR+PGE+OR+Tauron+OR+Orlen)&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 3,
-   "out_of_scope": 97,
+   "items": 4,
+   "out_of_scope": 96,
    "new_items": 2
   },
   {
@@ -2873,7 +2868,7 @@
    ],
    "status": "ok",
    "items": 11,
-   "out_of_scope": 27,
+   "out_of_scope": 25,
    "new_items": 5
   },
   {
@@ -2968,7 +2963,7 @@
     "https://news.google.com/rss/search?q=site:neimagazine.com+(Poland)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
    "status": "ok",
-   "items": 0,
+   "items": 1,
    "out_of_scope": 9,
    "new_items": 0
   },
@@ -2993,7 +2988,7 @@
    ],
    "status": "ok",
    "items": 1,
-   "out_of_scope": 12,
+   "out_of_scope": 11,
    "new_items": 0
   },
   {
@@ -3316,8 +3311,8 @@
     "https://news.google.com/rss/search?q=site:poland-24.com+(energy+OR+power+OR+electricity+OR+nuclear+OR+wind+OR+solar+OR+storage+OR+grid+OR+coal+OR+gas)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
    "status": "ok",
-   "items": 6,
-   "out_of_scope": 19,
+   "items": 5,
+   "out_of_scope": 15,
    "new_items": 2
   },
   {
@@ -3404,16 +3399,16 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 14,
-   "out_of_scope": 17
+   "items": 15,
+   "out_of_scope": 15
   },
   {
    "source": "Scope search [en] Poland (\"power plant\" OR CCGT OR \"coal plant\" OR l",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 10,
-   "out_of_scope": 50
+   "items": 11,
+   "out_of_scope": 49
   },
   {
    "source": "Scope search [pl] (\"magazyn energii\" OR \"magazyny energii\" OR fotowo",
@@ -3428,7 +3423,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 18,
+   "items": 19,
    "out_of_scope": 29
   },
   {
@@ -3436,8 +3431,8 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 13,
-   "out_of_scope": 41
+   "items": 14,
+   "out_of_scope": 40
   },
   {
    "source": "Scope search [en] Poland (PGE OR Tauron OR Enea OR Energa OR Orlen O",
@@ -3445,23 +3440,23 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 19,
-   "out_of_scope": 20
+   "out_of_scope": 19
   },
   {
    "source": "Scope search [pl] (\"przyłączenie do sieci\" OR \"sieć przesyłowa\" OR \"",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 36,
-   "out_of_scope": 18
+   "items": 37,
+   "out_of_scope": 17
   },
   {
    "source": "Scope search [en] Poland (grid OR transmission OR interconnector OR ",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 12,
-   "out_of_scope": 27
+   "items": 13,
+   "out_of_scope": 28
   },
   {
    "source": "Scope search [pl] (\"centra danych\" OR \"liczniki zdalnego odczytu\" OR",
@@ -3469,7 +3464,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 25,
-   "out_of_scope": 27
+   "out_of_scope": 28
   },
   {
    "source": "Scope search [en] Poland (\"data centre\" OR \"data center\" OR \"smart m",
@@ -3509,35 +3504,35 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 0,
-   "out_of_scope": 7
+   "out_of_scope": 8
   },
   {
    "source": "Scope search [pl] (wodór OR \"pompy ciepła\" OR LNG OR \"rynek gazu\" OR",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 15,
-   "out_of_scope": 20
+   "items": 13,
+   "out_of_scope": 19
   },
   {
    "source": "Scope search [en] Poland (hydrogen OR \"heat pumps\" OR \"gas market\" O",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 8,
-   "out_of_scope": 41
+   "items": 9,
+   "out_of_scope": 42
   }
  ],
  "earliest_item": "2020-01-02",
  "items_by_year": {
   "2020": 1073,
   "2021": 1389,
-  "2022": 1344,
+  "2022": 1343,
   "2023": 1590,
-  "2024": 2134,
+  "2024": 2133,
   "2025": 3226,
-  "2026": 6243,
-  "2027": 94
+  "2026": 6242,
+  "2027": 99
  },
  "not_monitored": [
   {
@@ -3556,7 +3551,7 @@
  "additional_sources": {
   "live_sources": 103,
   "checked_this_run": 101,
-  "with_at_least_one_ok_read": 96,
+  "with_at_least_one_ok_read": 95,
   "not_fetched": [
    {
     "source": "Sejm API — committees (Energy, Climate & State Assets)",
@@ -3919,10 +3914,11 @@
      "",
      "Google News search (additional source)"
     ],
-    "ok": 1,
-    "failed": 2,
+    "ok": 0,
+    "failed": 3,
     "errors": [
      "site could not be opened: https://nfosigw.gov.pl/: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unabl; https://www.nfosigw.gov.pl/: <urlopen error [SSL: CERTIFICATE_VERIF",
+     "HTTP Error 429: Too Many Requests",
      "site could not be opened: https://www.gov.pl/web/nfosigw/wiadomosci: <urlopen error [Errno 101] Network is unreachable>; https://www.gov.pl/web/nfosigw/magazyny-energii-elektrycznej-i-zwiazana-z-nimi-"
     ],
     "items_found_this_run": 0,
@@ -4353,7 +4349,7 @@
     "ok": 2,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 3,
+    "items_found_this_run": 4,
     "items_in_feed_under_this_name": 330,
     "note": ""
    },
@@ -4386,7 +4382,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 4,
-    "items_in_feed_under_this_name": 110,
+    "items_in_feed_under_this_name": 109,
     "note": ""
    },
    {
@@ -4418,7 +4414,7 @@
     "ok": 2,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 3,
+    "items_found_this_run": 4,
     "items_in_feed_under_this_name": 0,
     "note": ""
    },
@@ -4537,7 +4533,7 @@
     "ok": 2,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 0,
+    "items_found_this_run": 1,
     "items_in_feed_under_this_name": 12,
     "note": ""
    },
@@ -5226,7 +5222,7 @@
     "ok": 2,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 7,
+    "items_found_this_run": 6,
     "items_in_feed_under_this_name": 62,
     "note": ""
    },
@@ -5243,7 +5239,7 @@
     "ok": 2,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 9,
+    "items_found_this_run": 8,
     "items_in_feed_under_this_name": 10,
     "note": ""
    },
@@ -5271,13 +5267,13 @@
     "lang": "en",
     "checked_this_run": true,
     "methods": [
-     "Google News search (additional source)",
-     "news page"
+     "",
+     "Google News search (additional source)"
     ],
     "ok": 1,
     "failed": 1,
     "errors": [
-     "https://tradersunion.com/news/business-wealth/companies/: HTTP Error 403: Forbidden; https://tradersunion.com/news/: HTTP Error 403: Forbidden"
+     "site could not be opened: https://tradersunion.com/news/companies/: HTTP Error 403: Forbidden; https://www.tradersunion.com/news: HTTP Error 403: Forbidden; https://tradersunion.com/news: HTTP Error 4"
     ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
