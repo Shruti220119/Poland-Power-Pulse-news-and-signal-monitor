@@ -1,6 +1,6 @@
 {
- "run_started_utc": "2027-01-02T04:16:23+00:00",
- "run_finished_utc": "2027-01-02T04:25:51+00:00",
+ "run_started_utc": "2027-01-02T04:39:39+00:00",
+ "run_finished_utc": "2027-01-02T04:48:48+00:00",
  "fetcher": "v13.4",
  "translation": "OFF",
  "scope_filter": "v13 scope.py (Poland AND power-sector topic) + AI judge",
@@ -44,11 +44,9 @@
  "read_by_site_feed": 40,
  "read_by_news_page": 93,
  "google_news_safety_net": "on",
- "new_items_this_run": 1,
- "new_item_ids": [
-  "live-32246cb131"
- ],
- "items_in_feed": 17122,
+ "new_items_this_run": 0,
+ "new_item_ids": [],
+ "items_in_feed": 17117,
  "max_items": 0,
  "max_per_year": 0,
  "history_years": [
@@ -62,7 +60,7 @@
   2027
  ],
  "skipped_years": [],
- "polish_items_waiting_for_translation": 9738,
+ "polish_items_waiting_for_translation": 9720,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -332,7 +330,7 @@
     "https://www.bankier.pl/wiadomosc/"
    ],
    "items": 0,
-   "links_on_page": 123,
+   "links_on_page": 122,
    "page_errors": [
     "https://www.bankier.pl/wiadomosc/: HTTP Error 403: Forbidden"
    ],
@@ -678,7 +676,10 @@
     "https://energa-operator.pl/aktualnosci"
    ],
    "items": 0,
-   "links_on_page": 37,
+   "links_on_page": 32,
+   "page_errors": [
+    "https://energa-operator.pl/komunikaty: Remote end closed connection without response"
+   ],
    "status": "ok"
   },
   {
@@ -1041,7 +1042,7 @@
    ],
    "items": 0,
    "status": "error",
-   "error": "junk after document element: line 148, column 0"
+   "error": "junk after document element: line 149, column 0"
   },
   {
    "source": "inspiratia",
@@ -2041,7 +2042,7 @@
     "https://www.valmet.com/insights/"
    ],
    "items": 0,
-   "links_on_page": 419,
+   "links_on_page": 418,
    "status": "ok"
   },
   {
@@ -2150,7 +2151,7 @@
     "https://tech.yahoo.com/news/"
    ],
    "items": 0,
-   "links_on_page": 187,
+   "links_on_page": 188,
    "status": "ok"
   },
   {
@@ -2250,7 +2251,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 52,
+   "items": 53,
    "only_found_here": 23
   },
   {
@@ -2258,7 +2259,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 34,
+   "items": 35,
    "only_found_here": 16
   },
   {
@@ -2290,7 +2291,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 9,
+   "items": 10,
    "only_found_here": 3
   },
   {
@@ -2299,7 +2300,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 67,
-   "only_found_here": 27
+   "only_found_here": 26
   },
   {
    "source": "pl-assoc",
@@ -2314,7 +2315,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 66,
+   "items": 65,
    "only_found_here": 17
   },
   {
@@ -2330,16 +2331,16 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 85,
-   "only_found_here": 25
+   "items": 84,
+   "only_found_here": 24
   },
   {
    "source": "pl-press4",
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 26,
-   "only_found_here": 19
+   "items": 27,
+   "only_found_here": 20
   },
   {
    "source": "int-press4",
@@ -2384,7 +2385,7 @@
    ],
    "status": "ok",
    "items": 0,
-   "out_of_scope": 0,
+   "out_of_scope": 1,
    "new_items": 0
   },
   {
@@ -2864,7 +2865,7 @@
    ],
    "status": "ok",
    "items": 12,
-   "out_of_scope": 32,
+   "out_of_scope": 34,
    "new_items": 5
   },
   {
@@ -2900,7 +2901,7 @@
    ],
    "status": "ok",
    "items": 3,
-   "out_of_scope": 7,
+   "out_of_scope": 8,
    "new_items": 0
   },
   {
@@ -2948,7 +2949,7 @@
    ],
    "status": "ok",
    "items": 0,
-   "out_of_scope": 1,
+   "out_of_scope": 0,
    "new_items": 0
   },
   {
@@ -3031,8 +3032,8 @@
     "https://news.google.com/rss/search?q=site:intellinews.com+(Poland+energy)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
    "status": "ok",
-   "items": 8,
-   "out_of_scope": 91,
+   "items": 7,
+   "out_of_scope": 92,
    "new_items": 2
   },
   {
@@ -3176,7 +3177,7 @@
    ],
    "status": "ok",
    "items": 2,
-   "out_of_scope": 14,
+   "out_of_scope": 25,
    "new_items": 0
   },
   {
@@ -3235,7 +3236,7 @@
     "https://news.google.com/rss/search?q=site:kobize.pl&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 2,
+   "items": 1,
    "out_of_scope": 0,
    "new_items": 1
   },
@@ -3379,15 +3380,15 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 1,
-   "out_of_scope": 49
+   "items": 2,
+   "out_of_scope": 50
   },
   {
    "source": "Scope search [pl] (elektrownia OR \"blok gazowo-parowy\" OR kogeneracj",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 41,
+   "items": 40,
    "out_of_scope": 23
   },
   {
@@ -3395,15 +3396,15 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 14,
-   "out_of_scope": 15
+   "items": 13,
+   "out_of_scope": 16
   },
   {
    "source": "Scope search [en] Poland (\"power plant\" OR CCGT OR \"coal plant\" OR l",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 8,
+   "items": 9,
    "out_of_scope": 46
   },
   {
@@ -3435,7 +3436,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 19,
+   "items": 20,
    "out_of_scope": 21
   },
   {
@@ -3452,7 +3453,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 14,
-   "out_of_scope": 27
+   "out_of_scope": 28
   },
   {
    "source": "Scope search [pl] (\"centra danych\" OR \"liczniki zdalnego odczytu\" OR",
@@ -3468,7 +3469,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 2,
-   "out_of_scope": 4
+   "out_of_scope": 3
   },
   {
    "source": "Scope search [pl] (górnictwo OR kopalnia OR \"sprawiedliwa transforma",
@@ -3491,7 +3492,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 25,
+   "items": 24,
    "out_of_scope": 0
   },
   {
@@ -3507,8 +3508,8 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 9,
-   "out_of_scope": 23
+   "items": 10,
+   "out_of_scope": 22
   },
   {
    "source": "Scope search [en] Poland (hydrogen OR \"heat pumps\" OR \"gas market\" O",
@@ -3523,9 +3524,9 @@
  "items_by_year": {
   "2020": 1082,
   "2021": 1391,
-  "2022": 1369,
+  "2022": 1365,
   "2023": 1596,
-  "2024": 2148,
+  "2024": 2147,
   "2025": 3230,
   "2026": 6255,
   "2027": 51
@@ -4624,7 +4625,7 @@
     "ok": 1,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 8,
+    "items_found_this_run": 7,
     "items_in_feed_under_this_name": 17,
     "note": ""
    },
@@ -4922,7 +4923,7 @@
     "ok": 1,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 2,
+    "items_found_this_run": 1,
     "items_in_feed_under_this_name": 1,
     "note": ""
    },
