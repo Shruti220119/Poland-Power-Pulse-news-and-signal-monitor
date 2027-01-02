@@ -1,13 +1,13 @@
 {
- "run_started_utc": "2027-01-02T02:23:38+00:00",
- "run_finished_utc": "2027-01-02T02:33:32+00:00",
+ "run_started_utc": "2027-01-02T02:46:59+00:00",
+ "run_finished_utc": "2027-01-02T02:56:47+00:00",
  "fetcher": "v13.4",
  "translation": "OFF",
  "scope_filter": "v13 scope.py (Poland AND power-sector topic) + AI judge",
  "items_with_article_summary": 71,
  "registry_sources": 224,
  "websites_read_directly": 174,
- "websites_ok": 143,
+ "websites_ok": 142,
  "websites_failed": [
   "BGK — Modernisation / Energy Transformation Fund",
   "Bloomberg",
@@ -32,6 +32,7 @@
   "Reuters",
   "SeeNews",
   "Sejm",
+  "Stockwatch.pl",
   "TotalEnergies",
   "Traders Union — Companies (EN)",
   "Utility Dive",
@@ -44,13 +45,9 @@
  "read_by_site_feed": 40,
  "read_by_news_page": 93,
  "google_news_safety_net": "on",
- "new_items_this_run": 3,
- "new_item_ids": [
-  "live-bf206ac3ad",
-  "live-6554c6ba04",
-  "live-32246cb131"
- ],
- "items_in_feed": 17166,
+ "new_items_this_run": 0,
+ "new_item_ids": [],
+ "items_in_feed": 17159,
  "max_items": 0,
  "max_per_year": 0,
  "history_years": [
@@ -64,7 +61,7 @@
   2027
  ],
  "skipped_years": [],
- "polish_items_waiting_for_translation": 9917,
+ "polish_items_waiting_for_translation": 9877,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -334,7 +331,7 @@
     "https://www.bankier.pl/wiadomosc/"
    ],
    "items": 0,
-   "links_on_page": 122,
+   "links_on_page": 123,
    "page_errors": [
     "https://www.bankier.pl/wiadomosc/: HTTP Error 403: Forbidden"
    ],
@@ -1245,11 +1242,7 @@
     "https://www.nik.gov.pl/aktualnosci/strona,2.html"
    ],
    "items": 0,
-   "page_errors": [
-    "https://www.nik.gov.pl/: HTTP Error 500: Internal Server Error",
-    "https://www.nik.gov.pl/aktualnosci/strona,2.html: HTTP Error 500: Internal Server Error"
-   ],
-   "links_on_page": 24,
+   "links_on_page": 71,
    "status": "ok"
   },
   {
@@ -1821,8 +1814,13 @@
     "https://www.stockwatch.pl/wiadomosci/najnowsze"
    ],
    "items": 0,
-   "links_on_page": 187,
-   "status": "ok"
+   "page_errors": [
+    "https://www.stockwatch.pl/: <urlopen error timed out>",
+    "https://www.stockwatch.pl/w-mediach/: <urlopen error timed out>",
+    "https://www.stockwatch.pl/wiadomosci/najnowsze: <urlopen error timed out>"
+   ],
+   "status": "error",
+   "error": "https://www.stockwatch.pl/: <urlopen error timed out>; https://www.stockwatch.pl/w-mediach/: <urlopen error timed out>; https://www.stockwatch.pl/wiadomosci/najnowsze: <urlopen error timed out>"
   },
   {
    "source": "StrefaInwestorow.pl (PAP Biznes)",
@@ -2047,7 +2045,7 @@
     "https://www.valmet.com/insights/"
    ],
    "items": 0,
-   "links_on_page": 419,
+   "links_on_page": 418,
    "status": "ok"
   },
   {
@@ -2201,7 +2199,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 18,
-   "only_found_here": 1
+   "only_found_here": 4
   },
   {
    "source": "pl-official2",
@@ -2209,7 +2207,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 5,
-   "only_found_here": 0
+   "only_found_here": 1
   },
   {
    "source": "pl-gov",
@@ -2249,7 +2247,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 24,
-   "only_found_here": 7
+   "only_found_here": 9
   },
   {
    "source": "pl-press2",
@@ -2257,15 +2255,15 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 52,
-   "only_found_here": 22
+   "only_found_here": 23
   },
   {
    "source": "int-press",
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 32,
-   "only_found_here": 15
+   "items": 34,
+   "only_found_here": 16
   },
   {
    "source": "int-press2",
@@ -2287,9 +2285,9 @@
    "source": "pl-official3",
    "checked": true,
    "method": "Google News safety net",
-   "status": "ok",
-   "items": 36,
-   "only_found_here": 5
+   "status": "error",
+   "error": "HTTP Error 429: Too Many Requests",
+   "items": 0
   },
   {
    "source": "pl-gov2",
@@ -2305,7 +2303,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 68,
-   "only_found_here": 23
+   "only_found_here": 27
   },
   {
    "source": "pl-assoc",
@@ -2345,7 +2343,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 25,
-   "only_found_here": 18
+   "only_found_here": 19
   },
   {
    "source": "int-press4",
@@ -2379,7 +2377,7 @@
    "status": "ok",
    "items": 2,
    "out_of_scope": 14,
-   "new_items": 0
+   "new_items": 1
   },
   {
    "source": "Senate of Poland",
@@ -2667,7 +2665,7 @@
    "status": "ok",
    "items": 3,
    "out_of_scope": 4,
-   "new_items": 1
+   "new_items": 2
   },
   {
    "source": "PKEE — Polish Electricity Committee",
@@ -2725,7 +2723,7 @@
     "https://news.google.com/rss/search?q=Polskie+Stowarzyszenie+Magazynowania+Energii&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 4,
+   "items": 3,
    "out_of_scope": 1,
    "new_items": 0
   },
@@ -2870,8 +2868,8 @@
    ],
    "status": "ok",
    "items": 12,
-   "out_of_scope": 34,
-   "new_items": 4
+   "out_of_scope": 35,
+   "new_items": 5
   },
   {
    "source": "Interia Biznes",
@@ -3037,8 +3035,8 @@
     "https://news.google.com/rss/search?q=site:intellinews.com+(Poland+energy)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
    "status": "ok",
-   "items": 9,
-   "out_of_scope": 90,
+   "items": 10,
+   "out_of_scope": 89,
    "new_items": 2
   },
   {
@@ -3050,7 +3048,7 @@
    ],
    "status": "ok",
    "items": 2,
-   "out_of_scope": 38,
+   "out_of_scope": 39,
    "new_items": 0
   },
   {
@@ -3218,7 +3216,7 @@
    ],
    "status": "ok",
    "items": 7,
-   "out_of_scope": 1,
+   "out_of_scope": 2,
    "new_items": 2
   },
   {
@@ -3303,7 +3301,7 @@
    "status": "ok",
    "items": 6,
    "out_of_scope": 94,
-   "new_items": 2
+   "new_items": 3
   },
   {
    "source": "Poland-24",
@@ -3377,7 +3375,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 41,
+   "items": 42,
    "out_of_scope": 8
   },
   {
@@ -3393,7 +3391,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 40,
+   "items": 41,
    "out_of_scope": 23
   },
   {
@@ -3458,7 +3456,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 14,
-   "out_of_scope": 29
+   "out_of_scope": 28
   },
   {
    "source": "Scope search [pl] (\"centra danych\" OR \"liczniki zdalnego odczytu\" OR",
@@ -3466,7 +3464,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 25,
-   "out_of_scope": 29
+   "out_of_scope": 28
   },
   {
    "source": "Scope search [en] Poland (\"data centre\" OR \"data center\" OR \"smart m",
@@ -3481,8 +3479,8 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 28,
-   "out_of_scope": 72
+   "items": 29,
+   "out_of_scope": 71
   },
   {
    "source": "Scope search [en] Poland (\"just transition\" OR \"coal mining\" OR mine",
@@ -3513,7 +3511,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 10,
+   "items": 9,
    "out_of_scope": 22
   },
   {
@@ -3522,7 +3520,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 7,
-   "out_of_scope": 42
+   "out_of_scope": 40
   }
  ],
  "earliest_item": "2020-01-02",
@@ -3532,8 +3530,8 @@
   "2022": 1375,
   "2023": 1602,
   "2024": 2151,
-  "2025": 3247,
-  "2026": 6253,
+  "2025": 3241,
+  "2026": 6252,
   "2027": 51
  },
  "not_monitored": [
@@ -4171,7 +4169,7 @@
     "ok": 2,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 4,
+    "items_found_this_run": 3,
     "items_in_feed_under_this_name": 0,
     "note": ""
    },
@@ -4630,7 +4628,7 @@
     "ok": 1,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 9,
+    "items_found_this_run": 10,
     "items_in_feed_under_this_name": 17,
     "note": ""
    },
