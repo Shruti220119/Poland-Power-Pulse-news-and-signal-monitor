@@ -1,6 +1,6 @@
 {
- "run_started_utc": "2027-01-02T09:10:03+00:00",
- "run_finished_utc": "2027-01-02T09:18:59+00:00",
+ "run_started_utc": "2027-01-02T09:32:19+00:00",
+ "run_finished_utc": "2027-01-02T09:41:59+00:00",
  "fetcher": "v13.4",
  "translation": "OFF",
  "scope_filter": "v13 scope.py (Poland AND power-sector topic) + AI judge",
@@ -45,11 +45,11 @@
  "google_news_safety_net": "on",
  "new_items_this_run": 3,
  "new_item_ids": [
-  "live-9f89a9a4b6",
-  "live-c6a1944f97",
-  "live-32246cb131"
+  "live-9d719847e0",
+  "live-69cc201129",
+  "live-4387e1e75c"
  ],
- "items_in_feed": 17126,
+ "items_in_feed": 17118,
  "max_items": 0,
  "max_per_year": 0,
  "history_years": [
@@ -63,7 +63,7 @@
   2027
  ],
  "skipped_years": [],
- "polish_items_waiting_for_translation": 9674,
+ "polish_items_waiting_for_translation": 9640,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -1043,7 +1043,7 @@
    ],
    "items": 0,
    "status": "error",
-   "error": "junk after document element: line 152, column 0"
+   "error": "junk after document element: line 151, column 0"
   },
   {
    "source": "inspiratia",
@@ -1298,7 +1298,10 @@
     "https://www.orlen.pl/pl/o-firmie/media/press-pack"
    ],
    "items": 0,
-   "links_on_page": 112,
+   "page_errors": [
+    "https://www.orlen.pl/pl: Remote end closed connection without response"
+   ],
+   "links_on_page": 67,
    "status": "ok"
   },
   {
@@ -1410,7 +1413,10 @@
     "https://www.pigeor.pl/aktualnosci/program-rozwoju-sektora-biometanu-w-polsce"
    ],
    "items": 0,
-   "links_on_page": 13,
+   "links_on_page": 11,
+   "page_errors": [
+    "https://www.pigeor.pl/aktualnosci/program-rozwoju-sektora-biometanu-w-polsce: <urlopen error [Errno 104] Connection reset by peer>"
+   ],
    "status": "ok"
   },
   {
@@ -1638,7 +1644,7 @@
    "read": [
     "https://radiogdansk.pl/feed/"
    ],
-   "items": 2,
+   "items": 1,
    "status": "ok"
   },
   {
@@ -1744,7 +1750,7 @@
    "read": [
     "https://www.rp.pl/rss_main"
    ],
-   "items": 0,
+   "items": 1,
    "status": "ok"
   },
   {
@@ -1968,7 +1974,7 @@
     "https://ua.news/ua/ukraine/druzi-redaktsiia-ua-news-shchiro-vitaie-vas-z-novim-2027-rokom"
    ],
    "items": 0,
-   "links_on_page": 42,
+   "links_on_page": 40,
    "status": "ok"
   },
   {
@@ -2151,7 +2157,7 @@
     "https://tech.yahoo.com/news/"
    ],
    "items": 0,
-   "links_on_page": 187,
+   "links_on_page": 186,
    "status": "ok"
   },
   {
@@ -2196,7 +2202,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 18,
-   "only_found_here": 1
+   "only_found_here": 4
   },
   {
    "source": "pl-official2",
@@ -2204,7 +2210,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 5,
-   "only_found_here": 0
+   "only_found_here": 1
   },
   {
    "source": "pl-gov",
@@ -2251,16 +2257,16 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 53,
-   "only_found_here": 22
+   "items": 51,
+   "only_found_here": 23
   },
   {
    "source": "int-press",
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 31,
-   "only_found_here": 15
+   "items": 32,
+   "only_found_here": 17
   },
   {
    "source": "int-press2",
@@ -2284,7 +2290,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 35,
-   "only_found_here": 4
+   "only_found_here": 5
   },
   {
    "source": "pl-gov2",
@@ -2300,7 +2306,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 67,
-   "only_found_here": 22
+   "only_found_here": 21
   },
   {
    "source": "pl-assoc",
@@ -2316,7 +2322,7 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 65,
-   "only_found_here": 16
+   "only_found_here": 17
   },
   {
    "source": "int-official4",
@@ -2339,8 +2345,8 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 28,
-   "only_found_here": 19
+   "items": 27,
+   "only_found_here": 21
   },
   {
    "source": "int-press4",
@@ -2374,7 +2380,7 @@
    "status": "ok",
    "items": 2,
    "out_of_scope": 14,
-   "new_items": 0
+   "new_items": 1
   },
   {
    "source": "Senate of Poland",
@@ -2385,7 +2391,7 @@
    ],
    "status": "ok",
    "items": 0,
-   "out_of_scope": 1,
+   "out_of_scope": 0,
    "new_items": 0
   },
   {
@@ -2662,7 +2668,7 @@
    "status": "ok",
    "items": 4,
    "out_of_scope": 5,
-   "new_items": 1
+   "new_items": 2
   },
   {
    "source": "PKEE — Polish Electricity Committee",
@@ -2865,8 +2871,8 @@
    ],
    "status": "ok",
    "items": 12,
-   "out_of_scope": 30,
-   "new_items": 5
+   "out_of_scope": 29,
+   "new_items": 6
   },
   {
    "source": "Interia Biznes",
@@ -3045,7 +3051,7 @@
    ],
    "status": "ok",
    "items": 1,
-   "out_of_scope": 42,
+   "out_of_scope": 41,
    "new_items": 0
   },
   {
@@ -3068,9 +3074,9 @@
     "https://news.google.com/rss/search?q=(Poland+OR+Polish)+(BESS+OR+offshore+OR+nuclear+OR+CCGT)+(%22Business+Wire%22+OR+GlobeNewswire+OR+%22PR+Newswire%22)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
    "status": "ok",
-   "items": 1,
+   "items": 0,
    "out_of_scope": 3,
-   "new_items": 1
+   "new_items": 0
   },
   {
    "source": "Argus · Montel · S&P Global (free headlines only)",
@@ -3298,7 +3304,7 @@
    "status": "ok",
    "items": 6,
    "out_of_scope": 94,
-   "new_items": 2
+   "new_items": 3
   },
   {
    "source": "Poland-24",
@@ -3373,7 +3379,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 43,
-   "out_of_scope": 7
+   "out_of_scope": 6
   },
   {
    "source": "Scope search [en] Poland (\"capacity market\" OR \"energy law\" OR \"RES ",
@@ -3381,15 +3387,15 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 2,
-   "out_of_scope": 45
+   "out_of_scope": 46
   },
   {
    "source": "Scope search [pl] (elektrownia OR \"blok gazowo-parowy\" OR kogeneracj",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 41,
-   "out_of_scope": 24
+   "items": 42,
+   "out_of_scope": 23
   },
   {
    "source": "Scope search [pl] (\"elektrownia jądrowa\" OR SMR OR \"Polskie Elektrow",
@@ -3412,7 +3418,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 48,
+   "items": 49,
    "out_of_scope": 18
   },
   {
@@ -3428,7 +3434,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 12,
+   "items": 11,
    "out_of_scope": 40
   },
   {
@@ -3436,7 +3442,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 19,
+   "items": 20,
    "out_of_scope": 17
   },
   {
@@ -3453,14 +3459,14 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 14,
-   "out_of_scope": 26
+   "out_of_scope": 27
   },
   {
    "source": "Scope search [pl] (\"centra danych\" OR \"liczniki zdalnego odczytu\" OR",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 26,
+   "items": 27,
    "out_of_scope": 25
   },
   {
@@ -3477,7 +3483,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 28,
-   "out_of_scope": 72
+   "out_of_scope": 71
   },
   {
    "source": "Scope search [en] Poland (\"just transition\" OR \"coal mining\" OR mine",
@@ -3501,14 +3507,14 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 0,
-   "out_of_scope": 7
+   "out_of_scope": 8
   },
   {
    "source": "Scope search [pl] (wodór OR \"pompy ciepła\" OR LNG OR \"rynek gazu\" OR",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 10,
+   "items": 12,
    "out_of_scope": 21
   },
   {
@@ -3516,20 +3522,20 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 8,
-   "out_of_scope": 43
+   "items": 7,
+   "out_of_scope": 45
   }
  ],
  "earliest_item": "2020-01-02",
  "items_by_year": {
   "2020": 1081,
-  "2021": 1392,
-  "2022": 1361,
+  "2021": 1390,
+  "2022": 1354,
   "2023": 1597,
-  "2024": 2145,
+  "2024": 2143,
   "2025": 3229,
-  "2026": 6258,
-  "2027": 63
+  "2026": 6257,
+  "2027": 67
  },
  "not_monitored": [
   {
@@ -4329,7 +4335,7 @@
     "failed": 0,
     "errors": [],
     "items_found_this_run": 3,
-    "items_in_feed_under_this_name": 196,
+    "items_in_feed_under_this_name": 194,
     "note": ""
    },
    {
@@ -4410,7 +4416,7 @@
     "ok": 2,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 2,
+    "items_found_this_run": 3,
     "items_in_feed_under_this_name": 0,
     "note": ""
    },
@@ -4674,7 +4680,7 @@
     "ok": 1,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 1,
+    "items_found_this_run": 0,
     "items_in_feed_under_this_name": 5,
     "note": ""
    },
