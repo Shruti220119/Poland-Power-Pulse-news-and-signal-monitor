@@ -1,13 +1,13 @@
 {
- "run_started_utc": "2027-01-02T18:37:30+00:00",
- "run_finished_utc": "2027-01-02T18:46:58+00:00",
+ "run_started_utc": "2027-01-02T19:00:22+00:00",
+ "run_finished_utc": "2027-01-02T19:09:14+00:00",
  "fetcher": "v13.4",
  "translation": "OFF",
  "scope_filter": "v13 scope.py (Poland AND power-sector topic) + AI judge",
  "items_with_article_summary": 71,
  "registry_sources": 224,
  "websites_read_directly": 174,
- "websites_ok": 145,
+ "websites_ok": 144,
  "websites_failed": [
   "BGK — Modernisation / Energy Transformation Fund",
   "Bloomberg",
@@ -32,6 +32,7 @@
   "Reuters",
   "SeeNews",
   "TotalEnergies",
+  "Traders Union — Companies (EN)",
   "Utility Dive",
   "Ørsted",
   "CEEnergyNews",
@@ -42,9 +43,12 @@
  "read_by_site_feed": 38,
  "read_by_news_page": 96,
  "google_news_safety_net": "on",
- "new_items_this_run": 0,
- "new_item_ids": [],
- "items_in_feed": 17091,
+ "new_items_this_run": 2,
+ "new_item_ids": [
+  "live-d7487f2495",
+  "live-95b07d4d39"
+ ],
+ "items_in_feed": 17093,
  "max_items": 0,
  "max_per_year": 0,
  "history_years": [
@@ -58,7 +62,7 @@
   2027
  ],
  "skipped_years": [],
- "polish_items_waiting_for_translation": 9328,
+ "polish_items_waiting_for_translation": 9321,
  "rss": [
   {
    "source": "CEEnergyNews",
@@ -101,8 +105,8 @@
     "https://notesfrompoland.com/feed/"
    ],
    "status": "ok",
-   "items": 1,
-   "out_of_scope": 11
+   "items": 2,
+   "out_of_scope": 10
   },
   {
    "source": "Baltic Wind",
@@ -287,7 +291,7 @@
     "https://www.atkinsrealis.com/en/media/events"
    ],
    "items": 0,
-   "links_on_page": 1891,
+   "links_on_page": 1893,
    "status": "ok"
   },
   {
@@ -437,7 +441,7 @@
    "read": [
     "https://ceo.com.pl/feed"
    ],
-   "items": 3,
+   "items": 2,
    "status": "ok"
   },
   {
@@ -774,7 +778,7 @@
     "https://www.euronews.com/live"
    ],
    "items": 0,
-   "links_on_page": 119,
+   "links_on_page": 118,
    "status": "ok"
   },
   {
@@ -1929,8 +1933,12 @@
     "https://tradersunion.com/news/"
    ],
    "items": 0,
-   "links_on_page": 144,
-   "status": "ok"
+   "page_errors": [
+    "https://tradersunion.com/news/business-wealth/companies/: HTTP Error 403: Forbidden",
+    "https://tradersunion.com/news/: HTTP Error 403: Forbidden"
+   ],
+   "status": "error",
+   "error": "https://tradersunion.com/news/business-wealth/companies/: HTTP Error 403: Forbidden; https://tradersunion.com/news/: HTTP Error 403: Forbidden"
   },
   {
    "source": "Traders Union — Energy",
@@ -1940,8 +1948,8 @@
    "read": [
     "https://tradersunion.com/"
    ],
-   "items": 0,
-   "links_on_page": 70,
+   "items": 1,
+   "links_on_page": 71,
    "status": "ok"
   },
   {
@@ -2151,7 +2159,7 @@
     "https://tech.yahoo.com/news/"
    ],
    "items": 0,
-   "links_on_page": 186,
+   "links_on_page": 185,
    "status": "ok"
   },
   {
@@ -2243,7 +2251,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 23,
+   "items": 24,
    "only_found_here": 9
   },
   {
@@ -2251,16 +2259,16 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 52,
+   "items": 51,
    "only_found_here": 22
   },
   {
    "source": "int-press",
    "checked": true,
    "method": "Google News safety net",
-   "status": "error",
-   "error": "HTTP Error 429: Too Many Requests",
-   "items": 0
+   "status": "ok",
+   "items": 27,
+   "only_found_here": 14
   },
   {
    "source": "int-press2",
@@ -2276,14 +2284,14 @@
    "method": "Google News safety net",
    "status": "ok",
    "items": 57,
-   "only_found_here": 10
+   "only_found_here": 9
   },
   {
    "source": "pl-official3",
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 34,
+   "items": 35,
    "only_found_here": 5
   },
   {
@@ -2315,7 +2323,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 62,
+   "items": 61,
    "only_found_here": 17
   },
   {
@@ -2331,7 +2339,7 @@
    "checked": true,
    "method": "Google News safety net",
    "status": "ok",
-   "items": 85,
+   "items": 84,
    "only_found_here": 25
   },
   {
@@ -2481,7 +2489,7 @@
    ],
    "status": "ok",
    "items": 0,
-   "out_of_scope": 4,
+   "out_of_scope": 3,
    "new_items": 0
   },
   {
@@ -2553,7 +2561,7 @@
    ],
    "status": "ok",
    "items": 2,
-   "out_of_scope": 11,
+   "out_of_scope": 13,
    "new_items": 0
   },
   {
@@ -2852,8 +2860,8 @@
     "https://news.google.com/rss/search?q=site:businessinsider.com.pl+(energ+OR+PGE+OR+Tauron+OR+Orlen)&hl=pl&gl=PL&ceid=PL:pl"
    ],
    "status": "ok",
-   "items": 4,
-   "out_of_scope": 96,
+   "items": 3,
+   "out_of_scope": 97,
    "new_items": 2
   },
   {
@@ -2865,7 +2873,7 @@
    ],
    "status": "ok",
    "items": 11,
-   "out_of_scope": 26,
+   "out_of_scope": 27,
    "new_items": 5
   },
   {
@@ -2985,7 +2993,7 @@
    ],
    "status": "ok",
    "items": 1,
-   "out_of_scope": 11,
+   "out_of_scope": 12,
    "new_items": 0
   },
   {
@@ -3032,9 +3040,9 @@
     "https://news.google.com/rss/search?q=site:intellinews.com+(Poland+energy)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
    "status": "ok",
-   "items": 9,
-   "out_of_scope": 90,
-   "new_items": 1
+   "items": 10,
+   "out_of_scope": 89,
+   "new_items": 2
   },
   {
    "source": "TVP World",
@@ -3308,8 +3316,8 @@
     "https://news.google.com/rss/search?q=site:poland-24.com+(energy+OR+power+OR+electricity+OR+nuclear+OR+wind+OR+solar+OR+storage+OR+grid+OR+coal+OR+gas)&hl=en-GB&gl=PL&ceid=PL:en"
    ],
    "status": "ok",
-   "items": 5,
-   "out_of_scope": 16,
+   "items": 6,
+   "out_of_scope": 19,
    "new_items": 2
   },
   {
@@ -3405,7 +3413,7 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 10,
-   "out_of_scope": 49
+   "out_of_scope": 50
   },
   {
    "source": "Scope search [pl] (\"magazyn energii\" OR \"magazyny energii\" OR fotowo",
@@ -3420,7 +3428,7 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 19,
+   "items": 18,
    "out_of_scope": 29
   },
   {
@@ -3437,14 +3445,14 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 19,
-   "out_of_scope": 19
+   "out_of_scope": 20
   },
   {
    "source": "Scope search [pl] (\"przyłączenie do sieci\" OR \"sieć przesyłowa\" OR \"",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 37,
+   "items": 36,
    "out_of_scope": 18
   },
   {
@@ -3452,16 +3460,16 @@
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 13,
-   "out_of_scope": 28
+   "items": 12,
+   "out_of_scope": 27
   },
   {
    "source": "Scope search [pl] (\"centra danych\" OR \"liczniki zdalnego odczytu\" OR",
    "checked": true,
    "method": "expanded-scope search (7 days)",
    "status": "ok",
-   "items": 26,
-   "out_of_scope": 28
+   "items": 25,
+   "out_of_scope": 27
   },
   {
    "source": "Scope search [en] Poland (\"data centre\" OR \"data center\" OR \"smart m",
@@ -3475,9 +3483,9 @@
    "source": "Scope search [pl] (górnictwo OR kopalnia OR \"sprawiedliwa transforma",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "error",
-   "error": "HTTP Error 429: Too Many Requests",
-   "items": 0
+   "status": "ok",
+   "items": 27,
+   "out_of_scope": 73
   },
   {
    "source": "Scope search [en] Poland (\"just transition\" OR \"coal mining\" OR mine",
@@ -3485,15 +3493,15 @@
    "method": "expanded-scope search (7 days)",
    "status": "ok",
    "items": 2,
-   "out_of_scope": 13
+   "out_of_scope": 12
   },
   {
    "source": "Scope search [pl] (PSE OR TGE) (\"ceny energii\" OR rekord OR \"okres p",
    "checked": true,
    "method": "expanded-scope search (7 days)",
-   "status": "error",
-   "error": "HTTP Error 429: Too Many Requests",
-   "items": 0
+   "status": "ok",
+   "items": 24,
+   "out_of_scope": 0
   },
   {
    "source": "Scope search [en] Poland (\"electricity prices\" OR \"power prices\" OR ",
@@ -3529,7 +3537,7 @@
   "2024": 2134,
   "2025": 3226,
   "2026": 6243,
-  "2027": 92
+  "2027": 94
  },
  "not_monitored": [
   {
@@ -4345,7 +4353,7 @@
     "ok": 2,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 4,
+    "items_found_this_run": 3,
     "items_in_feed_under_this_name": 330,
     "note": ""
    },
@@ -4625,7 +4633,7 @@
     "ok": 1,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 9,
+    "items_found_this_run": 10,
     "items_in_feed_under_this_name": 19,
     "note": ""
    },
@@ -5218,8 +5226,8 @@
     "ok": 2,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 6,
-    "items_in_feed_under_this_name": 61,
+    "items_found_this_run": 7,
+    "items_in_feed_under_this_name": 62,
     "note": ""
    },
    {
@@ -5235,7 +5243,7 @@
     "ok": 2,
     "failed": 0,
     "errors": [],
-    "items_found_this_run": 8,
+    "items_found_this_run": 9,
     "items_in_feed_under_this_name": 10,
     "note": ""
    },
@@ -5266,9 +5274,11 @@
      "Google News search (additional source)",
      "news page"
     ],
-    "ok": 2,
-    "failed": 0,
-    "errors": [],
+    "ok": 1,
+    "failed": 1,
+    "errors": [
+     "https://tradersunion.com/news/business-wealth/companies/: HTTP Error 403: Forbidden; https://tradersunion.com/news/: HTTP Error 403: Forbidden"
+    ],
     "items_found_this_run": 0,
     "items_in_feed_under_this_name": 0,
     "note": ""
